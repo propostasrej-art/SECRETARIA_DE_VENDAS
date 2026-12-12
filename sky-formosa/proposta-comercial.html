@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#005875" />
+  <title>Proposta Comercial — Ficha Cadastral e Fluxo de Venda | R &amp; J Imóveis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #005875;
+      --teal-dark: #003e54;
+      --teal-light: #e6f2f6;
+      --orange: #ee7415;
+      --orange-hover: #d8640b;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #52606d;
+      --border: #dce4ea;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(0, 88, 117, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; color: var(--teal); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-title { font-size: 15px; font-weight: 700; color: #fff; }
+    .brand-sub { font-size: 11px; color: rgba(255, 255, 255, 0.82); }
+
+    .icon-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main { max-width: 1020px; margin: 0 auto; padding: 16px 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eef2f6;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    .sec-tag {
+      background: var(--teal);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .span-2 { grid-column: span 2; }
+      .span-full { grid-column: 1 / -1; }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+    }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0, 88, 117, 0.12);
+    }
+
+    .titular-badge {
+      background: var(--teal);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .titular-badge.t2 { background: #1976a2; }
+
+    /* Fluxo de Pagamento */
+    .fluxo-row {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+      align-items: end;
+    }
+    @media (min-width: 720px) {
+      .fluxo-row {
+        grid-template-columns: 72px 1.6fr 140px 135px 140px 42px;
+      }
+    }
+
+    .total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .total-bar strong { font-size: 20px; }
+
+    .sig-box { border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+    .sig-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+    .sig-canvas { width: 100%; height: 130px; display: block; touch-action: none; cursor: crosshair; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-outline { background: #fff; color: var(--teal); border: 1.5px solid var(--border); }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    .actions-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 640px) { .actions-bar { grid-template-columns: repeat(3, 1fr); } }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="espelho-vendas.html" class="icon-btn" id="btnBack">← Voltar</a>
+        <img src="logo-rj-imoveis.png" alt="R & J Imóveis" style="width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:2px;flex-shrink:0;" />
+        <div>
+          <div class="brand-title">Proposta Comercial — Fluxo de Venda</div>
+          <div class="brand-sub" id="statusTxt">R &amp; J Imóveis</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="icon-btn" id="btnListPropostas">Propostas</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <form id="propForm" novalidate>
+      <!-- 01 DADOS DO IMÓVEL E VENDAS -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="sec-tag">01</span> Dados do Imóvel e Vendas</div>
+          <div class="field" style="min-width:170px;">
+            <label for="dataProposta">Data da Proposta</label>
+            <input id="dataProposta" type="date" />
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="empreendimento">Empreendimento</label>
+            <input id="empreendimento" type="text" value="Condomínio Residencial Sky Formosa" />
+          </div>
+          <div class="field">
+            <label for="unidade">Unidade *</label>
+            <input id="unidade" type="text" required placeholder="Ex: Apto 101" />
+          </div>
+          <div class="field">
+            <label for="torre">Torre / Bloco</label>
+            <input id="torre" type="text" value="Torre Única" />
+          </div>
+          <div class="field">
+            <label for="corretor1">Corretor(a) 01</label>
+            <input id="corretor1" type="text" placeholder="Nome do corretor" />
+          </div>
+          <div class="field">
+            <label for="gerente1">Gerente 01</label>
+            <input id="gerente1" type="text" placeholder="Nome do gerente" />
+          </div>
+          <div class="field">
+            <label for="corretor2">Corretor(a) 02</label>
+            <input id="corretor2" type="text" placeholder="Opcional" />
+          </div>
+          <div class="field span-full">
+            <label for="equipe">Equipe / Diretor</label>
+            <input id="equipe" type="text" placeholder="Nome da equipe ou diretor" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 DADOS DOS PROPONENTES -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="sec-tag">02</span> Dados dos Proponentes</div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal);cursor:pointer;">
+            <input type="checkbox" id="temTitular2" style="width:18px;height:18px;accent-color:var(--orange);" />
+            Incluir Titular 02 / Cônjuge
+          </label>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- TITULAR 01 -->
+          <div>
+            <div class="titular-badge">Titular 01</div>
+            <div class="grid grid-2">
+              <div class="field span-full">
+                <label for="t1_nome">Nome Completo *</label>
+                <input id="t1_nome" type="text" required />
+              </div>
+              <div class="field">
+                <label for="t1_cpf">CPF</label>
+                <input id="t1_cpf" type="text" inputmode="numeric" data-mask="cpf" placeholder="000.000.000-00" />
+              </div>
+              <div class="field">
+                <label for="t1_rg">RG / Órgão</label>
+                <input id="t1_rg" type="text" />
+              </div>
+              <div class="field">
+                <label for="t1_tel">Telefone</label>
+                <input id="t1_tel" type="tel" inputmode="tel" data-mask="phone" placeholder="(11) 99999-9999" />
+              </div>
+              <div class="field">
+                <label for="t1_email">E-mail</label>
+                <input id="t1_email" type="email" />
+              </div>
+              <div class="field">
+                <label for="t1_nasc">Data Nasc.</label>
+                <input id="t1_nasc" type="date" />
+              </div>
+              <div class="field">
+                <label for="t1_ec">Estado Civil</label>
+                <select id="t1_ec">
+                  <option value="">Selecione</option>
+                  <option>Solteiro(a)</option>
+                  <option>Casado(a)</option>
+                  <option>União Estável</option>
+                  <option>Divorciado(a)</option>
+                  <option>Viúvo(a)</option>
+                </select>
+              </div>
+              <div class="field span-full">
+                <label for="t1_prof">Profissão</label>
+                <input id="t1_prof" type="text" />
+              </div>
+              <div class="field">
+                <label for="t1_cep">CEP</label>
+                <input id="t1_cep" type="text" inputmode="numeric" data-mask="cep" data-cep-prefix="t1_" placeholder="00000-000" />
+              </div>
+              <div class="field">
+                <label for="t1_comp">N.º / Complemento</label>
+                <input id="t1_comp" type="text" />
+              </div>
+              <div class="field span-full">
+                <label for="t1_end">Endereço</label>
+                <input id="t1_end" type="text" />
+              </div>
+              <div class="field">
+                <label for="t1_bairro">Bairro</label>
+                <input id="t1_bairro" type="text" />
+              </div>
+              <div class="field">
+                <label for="t1_cidade">Cidade / Estado</label>
+                <input id="t1_cidade" type="text" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TITULAR 02 -->
+          <div id="t2Box" style="display:none;">
+            <div class="titular-badge t2">Titular 02 / Cônjuge</div>
+            <div class="grid grid-2">
+              <div class="field span-full">
+                <label for="t2_nome">Nome Completo</label>
+                <input id="t2_nome" type="text" />
+              </div>
+              <div class="field">
+                <label for="t2_cpf">CPF</label>
+                <input id="t2_cpf" type="text" inputmode="numeric" data-mask="cpf" placeholder="000.000.000-00" />
+              </div>
+              <div class="field">
+                <label for="t2_rg">RG / Órgão</label>
+                <input id="t2_rg" type="text" />
+              </div>
+              <div class="field">
+                <label for="t2_tel">Telefone</label>
+                <input id="t2_tel" type="tel" inputmode="tel" data-mask="phone" />
+              </div>
+              <div class="field">
+                <label for="t2_email">E-mail</label>
+                <input id="t2_email" type="email" />
+              </div>
+              <div class="field">
+                <label for="t2_nasc">Data Nasc.</label>
+                <input id="t2_nasc" type="date" />
+              </div>
+              <div class="field">
+                <label for="t2_ec">Estado Civil</label>
+                <select id="t2_ec">
+                  <option value="">Selecione</option>
+                  <option>Solteiro(a)</option>
+                  <option>Casado(a)</option>
+                  <option>União Estável</option>
+                  <option>Divorciado(a)</option>
+                  <option>Viúvo(a)</option>
+                </select>
+              </div>
+              <div class="field span-full">
+                <label for="t2_prof">Profissão</label>
+                <input id="t2_prof" type="text" />
+              </div>
+              <div class="field">
+                <label for="t2_cep">CEP</label>
+                <input id="t2_cep" type="text" inputmode="numeric" data-mask="cep" data-cep-prefix="t2_" />
+              </div>
+              <div class="field">
+                <label for="t2_comp">N.º / Complemento</label>
+                <input id="t2_comp" type="text" />
+              </div>
+              <div class="field span-full">
+                <label for="t2_end">Endereço</label>
+                <input id="t2_end" type="text" />
+              </div>
+              <div class="field">
+                <label for="t2_bairro">Bairro</label>
+                <input id="t2_bairro" type="text" />
+              </div>
+              <div class="field">
+                <label for="t2_cidade">Cidade / Estado</label>
+                <input id="t2_cidade" type="text" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 FLUXO DE PAGAMENTO DETALHADO -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="sec-tag">03</span> Fluxo de Pagamento Detalhado</div>
+          <button type="button" class="btn btn-teal btn-sm no-print" id="btnAddParcela">+ Adicionar Parcela</button>
+        </div>
+
+        <div id="fluxoContainer"></div>
+
+        <div class="total-bar">
+          <span>VALOR TOTAL DA PROPOSTA:</span>
+          <strong id="valorTotalDisplay">R$ 0,00</strong>
+        </div>
+      </section>
+
+      <!-- 04 OBSERVAÇÕES E ASSINATURAS -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="sec-tag">04</span> Observações e Condições Especiais</div>
+        </div>
+        <div class="field">
+          <textarea id="observacoes" placeholder="Condições especiais, permutas, observações..."></textarea>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:14px;">
+          <div class="sig-box">
+            <div class="sig-head">
+              <span>Proponente 01</span>
+              <button type="button" class="btn btn-outline btn-sm no-print" data-clear="sig1">Limpar</button>
+            </div>
+            <canvas id="sig1" class="sig-canvas"></canvas>
+          </div>
+          <div class="sig-box" id="sig2Box" style="display:none;">
+            <div class="sig-head">
+              <span>Proponente 02</span>
+              <button type="button" class="btn btn-outline btn-sm no-print" data-clear="sig2">Limpar</button>
+            </div>
+            <canvas id="sig2" class="sig-canvas"></canvas>
+          </div>
+          <div class="sig-box">
+            <div class="sig-head">
+              <span>Corretor(a) Responsável</span>
+              <button type="button" class="btn btn-outline btn-sm no-print" data-clear="sig3">Limpar</button>
+            </div>
+            <canvas id="sig3" class="sig-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="linkedFichaSelect">Vincular Ficha Cadastral e Documentos (para envio via API)</label>
+          <select id="linkedFichaSelect">
+            <option value="">Nenhuma ficha vinculada (enviar apenas proposta)</option>
+          </select>
+          <small id="linkedDocsHint" style="font-size:11px;color:var(--muted);"></small>
+        </div>
+
+        <div class="actions-bar no-print">
+          <button type="button" class="btn btn-outline" id="btnPrint">Imprimir / PDF</button>
+          <button type="button" class="btn btn-teal" id="btnWhatsApp">Enviar Resumo WhatsApp</button>
+          <button type="button" class="btn btn-primary" id="btnSalvar">Salvar Proposta no Firebase</button>
+          <button type="button" class="btn btn-teal" id="btnSendApi">Enviar para Outro App (API)</button>
+          <button type="button" class="btn btn-outline" id="btnExportJson">Exportar JSON</button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <div class="modal-backdrop" id="listModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>Propostas Salvas</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseList">Fechar</button>
+      </div>
+      <div id="propostasList">Carregando...</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="firebase-config.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    let currentPropId = "prop_" + Date.now().toString(36);
+    let currentUser = null;
+    let currentRole = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    const onlyDigits = (v) => (v || "").replace(/\D/g, "");
+    const maskCPF = (v) => onlyDigits(v).slice(0, 11).replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    const maskCEP = (v) => onlyDigits(v).slice(0, 8).replace(/(\d{5})(\d)/, "$1-$2");
+    const maskPhone = (v) => {
+      const d = onlyDigits(v).slice(0, 11);
+      return d.length <= 10 ? d.replace(/(\d{2})(\d)/, "($1) $2").replace(/(\d{4})(\d)/, "$1-$2") : d.replace(/(\d{2})(\d)/, "($1) $2").replace(/(\d{5})(\d)/, "$1-$2");
+    };
+    const maskMoney = (v) => {
+      const d = onlyDigits(v);
+      if (!d) return "";
+      const [i, dec] = (parseInt(d, 10) / 100).toFixed(2).split(".");
+      return i.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + dec;
+    };
+    const parseMoney = (v) => parseFloat(String(v || "0").replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, "")) || 0;
+    const formatBRL = (n) => (n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    async function fetchViaCEP(digits, prefix) {
+      if (digits.length !== 8) return;
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+        const d = await res.json();
+        if (d.erro) return;
+        if (d.logradouro) document.getElementById(prefix + "end").value = d.logradouro;
+        if (d.bairro) document.getElementById(prefix + "bairro").value = d.bairro;
+        if (d.localidade) document.getElementById(prefix + "cidade").value = `${d.localidade} / ${d.uf}`;
+      } catch (e) {}
+    }
+
+    // Fluxo de Pagamento
+    const fluxoContainer = document.getElementById("fluxoContainer");
+    function addParcelaRow(data = {}) {
+      const row = document.createElement("div");
+      row.className = "fluxo-row";
+      row.innerHTML = `
+        <div class="field"><label>Qtd</label><input type="number" min="1" class="p-qtd" value="${data.qtd || 1}" /></div>
+        <div class="field"><label>Descrição da Parcela</label><input type="text" class="p-desc" value="${data.descricao || ""}" placeholder="Ex: Sinal / Ato, Mensais, Financiamento" /></div>
+        <div class="field"><label>Valor Unit. (R$)</label><input type="text" inputmode="decimal" class="p-unit" value="${data.valorUnitario || ""}" placeholder="0,00" /></div>
+        <div class="field"><label>Vencimento</label><input type="date" class="p-venc" value="${data.vencimento || ""}" /></div>
+        <div class="field"><label>Subtotal (R$)</label><input type="text" class="p-sub" readonly style="background:#eef2f6;font-weight:700;" value="R$ 0,00" /></div>
+        <button type="button" class="btn btn-outline btn-sm no-print p-del" style="color:var(--danger);border-color:#fca5a5;">×</button>
+      `;
+      row.querySelector(".p-del").addEventListener("click", () => { row.remove(); recalcFluxo(); });
+      row.querySelectorAll(".p-qtd, .p-unit").forEach((el) => {
+        el.addEventListener("input", () => {
+          if (el.classList.contains("p-unit")) el.value = maskMoney(el.value);
+          recalcFluxo();
+        });
+      });
+      fluxoContainer.appendChild(row);
+      recalcFluxo();
+    }
+
+    function recalcFluxo() {
+      let total = 0;
+      fluxoContainer.querySelectorAll(".fluxo-row").forEach((row) => {
+        const qtd = parseInt(row.querySelector(".p-qtd").value, 10) || 0;
+        const unit = parseMoney(row.querySelector(".p-unit").value);
+        const sub = qtd * unit;
+        total += sub;
+        row.querySelector(".p-sub").value = formatBRL(sub);
+      });
+      document.getElementById("valorTotalDisplay").textContent = formatBRL(total);
+      return formatBRL(total);
+    }
+
+    document.getElementById("btnAddParcela").addEventListener("click", () => addParcelaRow());
+
+    // Padrão inicial de parcelas
+    ["Sinal / Ato", "Entrada", "Mensais", "Financiamento Bancário / FGTS"].forEach((desc) => addParcelaRow({ qtd: 1, descricao: desc }));
+
+    // Assinaturas
+    const sigPads = {};
+    function initSig(id) {
+      const c = document.getElementById(id);
+      const ctx = c.getContext("2d");
+      let draw = false, hasInk = false;
+      const resize = () => {
+        const r = c.getBoundingClientRect();
+        if (!r.width) return;
+        const dpr = window.devicePixelRatio || 1;
+        c.width = r.width * dpr;
+        c.height = r.height * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#0f172a";
+      };
+      const pos = (e) => {
+        const r = c.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - r.left, y: cy - r.top };
+      };
+      c.addEventListener("mousedown", (e) => { draw = true; hasInk = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      c.addEventListener("mousemove", (e) => { if (!draw) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      window.addEventListener("mouseup", () => { draw = false; });
+      c.addEventListener("touchstart", (e) => { draw = true; hasInk = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: true });
+      c.addEventListener("touchmove", (e) => { if (!draw) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+      c.addEventListener("touchend", () => { draw = false; });
+      resize();
+      sigPads[id] = {
+        resize,
+        clear() { ctx.clearRect(0, 0, c.width, c.height); hasInk = false; },
+        toDataURL() { return hasInk ? c.toDataURL("image/png") : ""; }
+      };
+    }
+    ["sig1", "sig2", "sig3"].forEach(initSig);
+    document.querySelectorAll("[data-clear]").forEach((b) => b.addEventListener("click", () => sigPads[b.dataset.clear]?.clear()));
+
+    document.getElementById("temTitular2").addEventListener("change", (e) => {
+      const show = e.target.checked;
+      document.getElementById("t2Box").style.display = show ? "block" : "none";
+      document.getElementById("sig2Box").style.display = show ? "block" : "none";
+      if (show) setTimeout(() => sigPads.sig2.resize(), 40);
+    });
+
+    document.getElementById("propForm").addEventListener("input", (e) => {
+      const el = e.target;
+      const m = el.dataset?.mask;
+      if (m === "cpf") el.value = maskCPF(el.value);
+      if (m === "phone") el.value = maskPhone(el.value);
+      if (m === "cep") {
+        el.value = maskCEP(el.value);
+        if (onlyDigits(el.value).length === 8 && el.dataset.cepPrefix) fetchViaCEP(onlyDigits(el.value), el.dataset.cepPrefix);
+      }
+    });
+
+    // Pré-preenchimento pelos parâmetros da unidade escolhida no Espelho
+    document.getElementById("dataProposta").value = new Date().toISOString().slice(0, 10);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("empreendimento")) document.getElementById("empreendimento").value = params.get("empreendimento");
+    if (params.get("unidade")) document.getElementById("unidade").value = params.get("unidade");
+    if (params.get("torre")) document.getElementById("torre").value = params.get("torre");
+    if (params.get("corretor")) document.getElementById("corretor1").value = params.get("corretor");
+    if (params.get("equipe")) document.getElementById("equipe").value = params.get("equipe");
+
+    function collectData() {
+      const getT = (p) => ({
+        nome: document.getElementById(p + "nome").value.trim(),
+        cpf: document.getElementById(p + "cpf").value.trim(),
+        rg: document.getElementById(p + "rg").value.trim(),
+        tel: document.getElementById(p + "tel").value.trim(),
+        email: document.getElementById(p + "email").value.trim(),
+        nasc: document.getElementById(p + "nasc").value,
+        ec: document.getElementById(p + "ec").value,
+        prof: document.getElementById(p + "prof").value.trim(),
+        cep: document.getElementById(p + "cep").value.trim(),
+        comp: document.getElementById(p + "comp").value.trim(),
+        end: document.getElementById(p + "end").value.trim(),
+        bairro: document.getElementById(p + "bairro").value.trim(),
+        cidade: document.getElementById(p + "cidade").value.trim()
+      });
+      const parcelas = Array.from(fluxoContainer.querySelectorAll(".fluxo-row")).map((r) => ({
+        qtd: parseInt(r.querySelector(".p-qtd").value, 10) || 0,
+        descricao: r.querySelector(".p-desc").value.trim(),
+        valorUnitario: r.querySelector(".p-unit").value.trim(),
+        vencimento: r.querySelector(".p-venc").value,
+        subtotal: r.querySelector(".p-sub").value
+      }));
+      const temT2 = document.getElementById("temTitular2").checked;
+      return {
+        dataProposta: document.getElementById("dataProposta").value,
+        empreendimento: document.getElementById("empreendimento").value.trim(),
+        unidade: document.getElementById("unidade").value.trim(),
+        torre: document.getElementById("torre").value.trim(),
+        corretor1: document.getElementById("corretor1").value.trim(),
+        gerente1: document.getElementById("gerente1").value.trim(),
+        corretor2: document.getElementById("corretor2").value.trim(),
+        equipe: document.getElementById("equipe").value.trim(),
+        temTitular2: temT2,
+        titular1: getT("t1_"),
+        titular2: temT2 ? getT("t2_") : null,
+        parcelas,
+        valorTotal: recalcFluxo(),
+        observacoes: document.getElementById("observacoes").value.trim(),
+        assinaturas: {
+          prop1: sigPads.sig1.toDataURL(),
+          prop2: temT2 ? sigPads.sig2.toDataURL() : "",
+          corretor: sigPads.sig3.toDataURL()
+        }
+      };
+    }
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+    document.getElementById("btnWhatsApp").addEventListener("click", () => {
+      const d = collectData();
+      const linhas = d.parcelas.filter((p) => p.descricao || p.valorUnitario).map((p) => `- ${p.qtd}x ${p.descricao}: ${p.subtotal}`).join("\n");
+      const msg = `*PROPOSTA COMERCIAL — ${d.empreendimento}*\nUnidade: *${d.unidade}*\nProponente: ${d.titular1.nome || "—"}\nCorretor: ${d.corretor1 || "—"}\n\n*Fluxo de Pagamento:*\n${linhas}\n\n*Valor Total:* ${d.valorTotal}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    const cfg = window.SKY_FIREBASE_CONFIG || {};
+    if (cfg.apiKey && cfg.projectId) {
+      const app = initializeApp(cfg);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        if (user) {
+          document.getElementById("statusTxt").textContent = user.isAnonymous ? "Conectado (Visitante)" : (user.email || "Conectado");
+          if (user.email) {
+            try {
+              const snap = await getDoc(doc(db, "sky_formosa_permissoes", user.email.toLowerCase()));
+              currentRole = snap.exists() ? snap.data().role : null;
+            } catch (e) {}
+          }
+          loadFichasParaVincular();
+        } else {
+          try { await signInAnonymously(auth); } catch (e) {}
+        }
+      });
+
+      const fichasMap = {};
+      async function loadFichasParaVincular() {
+        const sel = document.getElementById("linkedFichaSelect");
+        if (!currentUser || !sel) return;
+        try {
+          const isStaff = ["admin", "editor", "corretor", "viewer"].includes(currentRole);
+          const q = isStaff
+            ? query(collection(db, "sky_formosa_fichas"), orderBy("updatedAt", "desc"))
+            : query(collection(db, "sky_formosa_fichas"), where("uid", "==", currentUser.uid));
+          const snap = await getDocs(q);
+          sel.innerHTML = `<option value="">Nenhuma ficha vinculada (enviar apenas proposta)</option>`;
+          snap.forEach((d) => {
+            const f = d.data();
+            fichasMap[d.id] = f;
+            const opt = document.createElement("option");
+            opt.value = d.id;
+            opt.textContent = `${f.proponente1?.nome || "Sem nome"} (${f.proponente1?.cpf || "sem CPF"}) • ${f.documentos?.length || 0} doc(s)`;
+            sel.appendChild(opt);
+          });
+        } catch (e) {}
+      }
+
+      document.getElementById("linkedFichaSelect").addEventListener("change", (e) => {
+        const f = fichasMap[e.target.value];
+        const hint = document.getElementById("linkedDocsHint");
+        if (!f) { hint.textContent = ""; return; }
+        hint.textContent = `${f.documentos?.length || 0} documento(s) serão incluídos no envio para a API.`;
+        if (!document.getElementById("t1_nome").value && f.proponente1) {
+          const p = f.proponente1;
+          document.getElementById("t1_nome").value = p.nome || "";
+          document.getElementById("t1_cpf").value = p.cpf || "";
+          document.getElementById("t1_rg").value = p.rg || "";
+          document.getElementById("t1_tel").value = p.celular || "";
+          document.getElementById("t1_email").value = p.emailPrincipal || "";
+          document.getElementById("t1_nasc").value = p.nascimento || "";
+          document.getElementById("t1_ec").value = p.estadoCivil || "";
+          document.getElementById("t1_prof").value = p.profissao || "";
+          document.getElementById("t1_cep").value = p.cep || "";
+          document.getElementById("t1_comp").value = p.complemento || "";
+          document.getElementById("t1_end").value = p.endereco || "";
+          document.getElementById("t1_bairro").value = p.bairro || "";
+          if (p.municipio) document.getElementById("t1_cidade").value = `${p.municipio}${p.uf ? " / " + p.uf : ""}`;
+          showToast("Dados do Titular 01 preenchidos pela Ficha vinculada!");
+        }
+      });
+
+      async function buildApiPayload() {
+        const proposta = collectData();
+        const fichaId = document.getElementById("linkedFichaSelect").value;
+        const ficha = fichaId ? fichasMap[fichaId] || null : null;
+        const documentos = [];
+        if (fichaId) {
+          try {
+            const docsSnap = await getDocs(collection(db, "sky_formosa_fichas", fichaId, "documentos"));
+            for (const d of docsSnap.docs) {
+              const docData = d.data();
+              let fullDataUrl = docData.dataUrl || "";
+              if (docData.isChunked) {
+                const chunksSnap = await getDocs(collection(db, "sky_formosa_fichas", fichaId, "documentos", d.id, "chunks"));
+                const parts = [];
+                chunksSnap.forEach((c) => parts.push(c.data()));
+                parts.sort((a, b) => a.index - b.index);
+                fullDataUrl = parts.map((p) => p.data).join("");
+              }
+              documentos.push({
+                id: d.id,
+                category: docData.category,
+                name: docData.name,
+                size: docData.size,
+                type: docData.type,
+                dataUrl: fullDataUrl
+              });
+            }
+          } catch (e) {}
+        }
+        return {
+          event: "proposta_e_documentos",
+          enviadoEm: new Date().toISOString(),
+          propostaId: currentPropId,
+          proposta,
+          fichaId: fichaId || null,
+          ficha,
+          documentos
+        };
+      }
+
+      document.getElementById("btnExportJson").addEventListener("click", async () => {
+        showToast("Preparando JSON...");
+        const payload = await buildApiPayload();
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `proposta_${(payload.proposta.unidade || "unidade").replace(/\s+/g, "_")}.json`;
+        a.click();
+        showToast("JSON exportado!");
+      });
+
+      document.getElementById("btnSendApi").addEventListener("click", async () => {
+        let webhookUrl = "";
+        let apiKey = "";
+        try {
+          const cfgSnap = await getDoc(doc(db, "sky_formosa_config", "integracao"));
+          if (cfgSnap.exists() && cfgSnap.data().ativo !== false) {
+            webhookUrl = cfgSnap.data().webhookUrl || "";
+            apiKey = cfgSnap.data().apiKey || "";
+          }
+        } catch (e) {}
+
+        if (!webhookUrl) {
+          webhookUrl = (prompt("Informe a URL da API/Webhook de destino (ou configure em Configurações no Portal):", "http://localhost:3080/api/proposta-documentos") || "").trim();
+        }
+        if (!webhookUrl) return;
+
+        try {
+          showToast("Enviando proposta e documentos para a API...");
+          const payload = await buildApiPayload();
+          const headers = { "Content-Type": "application/json" };
+          if (apiKey) {
+            headers["X-API-Key"] = apiKey;
+            headers["Authorization"] = `Bearer ${apiKey}`;
+          }
+          const res = await fetch(webhookUrl, {
+            method: "POST",
+            headers,
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          showToast(`Enviado com sucesso! (${payload.documentos.length} documento(s))`);
+        } catch (err) {
+          showToast("Erro ao enviar para API: " + err.message);
+        }
+      });
+
+      document.getElementById("btnSalvar").addEventListener("click", async () => {
+        if (!currentUser) return showToast("Aguarde conexão com o Firebase.");
+        const d = collectData();
+        if (!d.unidade) return showToast("Informe a Unidade.");
+        try {
+          const ref = doc(db, "sky_formosa_propostas", currentPropId);
+          const ex = await getDoc(ref);
+          await setDoc(ref, {
+            uid: currentUser.uid,
+            status: "enviada",
+            ...d,
+            updatedAt: serverTimestamp(),
+            createdAt: ex.exists() ? ex.data().createdAt : serverTimestamp()
+          }, { merge: true });
+          showToast("Proposta salva no Firebase com sucesso!");
+        } catch (err) {
+          showToast("Erro ao salvar: " + (err.message || err.code));
+        }
+      });
+
+      document.getElementById("btnListPropostas").addEventListener("click", async () => {
+        const modal = document.getElementById("listModal");
+        const list = document.getElementById("propostasList");
+        modal.classList.add("open");
+        if (!currentUser) { list.innerHTML = "<p>Conecte-se primeiro.</p>"; return; }
+        list.innerHTML = "Carregando...";
+        try {
+          const isStaff = ["admin", "editor", "corretor", "viewer"].includes(currentRole);
+          const q = isStaff
+            ? query(collection(db, "sky_formosa_propostas"), orderBy("updatedAt", "desc"))
+            : query(collection(db, "sky_formosa_propostas"), where("uid", "==", currentUser.uid));
+          const snap = await getDocs(q);
+          if (snap.empty) { list.innerHTML = "<p>Nenhuma proposta salva.</p>"; return; }
+          list.innerHTML = "";
+          snap.forEach((docSnap) => {
+            const p = docSnap.data();
+            const div = document.createElement("div");
+            div.style.cssText = "border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;";
+            div.innerHTML = `<div><strong>${p.unidade || "—"}</strong> • ${p.titular1?.nome || "Sem nome"}<div style="font-size:12px;color:var(--muted);">${p.valorTotal || "R$ 0,00"} • ${p.dataProposta || ""}</div></div>`;
+            list.appendChild(div);
+          });
+        } catch (err) {
+          list.innerHTML = `<p style="color:var(--danger);">${err.message}</p>`;
+        }
+      });
+      document.getElementById("btnCloseList").addEventListener("click", () => document.getElementById("listModal").classList.remove("open"));
+    }
+  </script>
+</body>
+</html>

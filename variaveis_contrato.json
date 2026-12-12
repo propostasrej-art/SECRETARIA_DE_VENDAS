@@ -1,0 +1,162 @@
+{
+  "numero_contrato": "22078565",
+  "vendedora": {
+    "razao_social": "IGARASSU EMPREENDIMENTO IMOBILIÁRIO LTDA.",
+    "cidade": "São Paulo",
+    "estado": "São Paulo",
+    "logradouro": "Rua Major Quedinho",
+    "numero": "111",
+    "complemento": "17º andar, sala I",
+    "bairro": "Centro",
+    "cep": "01050-030",
+    "cnpj": "20.301.100/0001-65"
+  },
+  "compradores": [
+    {
+      "nome": "RAFAEL DOS SANTOS ARAUJO",
+      "profissao": "CONSULTOR(A)",
+      "nacionalidade": "BRASILEIRA",
+      "rg": "48.561.349-9",
+      "orgao_emissor": "SSP/SP",
+      "cpf": "384.706.848-25",
+      "endereco": "Rua Cataguá, 346 AP 4 BL 5, Jardim Santa Tereza, CEP 06.332-130, Carapicuíba / SP",
+      "estado_civil": "SOLTEIRO(A)",
+      "email": "RAFFA.DSARAUJO@GMAIL.COM",
+      "telefone": "(11) 977049429"
+    }
+  ],
+  "terreno": {
+    "matricula": "3.735",
+    "cartorio_registro": "9º Oficial de Registro de Imóveis da Comarca da Carapicuíba do Estado de São Paulo",
+    "area_total": "23.771,48m²",
+    "descricao_matricula": "Terreno situado na Estrada Copiúva s/nº, denominado como lote nº 49 (quarenta e nove) do bloco nº 17 (dezessete), no lugar denominado “Vila Sylviânia”, nesta cidade, município e comarca de Carapicuíba, Estado de São Paulo..."
+  },
+  "empreendimento": {
+    "nome": "KZ CARAPICUÍBA – Fase 2",
+    "endereco": "Estrada Copiúva, nº1.414, bairro Vila Sylviânia, CEP 06330-000",
+    "municipio": "Carapicuíba",
+    "uf": "São Paulo",
+    "prefeitura_municipio": "Prefeitura do Município de Carapicuíba",
+    "cartorio_registro_condominio": "Oficial de Registro de Imóveis de Carapicuíba",
+    "incorporacao_registro_numero": "R. 09",
+    "incorporacao_matricula": "3.735",
+    "incorporacao_cartorio": "Oficial de Registro de Imóveis da Comarca da Carapicuíba do Estado de São Paulo",
+    "incorporacao_data_registro": "12 de março de 2021",
+    "alvara_numero": "291/20",
+    "alvara_data_expedicao": "08 de dezembro de 2020",
+    "alvara_processo": "028.176/001",
+    "area_construida": "45.414,01m²",
+    "observacao_construcao": "O empreendimento foi construído de forma parcial, com o Auto de Conclusão emitido nos mesmos moldes, sendo já realizada a entrega da primeira fase da obra."
+  },
+  "unidade": {
+    "unidade_autonoma": "D-0204",
+    "bloco": "D",
+    "pavimento": "2",
+    "vagas_garagem": "1 vaga carro"
+  },
+  "obra": {
+    "data_prevista_conclusao": "31 DE JANEIRO DE 2028",
+    "prazo_tolerancia_dias": "180 (cento e oitenta)",
+    "mes_ano_limite_tolerancia": "julho de 2028"
+  },
+  "preco": {
+    "total_unidade": "234.060,00",
+    "total_unidade_extenso": "duzentos e trinta e quatro mil e sessenta reais",
+    "sinal_valor_total": "890,00",
+    "sinal_valor_total_extenso": "oitocentos e noventa reais",
+    "sinal_percentual": "0,38%",
+    "sinal_percentual_extenso": "zero vírgula trinta e oito por cento",
+    "sinal_parcelas": [
+      { "tipo": "ATO", "valor_total": "500,00", "qtd": 1, "valor_parcela": "500,00", "vencimento": "10/04/2025" },
+      { "tipo": "SINAL/30", "valor_total": "130,00", "qtd": 1, "valor_parcela": "130,00", "vencimento": "20/05/2025" },
+      { "tipo": "SINAL/60", "valor_total": "130,00", "qtd": 1, "valor_parcela": "130,00", "vencimento": "20/06/2025" },
+      { "tipo": "SINAL/90", "valor_total": "130,00", "qtd": 1, "valor_parcela": "130,00", "vencimento": "20/07/2025" }
+    ],
+    "saldo_valor": "233.170,00",
+    "saldo_valor_extenso": "duzentos e trinta e três mil e cento e setenta reais",
+    "saldo_percentual": "99,62%",
+    "saldo_percentual_extenso": "noventa e nove vírgula sessenta e dois por cento"
+  },
+  "pagamento_saldo": {
+    "g1_mensais": {
+      "valor_total": "520,00",
+      "valor_total_extenso": "quinhentos e vinte reais",
+      "qtd_parcelas": 4,
+      "qtd_parcelas_extenso": "quatro",
+      "valor_parcela": "130,00",
+      "valor_parcela_extenso": "cento e trinta reais",
+      "primeiro_vencimento": "20/08/2025"
+    },
+    "g2_financiamento": {
+      "valor_total": "189.950,00",
+      "valor_total_extenso": "cento e oitenta e nove mil e novecentos e cinquenta reais",
+      "prazo_dias": 90,
+      "prazo_dias_extenso": "noventa"
+    },
+    "g3_anuais": {
+      "valor_total": "2.750,00",
+      "valor_total_extenso": "dois mil e setecentos e cinquenta reais",
+      "qtd_parcelas": 1,
+      "qtd_parcelas_extenso": "uma",
+      "valor_parcela": "2.750,00",
+      "valor_parcela_extenso": "dois mil e setecentos e cinquenta reais",
+      "vencimento": "20/12/2025"
+    },
+    "g4_mensais": {
+      "valor_total": "1.300,00",
+      "valor_total_extenso": "hum mil e trezentos reais",
+      "qtd_parcelas": 1,
+      "qtd_parcelas_extenso": "uma",
+      "valor_parcela": "1.300,00",
+      "valor_parcela_extenso": "hum mil e trezentos reais",
+      "vencimento": "20/12/2025"
+    },
+    "g5_mensais": {
+      "valor_total": "28.250,00",
+      "valor_total_extenso": "vinte e oito mil e duzentos e cinquenta reais",
+      "qtd_parcelas": 25,
+      "qtd_parcelas_extenso": "vinte e cinco",
+      "valor_parcela": "1.130,00",
+      "valor_parcela_extenso": "hum mil e cento e trinta reais",
+      "primeiro_vencimento": "20/01/2026"
+    },
+    "g6_anuais": {
+      "valor_total": "10.000,00",
+      "valor_total_extenso": "dez mil reais",
+      "qtd_parcelas": 2,
+      "qtd_parcelas_extenso": "duas",
+      "valor_parcela": "5.000,00",
+      "valor_parcela_extenso": "cinco mil reais",
+      "primeiro_vencimento": "20/12/2026"
+    },
+    "pos_chaves": {
+      "valor_total": "",
+      "qtd_parcelas": "",
+      "valor_parcela": "",
+      "taxa_juros_mensal": "1,00%",
+      "vencimento": ""
+    }
+  },
+  "corretagem": {
+    "valor_total": "14.940,00",
+    "valor_total_extenso": "quatorze mil e novecentos e quarenta reais",
+    "parcelas": [
+      { "vcto": "10/04/2025", "valor": "4.500,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-09", "creci": "39321-J" },
+      { "vcto": "20/05/2025", "valor": "1.170,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-10", "creci": "39321-J" },
+      { "vcto": "20/06/2025", "valor": "1.170,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-11", "creci": "39321-J" },
+      { "vcto": "20/07/2025", "valor": "1.170,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-12", "creci": "39321-J" },
+      { "vcto": "20/08/2025", "valor": "1.170,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-13", "creci": "39321-J" },
+      { "vcto": "20/09/2025", "valor": "1.170,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-14", "creci": "39321-J" },
+      { "vcto": "20/10/2025", "valor": "1.170,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-15", "creci": "39321-J" },
+      { "vcto": "20/11/2025", "valor": "1.170,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-16", "creci": "39321-J" },
+      { "vcto": "20/12/2025", "valor": "2.250,00", "favorecido": "RODOLFO JERRY IMOVEIS", "cnpj": "29.881.101/0001-17", "creci": "39321-J" }
+    ]
+  },
+  "desistencia_email": "desistencia@grupokallas.com.br",
+  "contrato_local": "Carapicuíba - SP",
+  "contrato_data_assinatura": "9 de abril de 2025",
+  "em_tempo": {
+    "observacao": "Doc. Grátis",
+    "prazo_financiamento_dias": 90
+  }
+}

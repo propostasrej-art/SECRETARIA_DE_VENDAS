@@ -1,0 +1,3620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#005875" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ficha Cadastral Digital — Financiamento Imobiliário | Sky Formosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #005875;
+      --teal-dark: #003e54;
+      --teal-light: #e6f2f6;
+      --orange: #ee7415;
+      --orange-hover: #d8640b;
+      --cream: #fbece0;
+      --cream-light: #fdf6f0;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #52606d;
+      --border: #dce4ea;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(0, 88, 117, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--teal);
+    }
+
+    /* Top App Bar */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+    }
+
+    .status-dot.online { background: #4ade80; }
+    .status-dot.syncing { background: #fbbf24; }
+    .status-dot.offline { background: #f87171; }
+
+    /* Stepper */
+    .stepper-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 62px;
+      z-index: 30;
+    }
+
+    .stepper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .stepper::-webkit-scrollbar { display: none; }
+
+    .step-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .step-pill .num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .step-pill.active .num {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .step-pill.done {
+      background: var(--teal-light);
+      border-color: #b5d8e4;
+      color: var(--teal-dark);
+    }
+
+    .step-pill.done .num {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .progress-bar-track {
+      height: 3px;
+      background: #e2e8f0;
+      width: 100%;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--orange);
+      width: 14.28%;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alert-banner.show { display: flex; }
+    .alert-banner.info { background: var(--teal-light); color: var(--teal-dark); border: 1px solid #b5d8e4; }
+    .alert-banner.warn { background: var(--warning-bg); color: #92400e; border: 1px solid #fcd34d; }
+    .alert-banner.success { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .alert-banner.error { background: var(--danger-bg); color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Step Panels */
+    .step-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .sec-tag {
+      background: var(--teal);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .sub-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--teal);
+      margin: 16px 0 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sub-heading:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    /* Form Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .span-2 { grid-column: span 2; }
+      .span-3 { grid-column: span 3; }
+      .span-full { grid-column: 1 / -1; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field label .req {
+      color: var(--orange);
+      margin-left: 2px;
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="date"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0, 88, 117, 0.12);
+    }
+
+    .field input.invalid,
+    .field select.invalid {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Segmented / Radio Pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-option {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 84px;
+    }
+
+    .pill-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pill-option span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .pill-option input:checked + span {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 88, 117, 0.2);
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--cream-light);
+      border: 1px solid #f0dfd1;
+      border-radius: 12px;
+    }
+
+    .switch-row strong {
+      font-size: 14px;
+      color: var(--teal-dark);
+      display: block;
+    }
+
+    .switch-row small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--orange);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    /* Summary Box */
+    .calc-summary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .calc-item small {
+      display: block;
+      font-size: 11px;
+      opacity: 0.82;
+    }
+
+    .calc-item strong {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    /* Document Upload */
+    .doc-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .doc-card {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .doc-card.has-files {
+      border-style: solid;
+      border-color: #b5d8e4;
+      background: #fff;
+    }
+
+    .doc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .doc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .doc-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .upload-label:hover { background: var(--orange-hover); }
+
+    .upload-label input {
+      display: none;
+    }
+
+    .uploaded-items {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .uploaded-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .uploaded-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .uploaded-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 10px;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .uploaded-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+
+    .uploaded-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .upload-progress {
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+      width: 120px;
+    }
+
+    .upload-progress > div {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.2s;
+    }
+
+    .btn-remove {
+      border: none;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Signature Pad */
+    .sig-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .sig-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .sig-canvas {
+      width: 100%;
+      height: 160px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background: #fff;
+    }
+
+    .legal-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .legal-box p + p {
+      margin-top: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .check-row input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-outline { background: #fff; color: var(--teal); border: 1.5px solid var(--border); }
+    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Bottom Navigation Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .bottom-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Review Table */
+    .review-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .review-block h4 {
+      font-size: 13px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .review-kv {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .review-kv { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .review-kv div span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 20px 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (min-width: 640px) {
+      .modal { border-radius: 18px; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .ficha-list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-rascunho { background: var(--warning-bg); color: #92400e; }
+    .badge-enviada { background: var(--success-bg); color: #166534; }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    /* OCR Modal & Helpers */
+    .ocr-drop {
+      border: 2px dashed var(--teal);
+      background: var(--teal-light);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .ocr-drop input { display: none; }
+
+    .ocr-progress {
+      display: none;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .ocr-progress.show { display: block; }
+
+    .ocr-progress-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .ocr-progress-bar > div {
+      height: 100%;
+      width: 0%;
+      background: var(--orange);
+      transition: width 0.2s;
+    }
+
+    .ocr-results {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ocr-row {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .ocr-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+    }
+
+    .ocr-row label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .ocr-row input[type="text"] {
+      width: 100%;
+      min-height: 36px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    @media print {
+      .app-header, .stepper-wrap, .bottom-bar, .no-print { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      .step-panel { display: block !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="portal.html" class="icon-btn" style="text-decoration:none; flex-shrink:0;" title="Voltar ao Portal Secvendas ReJ">← Voltar</a>
+        <img src="logo-rj-imoveis.png" alt="R & J Imóveis" style="width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:2px;flex-shrink:0;" />
+        <div class="brand-text">
+          <div class="brand-title">Ficha Cadastral Digital</div>
+          <div class="brand-sub" id="firebaseStatusText">
+            <span class="status-dot" id="statusDot"></span> Conectando ao Firebase...
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btnOpenOcrHeader" title="Extrair dados por OCR">OCR</button>
+        <button type="button" class="icon-btn" id="btnMyFichas">Fichas</button>
+        <button type="button" class="icon-btn" id="btnAuthModal">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="stepper-wrap" aria-label="Etapas da Ficha">
+    <div class="stepper" id="stepper">
+      <button type="button" class="step-pill active" data-step="0"><span class="num">1</span>1º Proponente</button>
+      <button type="button" class="step-pill" data-step="1"><span class="num">2</span>2º Proponente</button>
+      <button type="button" class="step-pill" data-step="2"><span class="num">3</span>Análise Crédito</button>
+      <button type="button" class="step-pill" data-step="3"><span class="num">4</span>Operação</button>
+      <button type="button" class="step-pill" data-step="4"><span class="num">5</span>Documentos</button>
+      <button type="button" class="step-pill" data-step="5"><span class="num">6</span>Assinatura</button>
+      <button type="button" class="step-pill" data-step="6"><span class="num">7</span>Revisar e Enviar</button>
+    </div>
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  </nav>
+
+  <main class="main">
+    <div id="authBanner" class="alert-banner warn">
+      <span id="authBannerMsg">Entre com sua conta ou acesse para sincronizar documentos na nuvem.</span>
+      <button type="button" class="btn btn-teal btn-sm" id="btnBannerLogin">Fazer Login</button>
+    </div>
+
+    <form id="fichaForm" novalidate>
+      <!-- STEP 1: 01 DADOS DO PRIMEIRO PROPONENTE -->
+      <section class="step-panel active" data-step="0">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="sec-tag">01</span> Dados do Primeiro Proponente</div>
+            <button type="button" class="btn btn-outline btn-sm" data-open-ocr="p1_">Ler Doc (OCR)</button>
+          </div>
+
+          <div class="sub-heading">Identificação Pessoal</div>
+          <div class="grid grid-3">
+            <div class="field span-2">
+              <label for="p1_nome">Nome Completo <span class="req">*</span></label>
+              <input id="p1_nome" name="p1_nome" type="text" required autocomplete="name" placeholder="Nome completo sem abreviações" />
+            </div>
+            <div class="field">
+              <label for="p1_cpf">CPF <span class="req">*</span></label>
+              <input id="p1_cpf" name="p1_cpf" type="text" inputmode="numeric" data-mask="cpf" required placeholder="000.000.000-00" />
+            </div>
+
+            <div class="field">
+              <label>Sexo</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="p1_sexo" value="M" /><span>M</span></label>
+                <label class="pill-option"><input type="radio" name="p1_sexo" value="F" /><span>F</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p1_nacionalidade">Nacionalidade</label>
+              <input id="p1_nacionalidade" name="p1_nacionalidade" type="text" value="Brasileira" />
+            </div>
+            <div class="field">
+              <label for="p1_naturalDe">Natural de (Cidade/UF)</label>
+              <input id="p1_naturalDe" name="p1_naturalDe" type="text" placeholder="Ex: São Paulo / SP" />
+            </div>
+
+            <div class="field">
+              <label for="p1_nascimento">Nascimento</label>
+              <input id="p1_nascimento" name="p1_nascimento" type="date" />
+            </div>
+            <div class="field">
+              <label for="p1_rg">RG</label>
+              <input id="p1_rg" name="p1_rg" type="text" placeholder="Número e órgão emissor" />
+            </div>
+            <div class="field">
+              <label for="p1_escolaridade">Grau de Escolaridade</label>
+              <select id="p1_escolaridade" name="p1_escolaridade">
+                <option value="">Selecione</option>
+                <option>Fundamental Incompleto</option>
+                <option>Fundamental Completo</option>
+                <option>Médio Incompleto</option>
+                <option>Médio Completo</option>
+                <option>Superior Incompleto</option>
+                <option>Superior Completo</option>
+                <option>Pós-graduação / Mestrado / Doutorado</option>
+              </select>
+            </div>
+
+            <div class="field span-full">
+              <label for="p1_nomeMae">Nome da Mãe</label>
+              <input id="p1_nomeMae" name="p1_nomeMae" type="text" placeholder="Nome completo da mãe" />
+            </div>
+
+            <div class="field">
+              <label for="p1_estadoCivil">Estado Civil</label>
+              <select id="p1_estadoCivil" name="p1_estadoCivil">
+                <option value="">Selecione</option>
+                <option>Solteiro(a)</option>
+                <option>Casado(a)</option>
+                <option>União Estável</option>
+                <option>Divorciado(a)</option>
+                <option>Separado(a)</option>
+                <option>Viúvo(a)</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label>Regime de Bens</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="p1_regimeBens" value="Com. Parcial" /><span>Com. Parcial</span></label>
+                <label class="pill-option"><input type="radio" name="p1_regimeBens" value="Com. Total" /><span>Com. Total</span></label>
+                <label class="pill-option"><input type="radio" name="p1_regimeBens" value="Separação Total" /><span>Separação Total</span></label>
+                <label class="pill-option"><input type="radio" name="p1_regimeBens" value="Outros" /><span>Outros</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p1_numFilhos">Nº Filhos</label>
+              <input id="p1_numFilhos" name="p1_numFilhos" type="number" min="0" inputmode="numeric" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="sub-heading">Contato e Redes Sociais</div>
+          <div class="grid grid-3">
+            <div class="field span-2">
+              <label for="p1_emailPrincipal">E-mail (Principal) <span class="req">*</span></label>
+              <input id="p1_emailPrincipal" name="p1_emailPrincipal" type="email" required autocomplete="email" placeholder="seuemail@exemplo.com" />
+            </div>
+            <div class="field">
+              <label for="p1_emailSecundario">E-mail (Secundário)</label>
+              <input id="p1_emailSecundario" name="p1_emailSecundario" type="email" placeholder="Opcional" />
+            </div>
+            <div class="field">
+              <label for="p1_celular">Celular <span class="req">*</span></label>
+              <input id="p1_celular" name="p1_celular" type="tel" inputmode="tel" data-mask="phone" required placeholder="(11) 99999-9999" />
+            </div>
+            <div class="field">
+              <label for="p1_telResidencial">Telefone Residencial</label>
+              <input id="p1_telResidencial" name="p1_telResidencial" type="tel" inputmode="tel" data-mask="phone" placeholder="(11) 0000-0000" />
+            </div>
+            <div class="field">
+              <label for="p1_telRecado">Telefone para Recado</label>
+              <input id="p1_telRecado" name="p1_telRecado" type="tel" inputmode="tel" data-mask="phone" placeholder="(11) 00000-0000" />
+            </div>
+            <div class="field">
+              <label for="p1_facebook">Facebook</label>
+              <input id="p1_facebook" name="p1_facebook" type="text" placeholder="@usuario ou link" />
+            </div>
+            <div class="field">
+              <label for="p1_instagram">Instagram</label>
+              <input id="p1_instagram" name="p1_instagram" type="text" placeholder="@usuario" />
+            </div>
+          </div>
+
+          <div class="sub-heading">Residência Atual</div>
+          <div class="grid grid-4">
+            <div class="field span-full">
+              <label>Tipo de Residência</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="p1_tipoResidencia" value="Própria" /><span>Própria</span></label>
+                <label class="pill-option"><input type="radio" name="p1_tipoResidencia" value="Financiada" /><span>Financiada</span></label>
+                <label class="pill-option"><input type="radio" name="p1_tipoResidencia" value="Alugada" /><span>Alugada</span></label>
+                <label class="pill-option"><input type="radio" name="p1_tipoResidencia" value="Com os pais" /><span>Com os pais</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p1_cep">CEP</label>
+              <input id="p1_cep" name="p1_cep" type="text" inputmode="numeric" data-mask="cep" data-cep-prefix="p1_" placeholder="00000-000" />
+              <span class="field-hint">Preenche endereço automático</span>
+            </div>
+            <div class="field span-2">
+              <label for="p1_endereco">Endereço Residencial</label>
+              <input id="p1_endereco" name="p1_endereco" type="text" placeholder="Rua, Avenida, Número" />
+            </div>
+            <div class="field">
+              <label for="p1_complemento">Complemento</label>
+              <input id="p1_complemento" name="p1_complemento" type="text" placeholder="Apto, Bloco" />
+            </div>
+            <div class="field">
+              <label for="p1_bairro">Bairro</label>
+              <input id="p1_bairro" name="p1_bairro" type="text" />
+            </div>
+            <div class="field">
+              <label for="p1_municipio">Município</label>
+              <input id="p1_municipio" name="p1_municipio" type="text" />
+            </div>
+            <div class="field">
+              <label for="p1_uf">UF</label>
+              <input id="p1_uf" name="p1_uf" type="text" maxlength="2" style="text-transform:uppercase" placeholder="SP" />
+            </div>
+            <div class="field">
+              <label for="p1_tempoResidencia">Tempo de Residência</label>
+              <input id="p1_tempoResidencia" name="p1_tempoResidencia" type="text" placeholder="Ex: 5 anos" />
+            </div>
+          </div>
+
+          <div class="sub-heading">Dados Profissionais e Renda</div>
+          <div class="grid grid-4">
+            <div class="field span-2">
+              <label for="p1_profissao">Profissão</label>
+              <input id="p1_profissao" name="p1_profissao" type="text" />
+            </div>
+            <div class="field span-2">
+              <label for="p1_empresa">Empresa onde trabalha</label>
+              <input id="p1_empresa" name="p1_empresa" type="text" />
+            </div>
+            <div class="field span-2">
+              <label>É proprietário da mesma?</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="p1_proprietarioEmpresa" value="Sim" /><span>SIM</span></label>
+                <label class="pill-option"><input type="radio" name="p1_proprietarioEmpresa" value="Não" /><span>NÃO</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p1_cepComercial">CEP Comercial</label>
+              <input id="p1_cepComercial" name="p1_cepComercial" type="text" inputmode="numeric" data-mask="cep" data-cep-prefix="p1_com_" placeholder="00000-000" />
+            </div>
+            <div class="field">
+              <label for="p1_ufComercial">UF Comercial</label>
+              <input id="p1_ufComercial" name="p1_ufComercial" type="text" maxlength="2" style="text-transform:uppercase" placeholder="SP" />
+            </div>
+            <div class="field span-2">
+              <label for="p1_enderecoComercial">Endereço Comercial</label>
+              <input id="p1_enderecoComercial" name="p1_enderecoComercial" type="text" />
+            </div>
+            <div class="field span-2">
+              <label for="p1_municipioComercial">Município Comercial</label>
+              <input id="p1_municipioComercial" name="p1_municipioComercial" type="text" />
+            </div>
+            <div class="field">
+              <label for="p1_cargoAtual">Cargo Atual</label>
+              <input id="p1_cargoAtual" name="p1_cargoAtual" type="text" />
+            </div>
+            <div class="field">
+              <label for="p1_tempoServico">Tempo de Serviço</label>
+              <input id="p1_tempoServico" name="p1_tempoServico" type="text" placeholder="Ex: 3 anos" />
+            </div>
+            <div class="field">
+              <label for="p1_telComercial">Telefone Comercial</label>
+              <input id="p1_telComercial" name="p1_telComercial" type="tel" inputmode="tel" data-mask="phone" />
+            </div>
+            <div class="field">
+              <label for="p1_salario">Salário (R$)</label>
+              <input id="p1_salario" name="p1_salario" type="text" inputmode="decimal" data-mask="money" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="p1_dataAdmissao">Data Admissão</label>
+              <input id="p1_dataAdmissao" name="p1_dataAdmissao" type="date" />
+            </div>
+            <div class="field">
+              <label for="p1_outrasRendas">Outras Rendas (R$)</label>
+              <input id="p1_outrasRendas" name="p1_outrasRendas" type="text" inputmode="decimal" data-mask="money" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="p1_origemOutrasRendas">Origem das Outras Rendas</label>
+              <input id="p1_origemOutrasRendas" name="p1_origemOutrasRendas" type="text" placeholder="Ex: Aluguel, Autônomo" />
+            </div>
+            <div class="field">
+              <label for="p1_confirmacaoOutrasRendas">Dados para Confirmação</label>
+              <input id="p1_confirmacaoOutrasRendas" name="p1_confirmacaoOutrasRendas" type="text" placeholder="IR, Extrato, Contrato" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: 02 DADOS DO SEGUNDO PROPONENTE -->
+      <section class="step-panel" data-step="1">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="sec-tag">02</span> Dados do Segundo Proponente</div>
+            <button type="button" class="btn btn-outline btn-sm" data-open-ocr="p2_">Ler Doc (OCR)</button>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <strong>Incluir Segundo Proponente?</strong>
+              <small>Cônjuge, União Estável, Noivo(a) ou outro co-comprador</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="temSegundoProponente" name="temSegundoProponente" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="p2Container" style="display:none; margin-top:14px;">
+            <div class="grid grid-2" style="margin-bottom:12px;">
+              <div class="field span-full">
+                <label>Vínculo com o 1º Proponente</label>
+                <div class="pill-group">
+                  <label class="pill-option"><input type="radio" name="p2_vinculo" value="Cônjuge" /><span>Cônjuge</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_vinculo" value="União Estável" /><span>União Estável</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_vinculo" value="Noivo(a)" /><span>Noivo(a)</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_vinculo" value="Outros" /><span>Outros</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-heading">Identificação Pessoal</div>
+            <div class="grid grid-3">
+              <div class="field span-2">
+                <label for="p2_nome">Nome Completo</label>
+                <input id="p2_nome" name="p2_nome" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_cpf">CPF</label>
+                <input id="p2_cpf" name="p2_cpf" type="text" inputmode="numeric" data-mask="cpf" placeholder="000.000.000-00" />
+              </div>
+              <div class="field">
+                <label>Sexo</label>
+                <div class="pill-group">
+                  <label class="pill-option"><input type="radio" name="p2_sexo" value="M" /><span>M</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_sexo" value="F" /><span>F</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="p2_nacionalidade">Nacionalidade</label>
+                <input id="p2_nacionalidade" name="p2_nacionalidade" type="text" value="Brasileira" />
+              </div>
+              <div class="field">
+                <label for="p2_naturalDe">Natural de</label>
+                <input id="p2_naturalDe" name="p2_naturalDe" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_nascimento">Nascimento</label>
+                <input id="p2_nascimento" name="p2_nascimento" type="date" />
+              </div>
+              <div class="field">
+                <label for="p2_rg">RG</label>
+                <input id="p2_rg" name="p2_rg" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_escolaridade">Grau de Escolaridade</label>
+                <select id="p2_escolaridade" name="p2_escolaridade">
+                  <option value="">Selecione</option>
+                  <option>Fundamental Incompleto</option>
+                  <option>Fundamental Completo</option>
+                  <option>Médio Incompleto</option>
+                  <option>Médio Completo</option>
+                  <option>Superior Incompleto</option>
+                  <option>Superior Completo</option>
+                  <option>Pós-graduação / Mestrado / Doutorado</option>
+                </select>
+              </div>
+              <div class="field span-full">
+                <label for="p2_nomeMae">Nome da Mãe</label>
+                <input id="p2_nomeMae" name="p2_nomeMae" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_estadoCivil">Estado Civil</label>
+                <select id="p2_estadoCivil" name="p2_estadoCivil">
+                  <option value="">Selecione</option>
+                  <option>Solteiro(a)</option>
+                  <option>Casado(a)</option>
+                  <option>União Estável</option>
+                  <option>Divorciado(a)</option>
+                  <option>Separado(a)</option>
+                  <option>Viúvo(a)</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label>Regime de Bens</label>
+                <div class="pill-group">
+                  <label class="pill-option"><input type="radio" name="p2_regimeBens" value="Com. Parcial" /><span>Com. Parcial</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_regimeBens" value="Com. Total" /><span>Com. Total</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_regimeBens" value="Separação Total" /><span>Separação Total</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_regimeBens" value="Outros" /><span>Outros</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="p2_numFilhos">Nº Filhos</label>
+                <input id="p2_numFilhos" name="p2_numFilhos" type="number" min="0" inputmode="numeric" />
+              </div>
+            </div>
+
+            <div class="sub-heading">Contato e Redes Sociais</div>
+            <div class="grid grid-3">
+              <div class="field span-2">
+                <label for="p2_emailPrincipal">E-mail (Principal)</label>
+                <input id="p2_emailPrincipal" name="p2_emailPrincipal" type="email" />
+              </div>
+              <div class="field">
+                <label for="p2_emailSecundario">E-mail (Secundário)</label>
+                <input id="p2_emailSecundario" name="p2_emailSecundario" type="email" />
+              </div>
+              <div class="field">
+                <label for="p2_celular">Celular</label>
+                <input id="p2_celular" name="p2_celular" type="tel" inputmode="tel" data-mask="phone" />
+              </div>
+              <div class="field">
+                <label for="p2_telResidencial">Telefone Residencial</label>
+                <input id="p2_telResidencial" name="p2_telResidencial" type="tel" inputmode="tel" data-mask="phone" />
+              </div>
+              <div class="field">
+                <label for="p2_telRecado">Telefone para Recado</label>
+                <input id="p2_telRecado" name="p2_telRecado" type="tel" inputmode="tel" data-mask="phone" />
+              </div>
+              <div class="field">
+                <label for="p2_facebook">Facebook</label>
+                <input id="p2_facebook" name="p2_facebook" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_instagram">Instagram</label>
+                <input id="p2_instagram" name="p2_instagram" type="text" />
+              </div>
+            </div>
+
+            <div class="sub-heading" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>Residência Atual</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnCopyAddr">Copiar do 1º Proponente</button>
+            </div>
+            <div class="grid grid-4">
+              <div class="field span-full">
+                <label>Tipo de Residência</label>
+                <div class="pill-group">
+                  <label class="pill-option"><input type="radio" name="p2_tipoResidencia" value="Própria" /><span>Própria</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_tipoResidencia" value="Financiada" /><span>Financiada</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_tipoResidencia" value="Alugada" /><span>Alugada</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_tipoResidencia" value="Com os pais" /><span>Com os pais</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="p2_cep">CEP</label>
+                <input id="p2_cep" name="p2_cep" type="text" inputmode="numeric" data-mask="cep" data-cep-prefix="p2_" />
+              </div>
+              <div class="field span-2">
+                <label for="p2_endereco">Endereço Residencial</label>
+                <input id="p2_endereco" name="p2_endereco" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_complemento">Complemento</label>
+                <input id="p2_complemento" name="p2_complemento" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_bairro">Bairro</label>
+                <input id="p2_bairro" name="p2_bairro" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_municipio">Município</label>
+                <input id="p2_municipio" name="p2_municipio" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_uf">UF</label>
+                <input id="p2_uf" name="p2_uf" type="text" maxlength="2" style="text-transform:uppercase" />
+              </div>
+              <div class="field">
+                <label for="p2_tempoResidencia">Tempo de Residência</label>
+                <input id="p2_tempoResidencia" name="p2_tempoResidencia" type="text" />
+              </div>
+            </div>
+
+            <div class="sub-heading">Dados Profissionais e Renda</div>
+            <div class="grid grid-4">
+              <div class="field span-2">
+                <label for="p2_profissao">Profissão</label>
+                <input id="p2_profissao" name="p2_profissao" type="text" />
+              </div>
+              <div class="field span-2">
+                <label for="p2_empresa">Empresa onde trabalha</label>
+                <input id="p2_empresa" name="p2_empresa" type="text" />
+              </div>
+              <div class="field span-2">
+                <label>É proprietário da mesma?</label>
+                <div class="pill-group">
+                  <label class="pill-option"><input type="radio" name="p2_proprietarioEmpresa" value="Sim" /><span>SIM</span></label>
+                  <label class="pill-option"><input type="radio" name="p2_proprietarioEmpresa" value="Não" /><span>NÃO</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="p2_cepComercial">CEP Comercial</label>
+                <input id="p2_cepComercial" name="p2_cepComercial" type="text" inputmode="numeric" data-mask="cep" data-cep-prefix="p2_com_" />
+              </div>
+              <div class="field">
+                <label for="p2_ufComercial">UF Comercial</label>
+                <input id="p2_ufComercial" name="p2_ufComercial" type="text" maxlength="2" style="text-transform:uppercase" />
+              </div>
+              <div class="field span-2">
+                <label for="p2_enderecoComercial">Endereço Comercial</label>
+                <input id="p2_enderecoComercial" name="p2_enderecoComercial" type="text" />
+              </div>
+              <div class="field span-2">
+                <label for="p2_municipioComercial">Município Comercial</label>
+                <input id="p2_municipioComercial" name="p2_municipioComercial" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_cargoAtual">Cargo Atual</label>
+                <input id="p2_cargoAtual" name="p2_cargoAtual" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_tempoServico">Tempo de Serviço</label>
+                <input id="p2_tempoServico" name="p2_tempoServico" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_telComercial">Telefone Comercial</label>
+                <input id="p2_telComercial" name="p2_telComercial" type="tel" inputmode="tel" data-mask="phone" />
+              </div>
+              <div class="field">
+                <label for="p2_salario">Salário (R$)</label>
+                <input id="p2_salario" name="p2_salario" type="text" inputmode="decimal" data-mask="money" placeholder="0,00" />
+              </div>
+              <div class="field">
+                <label for="p2_dataAdmissao">Data Admissão</label>
+                <input id="p2_dataAdmissao" name="p2_dataAdmissao" type="date" />
+              </div>
+              <div class="field">
+                <label for="p2_outrasRendas">Outras Rendas (R$)</label>
+                <input id="p2_outrasRendas" name="p2_outrasRendas" type="text" inputmode="decimal" data-mask="money" placeholder="0,00" />
+              </div>
+              <div class="field">
+                <label for="p2_origemOutrasRendas">Origem Outras Rendas</label>
+                <input id="p2_origemOutrasRendas" name="p2_origemOutrasRendas" type="text" />
+              </div>
+              <div class="field">
+                <label for="p2_confirmacaoOutrasRendas">Dados para Confirmação</label>
+                <input id="p2_confirmacaoOutrasRendas" name="p2_confirmacaoOutrasRendas" type="text" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: 03 DADOS PARA ANÁLISE DE CRÉDITO -->
+      <section class="step-panel" data-step="2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="sec-tag">03</span> Dados para Análise de Crédito</div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label>Já utilizou recursos do FGTS para aquisição de imóvel?</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="ac_usouFgts" value="Sim" /><span>Sim</span></label>
+                <label class="pill-option"><input type="radio" name="ac_usouFgts" value="Não" /><span>Não</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Já foi beneficiado com subsídio do FGTS para aquisição de imóvel?</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="ac_subsidioFgts" value="Sim" /><span>Sim</span></label>
+                <label class="pill-option"><input type="radio" name="ac_subsidioFgts" value="Não" /><span>Não</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>É proprietário de imóvel ou fração?</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="ac_proprietarioImovel" value="Sim" /><span>Sim</span></label>
+                <label class="pill-option"><input type="radio" name="ac_proprietarioImovel" value="Não" /><span>Não</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div id="imoveisPropriosBox" style="display:none; margin-top:12px;">
+            <div class="sub-heading">Se sim, qual o endereço e fração?</div>
+            <div class="grid grid-4">
+              <div class="field">
+                <label for="ac_fracao1">Fração 1 (%)</label>
+                <input id="ac_fracao1" name="ac_fracao1" type="text" inputmode="decimal" placeholder="Ex: 50%" />
+              </div>
+              <div class="field span-3">
+                <label for="ac_endProp1">Endereço 1</label>
+                <input id="ac_endProp1" name="ac_endProp1" type="text" placeholder="Endereço completo do imóvel" />
+              </div>
+              <div class="field">
+                <label for="ac_fracao2">Fração 2 (%)</label>
+                <input id="ac_fracao2" name="ac_fracao2" type="text" inputmode="decimal" placeholder="Opcional" />
+              </div>
+              <div class="field span-3">
+                <label for="ac_endProp2">Endereço 2</label>
+                <input id="ac_endProp2" name="ac_endProp2" type="text" placeholder="Opcional" />
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-heading">Outros Bens</div>
+          <div class="field">
+            <label for="ac_outrosBens">Aplicações financeiras / Investimentos / Ações / Empresas em que participa</label>
+            <textarea id="ac_outrosBens" name="ac_outrosBens" placeholder="Descreva se possuir"></textarea>
+          </div>
+
+          <div class="sub-heading">Imóvel Pretendido</div>
+          <div class="grid grid-4">
+            <div class="field">
+              <label for="im_cep">CEP do Imóvel</label>
+              <input id="im_cep" name="im_cep" type="text" inputmode="numeric" data-mask="cep" data-cep-prefix="im_" placeholder="00000-000" />
+            </div>
+            <div class="field span-2">
+              <label for="im_endereco">Endereço do Imóvel</label>
+              <input id="im_endereco" name="im_endereco" type="text" placeholder="Rua, Avenida, Número" />
+            </div>
+            <div class="field">
+              <label for="im_complemento">Complemento / Unidade</label>
+              <input id="im_complemento" name="im_complemento" type="text" placeholder="Ex: Apto 42" />
+            </div>
+            <div class="field">
+              <label for="im_bairro">Bairro</label>
+              <input id="im_bairro" name="im_bairro" type="text" />
+            </div>
+            <div class="field">
+              <label for="im_municipio">Município</label>
+              <input id="im_municipio" name="im_municipio" type="text" />
+            </div>
+            <div class="field">
+              <label for="im_uf">UF</label>
+              <input id="im_uf" name="im_uf" type="text" maxlength="2" style="text-transform:uppercase" placeholder="SP" />
+            </div>
+            <div class="field">
+              <label for="im_vagas">Nº de Vagas de Garagem</label>
+              <input id="im_vagas" name="im_vagas" type="number" min="0" inputmode="numeric" placeholder="0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: 04 VALORES DA OPERAÇÃO -->
+      <section class="step-panel" data-step="3">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="sec-tag">04</span> Valores da Operação</div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="op_valorVenda">1 - Valor de Venda (2+4+5) (R$)</label>
+              <input id="op_valorVenda" name="op_valorVenda" type="text" inputmode="decimal" data-mask="money" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="op_entrada">2 - Entrada (Rec. Próprios) (R$)</label>
+              <input id="op_entrada" name="op_entrada" type="text" inputmode="decimal" data-mask="money" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label>3 - Utilizará FGTS?</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="op_utilizaraFgts" value="Sim" /><span>Sim</span></label>
+                <label class="pill-option"><input type="radio" name="op_utilizaraFgts" value="Não" /><span>Não</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="op_valorFgts">4 - Valor do FGTS a utilizar (R$)</label>
+              <input id="op_valorFgts" name="op_valorFgts" type="text" inputmode="decimal" data-mask="money" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="op_valorFinanciamento">5 - Valor do Financiamento (R$)</label>
+              <input id="op_valorFinanciamento" name="op_valorFinanciamento" type="text" inputmode="decimal" data-mask="money" placeholder="Calculado automaticamente (1 - 2 - 4)" />
+              <span class="field-hint">Calculado automaticamente ou edite se necessário</span>
+            </div>
+            <div class="field">
+              <label for="op_prazo">Prazo (Anos)</label>
+              <input id="op_prazo" name="op_prazo" type="number" min="1" max="35" inputmode="numeric" placeholder="Ex: 30" />
+            </div>
+            <div class="field span-full">
+              <label>Amortização</label>
+              <div class="pill-group">
+                <label class="pill-option"><input type="radio" name="op_amortizacao" value="Tabela Price" /><span>Tabela Price</span></label>
+                <label class="pill-option"><input type="radio" name="op_amortizacao" value="SAC" /><span>SAC</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div class="calc-item">
+              <small>Valor de Venda</small>
+              <strong id="sumVenda">R$ 0,00</strong>
+            </div>
+            <div class="calc-item">
+              <small>Financiamento Estimado</small>
+              <strong id="sumFinanc">R$ 0,00</strong>
+            </div>
+            <div class="calc-item">
+              <small>Renda Familiar Somada</small>
+              <strong id="sumRenda">R$ 0,00</strong>
+            </div>
+            <div class="calc-item">
+              <small>Sistema / Prazo</small>
+              <strong id="sumSistema">—</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: UPLOAD DE DOCUMENTOS (FIREBASE STORAGE) -->
+      <section class="step-panel" data-step="4">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="sec-tag">DOC</span> Carregar Documentos</div>
+          </div>
+          <p class="field-hint" style="margin-bottom:12px;">
+            Envie fotos nítidas ou PDFs (máx. 15 MB por arquivo). No celular, toque em <strong>Anexar / Câmera</strong> para fotografar na hora.
+          </p>
+
+          <div class="doc-list" id="docList"></div>
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+            <button type="button" class="btn btn-teal" id="btnStep5Ocr" style="width:100%;" data-open-ocr="p1_">
+              Extrair Dados dos Documentos Carregados (OCR)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 6: 05 DECLARAÇÃO, AUTORIZAÇÃO E ASSINATURAS + 06 OBSERVAÇÕES -->
+      <section class="step-panel" data-step="5">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="sec-tag">05</span> Declaração, Autorização e Assinaturas</div>
+          </div>
+
+          <div class="legal-box">
+            <p>O(s) Proponente(s) declara(m) que as informações aqui prestadas são corretas e verdadeiras, ficando as partes envolvidas na aquisição (Incorporadora, Empresa de Vendas, Empresas especializadas em processamento imobiliário e Corretores) isentas de quaisquer responsabilidades sobre as mesmas.</p>
+            <p>O(s) Proponente(s) autoriza(m) que as empresas envolvidas busquem informações cadastrais nos Órgãos de Proteção de Crédito: Segan / Serasa ou outros.</p>
+            <p>Os documentos solicitados para análise são exigências das instituições financeiras, sendo tratados com confidencialidade.</p>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="dec_aceite" name="dec_aceite" />
+            <span>Li, concordo e autorizo as consultas cadastrais acima descritas.</span>
+          </label>
+
+          <div class="grid grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label for="dec_local">Local</label>
+              <input id="dec_local" name="dec_local" type="text" placeholder="Ex: São Paulo - SP" />
+            </div>
+            <div class="field">
+              <label for="dec_data">Data</label>
+              <input id="dec_data" name="dec_data" type="date" />
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:14px;">
+            <div class="sig-box">
+              <div class="sig-header">
+                <span>Assinatura — Primeiro Proponente</span>
+                <button type="button" class="btn btn-outline btn-sm" data-clear-sig="sig1">Limpar</button>
+              </div>
+              <canvas id="sig1" class="sig-canvas"></canvas>
+            </div>
+
+            <div class="sig-box" id="sig2Box" style="display:none;">
+              <div class="sig-header">
+                <span>Assinatura — Segundo Proponente</span>
+                <button type="button" class="btn btn-outline btn-sm" data-clear-sig="sig2">Limpar</button>
+              </div>
+              <canvas id="sig2" class="sig-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="sec-tag">06</span> Observações</div>
+          </div>
+          <div class="field">
+            <label for="observacoes">Informações adicionais relevantes para análise</label>
+            <textarea id="observacoes" name="observacoes" placeholder="Digite aqui observações complementares..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 7: REVISÃO E ENVIO -->
+      <section class="step-panel" data-step="6">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="sec-tag">OK</span> Revisão Final e Envio</div>
+          </div>
+
+          <div id="reviewContainer" class="review-grid"></div>
+
+          <div class="grid grid-2 no-print" style="margin-top:16px;">
+            <button type="button" class="btn btn-outline" id="btnPrintPdf">Imprimir / Salvar PDF</button>
+            <button type="button" class="btn btn-teal" id="btnSaveDraft">Salvar Rascunho na Nuvem</button>
+            <button type="button" class="btn btn-primary span-full" id="btnSubmitFicha">Enviar Ficha Completa para Análise</button>
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="btn btn-outline" id="btnPrev">Anterior</button>
+      <button type="button" class="btn btn-outline" id="btnQuickSave">Salvar</button>
+      <button type="button" class="btn btn-primary" id="btnNext">Próximo</button>
+    </div>
+  </footer>
+
+  <!-- Modal OCR -->
+  <div class="modal-backdrop" id="ocrModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Extração de Dados por OCR</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="ocrModal">Fechar</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        Após carregar todos os documentos na etapa 5, clique no botão abaixo para ler todos os arquivos de uma vez e preencher a ficha automaticamente.
+      </p>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label for="ocrTarget">Preencher dados em</label>
+        <select id="ocrTarget">
+          <option value="p1_">1º Proponente</option>
+          <option value="p2_">2º Proponente</option>
+        </select>
+      </div>
+
+      <div id="ocrDocsSummary" style="padding:10px 12px; border-radius:10px; background:var(--teal-light); color:var(--teal-dark); font-size:12px; font-weight:600; margin-bottom:10px;">
+        Nenhum documento carregado ainda.
+      </div>
+
+      <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; margin-bottom:12px;">
+        <input type="checkbox" id="ocrHighContrast" style="width:16px; height:16px; accent-color:var(--teal);" />
+        Alto contraste (fotos escuras/sombra)
+      </label>
+
+      <button type="button" class="btn btn-primary" id="btnStartBatchOcr" style="width:100%; margin-bottom:12px;">
+        Extrair Dados de Todos os Documentos
+      </button>
+
+      <div class="ocr-progress" id="ocrProgressBox">
+        <div id="ocrProgressText">Preparando OCR...</div>
+        <div class="ocr-progress-bar"><div id="ocrProgressBar"></div></div>
+      </div>
+
+      <div id="ocrResultsWrap" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <strong style="font-size:13px; color:var(--teal);">Campos Identificados</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="btnOcrToggleAll">Marcar/Desmarcar</button>
+        </div>
+        <div class="ocr-results" id="ocrResultsList"></div>
+        <button type="button" class="btn btn-primary" id="btnApplyOcr" style="width:100%; margin-top:12px;">Aplicar Campos Selecionados</button>
+      </div>
+
+      <details id="ocrRawDetails" style="display:none; margin-top:12px;">
+        <summary style="font-size:12px; font-weight:600; color:var(--muted); cursor:pointer;">Ver texto bruto reconhecido</summary>
+        <textarea id="ocrRawText" readonly style="width:100%; min-height:110px; margin-top:6px; padding:8px; border:1px solid var(--border); border-radius:8px; font-size:12px;"></textarea>
+      </details>
+    </div>
+  </div>
+
+  <!-- Modal Auth -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Conta e Sincronização</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal="authModal">Fechar</button>
+      </div>
+      <div id="authUserBox" style="display:none; margin-bottom:14px;">
+        <p style="font-size:13px; margin-bottom:10px;">Conectado como: <strong id="authEmailDisplay"></strong></p>
+        <button type="button" class="btn btn-outline" id="btnLogout" style="width:100%;">Sair da Conta</button>
+      </div>
+      <div id="authLoginBox">
+        <button type="button" class="btn btn-teal" id="btnGoogleLogin" style="width:100%; margin-bottom:12px;">Entrar com Google</button>
+        <div style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:10px;">ou com e-mail e senha</div>
+        <div class="grid">
+          <div class="field">
+            <label for="loginEmail">E-mail</label>
+            <input id="loginEmail" type="email" placeholder="corretor@skyformosa.com.br" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Senha</label>
+            <input id="loginPassword" type="password" placeholder="••••••" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btnEmailLogin">Entrar com E-mail</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Minhas Fichas -->
+  <div class="modal-backdrop" id="fichasModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Fichas Salvas no Firebase</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnNewFicha">Nova Ficha</button>
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="fichasModal">Fechar</button>
+        </div>
+      </div>
+      <div id="fichasListContainer">
+        <p style="font-size:13px; color:var(--muted);">Carregando fichas...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="firebase-config.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInAnonymously,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      deleteDoc,
+      query,
+      where,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const DOC_CATEGORIES = [
+      { id: "identidade", title: "RG ou CNH (1º e 2º Proponente)", desc: "Frente e verso legíveis, documento atualizado" },
+      { id: "cpf", title: "CPF (se não constar no RG/CNH)", desc: "Comprovante de situação cadastral ou cartão" },
+      { id: "residencia", title: "Comprovante de Residência", desc: "Conta de luz, água, gás ou telefone (últimos 60 dias)" },
+      { id: "renda", title: "Comprovante de Renda", desc: "3 últimos holerites, declaração de IR ou pró-labore" },
+      { id: "estado_civil", title: "Certidão de Estado Civil", desc: "Nascimento, Casamento ou Averbação de Divórcio" },
+      { id: "fgts", title: "Extrato do FGTS", desc: "Obrigatório caso utilize FGTS na operação" },
+      { id: "outros", title: "Outros Documentos", desc: "Carteira de trabalho, extratos bancários, etc." }
+    ];
+
+    const LOCAL_DRAFT_KEY = "sky_formosa_ficha_draft_v1";
+    const steps = Array.from(document.querySelectorAll(".step-panel"));
+    const stepPills = Array.from(document.querySelectorAll(".step-pill"));
+    const progressFill = document.getElementById("progressFill");
+    const form = document.getElementById("fichaForm");
+
+    let currentStep = 0;
+    let currentFichaId = localStorage.getItem("sky_formosa_ficha_id") || generateId();
+    let uploadedDocs = [];
+    const localFilesMap = {};
+    const docDataUrlCache = {};
+    let currentUser = null;
+    let currentRole = null;
+    let financManual = false;
+
+    const fbConfig = window.SKY_FIREBASE_CONFIG || {};
+    const hasFirebase = Boolean(fbConfig.apiKey && fbConfig.projectId);
+    let fbAuth = null, fbDb = null;
+
+    function generateId() {
+      return "ficha_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function setStatus(state, text) {
+      const dot = document.getElementById("statusDot");
+      const txt = document.getElementById("firebaseStatusText");
+      dot.className = "status-dot " + state;
+      txt.innerHTML = "";
+      txt.appendChild(dot);
+      txt.appendChild(document.createTextNode(" " + text));
+    }
+
+    // ---------- Masks & Formatting ----------
+    function onlyDigits(v) { return (v || "").replace(/\D/g, ""); }
+
+    function maskCPF(v) {
+      const d = onlyDigits(v).slice(0, 11);
+      return d.replace(/(\d{3})(\d)/, "$1.$2")
+              .replace(/(\d{3})(\d)/, "$1.$2")
+              .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    }
+
+    function maskCEP(v) {
+      const d = onlyDigits(v).slice(0, 8);
+      return d.replace(/(\d{5})(\d)/, "$1-$2");
+    }
+
+    function maskPhone(v) {
+      const d = onlyDigits(v).slice(0, 11);
+      if (d.length <= 10) {
+        return d.replace(/(\d{2})(\d)/, "($1) $2").replace(/(\d{4})(\d)/, "$1-$2");
+      }
+      return d.replace(/(\d{2})(\d)/, "($1) $2").replace(/(\d{5})(\d)/, "$1-$2");
+    }
+
+    function maskMoney(v) {
+      const d = onlyDigits(v);
+      if (!d) return "";
+      const num = (parseInt(d, 10) / 100).toFixed(2);
+      const [intPart, decPart] = num.split(".");
+      return intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + decPart;
+    }
+
+    function parseMoney(v) {
+      if (!v) return 0;
+      const clean = String(v).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, "");
+      return parseFloat(clean) || 0;
+    }
+
+    function formatBRL(num) {
+      return (num || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    // ---------- ViaCEP ----------
+    async function fetchViaCEP(cepDigits, prefix) {
+      if (cepDigits.length !== 8) return;
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${cepDigits}/json/`);
+        const data = await res.json();
+        if (data.erro) return;
+        const map = {
+          p1_: { end: "p1_endereco", bai: "p1_bairro", mun: "p1_municipio", uf: "p1_uf" },
+          p1_com_: { end: "p1_enderecoComercial", bai: null, mun: "p1_municipioComercial", uf: "p1_ufComercial" },
+          p2_: { end: "p2_endereco", bai: "p2_bairro", mun: "p2_municipio", uf: "p2_uf" },
+          p2_com_: { end: "p2_enderecoComercial", bai: null, mun: "p2_municipioComercial", uf: "p2_ufComercial" },
+          im_: { end: "im_endereco", bai: "im_bairro", mun: "im_municipio", uf: "im_uf" }
+        }[prefix];
+        if (!map) return;
+        if (map.end && data.logradouro && !document.getElementById(map.end).value) {
+          document.getElementById(map.end).value = data.logradouro;
+        }
+        if (map.bai && data.bairro) document.getElementById(map.bai).value = data.bairro;
+        if (map.mun && data.localidade) document.getElementById(map.mun).value = data.localidade;
+        if (map.uf && data.uf) document.getElementById(map.uf).value = data.uf;
+        saveLocalDraft();
+      } catch (e) {
+        // Silently ignore offline ViaCEP errors
+      }
+    }
+
+    // ---------- Calculations ----------
+    function updateCalculations() {
+      const venda = parseMoney(document.getElementById("op_valorVenda").value);
+      const entrada = parseMoney(document.getElementById("op_entrada").value);
+      const fgtsRadio = form.querySelector('input[name="op_utilizaraFgts"]:checked');
+      const usaFgts = fgtsRadio ? fgtsRadio.value === "Sim" : true;
+      const fgts = usaFgts ? parseMoney(document.getElementById("op_valorFgts").value) : 0;
+
+      if (!financManual && venda > 0) {
+        const calcFinanc = Math.max(0, venda - entrada - fgts);
+        document.getElementById("op_valorFinanciamento").value = maskMoney(Math.round(calcFinanc * 100).toString());
+      }
+
+      const financ = parseMoney(document.getElementById("op_valorFinanciamento").value);
+      const renda1 = parseMoney(document.getElementById("p1_salario").value) + parseMoney(document.getElementById("p1_outrasRendas").value);
+      const temP2 = document.getElementById("temSegundoProponente").checked;
+      const renda2 = temP2
+        ? parseMoney(document.getElementById("p2_salario").value) + parseMoney(document.getElementById("p2_outrasRendas").value)
+        : 0;
+
+      const amort = form.querySelector('input[name="op_amortizacao"]:checked')?.value || "—";
+      const prazo = document.getElementById("op_prazo").value ? `${document.getElementById("op_prazo").value} anos` : "—";
+
+      document.getElementById("sumVenda").textContent = formatBRL(venda);
+      document.getElementById("sumFinanc").textContent = formatBRL(financ);
+      document.getElementById("sumRenda").textContent = formatBRL(renda1 + renda2);
+      document.getElementById("sumSistema").textContent = `${amort} / ${prazo}`;
+    }
+
+    // ---------- Signature Canvas ----------
+    const sigPads = {};
+    function initSignaturePad(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+      let hasInk = false;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const dataUrl = hasInk ? canvas.toDataURL() : null;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#0f172a";
+        if (dataUrl) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = dataUrl;
+        }
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function start(e) {
+        drawing = true;
+        hasInk = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      function end() {
+        if (!drawing) return;
+        drawing = false;
+        saveLocalDraft();
+      }
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: true });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", end);
+
+      sigPads[canvasId] = {
+        resize,
+        clear() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          hasInk = false;
+          saveLocalDraft();
+        },
+        toDataURL() { return hasInk ? canvas.toDataURL("image/png") : ""; },
+        loadDataURL(url) {
+          if (!url) return;
+          hasInk = true;
+          const img = new Image();
+          img.onload = () => {
+            const rect = canvas.getBoundingClientRect();
+            ctx.drawImage(img, 0, 0, rect.width || 300, rect.height || 160);
+          };
+          img.src = url;
+        }
+      };
+    }
+
+    // ---------- Document Upload UI & Firebase Storage ----------
+    function renderDocCategories() {
+      const container = document.getElementById("docList");
+      container.innerHTML = "";
+      DOC_CATEGORIES.forEach((cat) => {
+        const items = uploadedDocs.filter((d) => d.category === cat.id);
+        const card = document.createElement("div");
+        card.className = "doc-card" + (items.length ? " has-files" : "");
+        card.innerHTML = `
+          <div class="doc-top">
+            <div>
+              <div class="doc-title">${cat.title}</div>
+              <div class="doc-desc">${cat.desc}</div>
+            </div>
+            <label class="upload-label">
+              <span>Anexar / Câmera</span>
+              <input type="file" accept="image/*,application/pdf" multiple data-doc-cat="${cat.id}" />
+            </label>
+          </div>
+          <div class="uploaded-items" id="items_${cat.id}"></div>
+        `;
+        const itemsEl = card.querySelector(`#items_${cat.id}`);
+        items.forEach((docItem) => {
+          const row = document.createElement("div");
+          row.className = "uploaded-item";
+          const isPdf = docItem.type === "application/pdf" || docItem.name.toLowerCase().endsWith(".pdf");
+          const thumbSrc = docItem.preview || docDataUrlCache[docItem.id] || "";
+          const thumbHtml = isPdf
+            ? `<div class="uploaded-thumb">PDF</div>`
+            : `<img class="uploaded-thumb" src="${thumbSrc}" alt="" />`;
+          const isCloud = docItem.status === "uploaded" || Boolean(docItem.docPath);
+          const statusText = docItem.status === "uploading"
+            ? `Compactando e salvando (${docItem.progress || 0}%)...`
+            : docItem.status === "error"
+              ? `Erro: ${docItem.errorMsg || "falha no envio"}`
+              : isCloud ? "Salvo no Firestore" : "Local (não enviado)";
+          row.innerHTML = `
+            <div class="uploaded-info">
+              ${thumbHtml}
+              <div>
+                <div class="uploaded-name" title="${docItem.name}">${docItem.name}</div>
+                <div class="uploaded-meta" style="${docItem.status === "error" ? "color:var(--danger);font-weight:600;" : ""}">${(docItem.size / 1024).toFixed(0)} KB • ${statusText}</div>
+                ${docItem.status === "uploading" ? `<div class="upload-progress"><div style="width:${docItem.progress || 0}%"></div></div>` : ""}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              ${(docItem.status === "error" || docItem.status === "local") && localFilesMap[docItem.id] ? `<button type="button" class="btn btn-teal btn-sm" data-retry-doc="${docItem.id}">Reenviar</button>` : ""}
+              ${(isCloud || thumbSrc) ? `<button type="button" class="btn btn-outline btn-sm" data-view-doc="${docItem.id}">Ver</button>` : ""}
+              ${(isCloud || localFilesMap[docItem.id]) ? `<button type="button" class="btn btn-teal btn-sm" data-download-doc="${docItem.id}">Baixar</button>` : ""}
+              <button type="button" class="btn-remove" data-remove-doc="${docItem.id}">Excluir</button>
+            </div>
+          `;
+          itemsEl.appendChild(row);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function inferContentType(file) {
+      if (file.type && /^(image\/|application\/pdf)/.test(file.type)) return file.type;
+      const ext = (file.name || "").split(".").pop().toLowerCase();
+      if (ext === "pdf") return "application/pdf";
+      if (ext === "png") return "image/png";
+      if (ext === "webp") return "image/webp";
+      if (ext === "heic" || ext === "heif") return "image/heic";
+      return "image/jpeg";
+    }
+
+    async function compressFileForFirestore(file) {
+      const contentType = inferContentType(file);
+      if (contentType === "application/pdf") {
+        if (file.size > 18 * 1024 * 1024) {
+          throw new Error("PDF maior que 18 MB.");
+        }
+        const dataUrl = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = () => reject(new Error("Falha ao ler PDF"));
+          r.readAsDataURL(file);
+        });
+        return { dataUrl, type: "application/pdf", size: dataUrl.length };
+      }
+
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error("Formato de imagem não suportado"));
+        el.src = URL.createObjectURL(file);
+      });
+
+      const maxDim = 2200;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+      return { dataUrl, type: "image/jpeg", size: dataUrl.length };
+    }
+
+    async function uploadDocToFirestore(item, file) {
+      if (!hasFirebase || !fbDb || !currentUser) {
+        item.status = "local";
+        item.errorMsg = "Faça login para salvar na nuvem";
+        showToast("Faça login para enviar documentos ao Firestore.");
+        renderDocCategories();
+        return;
+      }
+      try {
+        item.status = "uploading";
+        item.progress = 15;
+        item.errorMsg = "";
+        renderDocCategories();
+
+        const compressed = await compressFileForFirestore(file);
+        item.type = compressed.type;
+        item.size = compressed.size;
+        docDataUrlCache[item.id] = compressed.dataUrl;
+
+        const docPath = `sky_formosa_fichas/${currentFichaId}/documentos/${item.id}`;
+        const CHUNK_SIZE = 650000;
+
+        if (compressed.dataUrl.length <= 750000) {
+          item.progress = 75;
+          renderDocCategories();
+          await setDoc(doc(fbDb, "sky_formosa_fichas", currentFichaId, "documentos", item.id), {
+            uid: currentUser.uid,
+            category: item.category,
+            name: item.name,
+            size: compressed.size,
+            type: compressed.type,
+            dataUrl: compressed.dataUrl,
+            isChunked: false,
+            createdAt: serverTimestamp()
+          });
+        } else {
+          const chunks = [];
+          for (let i = 0; i < compressed.dataUrl.length; i += CHUNK_SIZE) {
+            chunks.push(compressed.dataUrl.slice(i, i + CHUNK_SIZE));
+          }
+          await setDoc(doc(fbDb, "sky_formosa_fichas", currentFichaId, "documentos", item.id), {
+            uid: currentUser.uid,
+            category: item.category,
+            name: item.name,
+            size: compressed.size,
+            type: compressed.type,
+            dataUrl: "chunked",
+            isChunked: true,
+            chunkCount: chunks.length,
+            createdAt: serverTimestamp()
+          });
+          for (let i = 0; i < chunks.length; i++) {
+            await setDoc(doc(fbDb, "sky_formosa_fichas", currentFichaId, "documentos", item.id, "chunks", `c_${i}`), {
+              uid: currentUser.uid,
+              index: i,
+              data: chunks[i],
+              createdAt: serverTimestamp()
+            });
+            item.progress = 20 + Math.round(((i + 1) / chunks.length) * 75);
+            renderDocCategories();
+          }
+        }
+
+        item.docPath = docPath;
+        item.progress = 100;
+        item.status = "uploaded";
+        item.errorMsg = "";
+        saveLocalDraft();
+        renderDocCategories();
+        showToast(`Documento "${item.name}" salvo no Firestore!`);
+      } catch (err) {
+        console.error("Firestore doc upload error:", err);
+        item.status = "error";
+        item.errorMsg = err?.message || err?.code || "Erro ao salvar";
+        showToast("Erro: " + item.errorMsg);
+        renderDocCategories();
+      }
+    }
+
+    async function fetchDocDataUrl(item) {
+      if (docDataUrlCache[item.id]) return docDataUrlCache[item.id];
+      if (!fbDb) return "";
+      const snap = await getDoc(doc(fbDb, "sky_formosa_fichas", currentFichaId, "documentos", item.id));
+      if (!snap.exists()) return "";
+      const d = snap.data();
+      if (d.isChunked) {
+        const chunksSnap = await getDocs(collection(fbDb, "sky_formosa_fichas", currentFichaId, "documentos", item.id, "chunks"));
+        const parts = [];
+        chunksSnap.forEach((c) => parts.push(c.data()));
+        parts.sort((a, b) => a.index - b.index);
+        const full = parts.map((p) => p.data).join("");
+        docDataUrlCache[item.id] = full;
+        return full;
+      }
+      if (d.dataUrl) {
+        docDataUrlCache[item.id] = d.dataUrl;
+        return d.dataUrl;
+      }
+      return "";
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      const [header, b64] = dataUrl.split(",");
+      const mime = header.match(/data:([^;]+)/)?.[1] || "application/octet-stream";
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    async function handleFileUpload(files, category) {
+      for (const file of files) {
+        if (file.size > 18 * 1024 * 1024) {
+          showToast(`Arquivo "${file.name}" excede 18 MB.`);
+          continue;
+        }
+        const docId = "doc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        localFilesMap[docId] = file;
+        const contentType = inferContentType(file);
+        const preview = contentType.startsWith("image/") ? URL.createObjectURL(file) : "";
+        const item = {
+          id: docId,
+          category,
+          name: file.name,
+          size: file.size,
+          type: contentType,
+          preview,
+          docPath: "",
+          status: hasFirebase && fbDb && currentUser ? "uploading" : "local",
+          progress: 0,
+          errorMsg: ""
+        };
+        uploadedDocs.push(item);
+        uploadDocToFirestore(item, file);
+      }
+    }
+
+    // ---------- Data Serialization ----------
+    function collectFormData() {
+      const fd = new FormData(form);
+      const val = (k) => (fd.get(k) || "").toString().trim();
+      const radio = (k) => form.querySelector(`input[name="${k}"]:checked`)?.value || "";
+
+      const getProponente = (p) => ({
+        vinculo: p === "p2_" ? radio("p2_vinculo") : "Titular",
+        nome: val(p + "nome"),
+        cpf: val(p + "cpf"),
+        sexo: radio(p + "sexo"),
+        nacionalidade: val(p + "nacionalidade"),
+        naturalDe: val(p + "naturalDe"),
+        nascimento: val(p + "nascimento"),
+        rg: val(p + "rg"),
+        escolaridade: val(p + "escolaridade"),
+        nomeMae: val(p + "nomeMae"),
+        estadoCivil: val(p + "estadoCivil"),
+        regimeBens: radio(p + "regimeBens"),
+        numFilhos: val(p + "numFilhos"),
+        emailPrincipal: val(p + "emailPrincipal"),
+        emailSecundario: val(p + "emailSecundario"),
+        celular: val(p + "celular"),
+        telResidencial: val(p + "telResidencial"),
+        telRecado: val(p + "telRecado"),
+        facebook: val(p + "facebook"),
+        instagram: val(p + "instagram"),
+        tipoResidencia: radio(p + "tipoResidencia"),
+        cep: val(p + "cep"),
+        endereco: val(p + "endereco"),
+        complemento: val(p + "complemento"),
+        bairro: val(p + "bairro"),
+        municipio: val(p + "municipio"),
+        uf: val(p + "uf").toUpperCase(),
+        tempoResidencia: val(p + "tempoResidencia"),
+        profissao: val(p + "profissao"),
+        empresa: val(p + "empresa"),
+        proprietarioEmpresa: radio(p + "proprietarioEmpresa"),
+        cepComercial: val(p + "cepComercial"),
+        enderecoComercial: val(p + "enderecoComercial"),
+        municipioComercial: val(p + "municipioComercial"),
+        ufComercial: val(p + "ufComercial").toUpperCase(),
+        cargoAtual: val(p + "cargoAtual"),
+        tempoServico: val(p + "tempoServico"),
+        telComercial: val(p + "telComercial"),
+        salario: val(p + "salario"),
+        dataAdmissao: val(p + "dataAdmissao"),
+        outrasRendas: val(p + "outrasRendas"),
+        origemOutrasRendas: val(p + "origemOutrasRendas"),
+        confirmacaoOutrasRendas: val(p + "confirmacaoOutrasRendas")
+      });
+
+      const temSegundoProponente = document.getElementById("temSegundoProponente").checked;
+
+      return {
+        temSegundoProponente,
+        proponente1: getProponente("p1_"),
+        proponente2: temSegundoProponente ? getProponente("p2_") : null,
+        analiseCredito: {
+          usouFgts: radio("ac_usouFgts"),
+          subsidioFgts: radio("ac_subsidioFgts"),
+          proprietarioImovel: radio("ac_proprietarioImovel"),
+          fracao1: val("ac_fracao1"),
+          endProp1: val("ac_endProp1"),
+          fracao2: val("ac_fracao2"),
+          endProp2: val("ac_endProp2"),
+          outrosBens: val("ac_outrosBens"),
+          imovelCep: val("im_cep"),
+          imovelEndereco: val("im_endereco"),
+          imovelComplemento: val("im_complemento"),
+          imovelBairro: val("im_bairro"),
+          imovelMunicipio: val("im_municipio"),
+          imovelUf: val("im_uf").toUpperCase(),
+          imovelVagas: val("im_vagas")
+        },
+        operacao: {
+          valorVenda: val("op_valorVenda"),
+          entrada: val("op_entrada"),
+          utilizaraFgts: radio("op_utilizaraFgts"),
+          valorFgts: val("op_valorFgts"),
+          valorFinanciamento: val("op_valorFinanciamento"),
+          prazoAnos: val("op_prazo"),
+          amortizacao: radio("op_amortizacao")
+        },
+        documentos: uploadedDocs.map((d) => ({
+          id: d.id,
+          category: d.category,
+          name: d.name,
+          size: d.size,
+          type: d.type,
+          docPath: d.docPath || ""
+        })),
+        declaracao: {
+          aceite: document.getElementById("dec_aceite").checked,
+          local: val("dec_local"),
+          data: val("dec_data"),
+          assinatura1: sigPads.sig1 ? sigPads.sig1.toDataURL() : "",
+          assinatura2: temSegundoProponente && sigPads.sig2 ? sigPads.sig2.toDataURL() : ""
+        },
+        observacoes: val("observacoes")
+      };
+    }
+
+    function applyDataToForm(data) {
+      if (!data) return;
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v || "";
+      };
+      const setRadio = (name, v) => {
+        if (!v) return;
+        const el = form.querySelector(`input[name="${name}"][value="${v}"]`);
+        if (el) el.checked = true;
+      };
+      const fillProp = (p, obj) => {
+        if (!obj) return;
+        if (p === "p2_") setRadio("p2_vinculo", obj.vinculo);
+        setVal(p + "nome", obj.nome);
+        setVal(p + "cpf", obj.cpf);
+        setRadio(p + "sexo", obj.sexo);
+        setVal(p + "nacionalidade", obj.nacionalidade || "Brasileira");
+        setVal(p + "naturalDe", obj.naturalDe);
+        setVal(p + "nascimento", obj.nascimento);
+        setVal(p + "rg", obj.rg);
+        setVal(p + "escolaridade", obj.escolaridade);
+        setVal(p + "nomeMae", obj.nomeMae);
+        setVal(p + "estadoCivil", obj.estadoCivil);
+        setRadio(p + "regimeBens", obj.regimeBens);
+        setVal(p + "numFilhos", obj.numFilhos);
+        setVal(p + "emailPrincipal", obj.emailPrincipal);
+        setVal(p + "emailSecundario", obj.emailSecundario);
+        setVal(p + "celular", obj.celular);
+        setVal(p + "telResidencial", obj.telResidencial);
+        setVal(p + "telRecado", obj.telRecado);
+        setVal(p + "facebook", obj.facebook);
+        setVal(p + "instagram", obj.instagram);
+        setRadio(p + "tipoResidencia", obj.tipoResidencia);
+        setVal(p + "cep", obj.cep);
+        setVal(p + "endereco", obj.endereco);
+        setVal(p + "complemento", obj.complemento);
+        setVal(p + "bairro", obj.bairro);
+        setVal(p + "municipio", obj.municipio);
+        setVal(p + "uf", obj.uf);
+        setVal(p + "tempoResidencia", obj.tempoResidencia);
+        setVal(p + "profissao", obj.profissao);
+        setVal(p + "empresa", obj.empresa);
+        setRadio(p + "proprietarioEmpresa", obj.proprietarioEmpresa);
+        setVal(p + "cepComercial", obj.cepComercial);
+        setVal(p + "enderecoComercial", obj.enderecoComercial);
+        setVal(p + "municipioComercial", obj.municipioComercial);
+        setVal(p + "ufComercial", obj.ufComercial);
+        setVal(p + "cargoAtual", obj.cargoAtual);
+        setVal(p + "tempoServico", obj.tempoServico);
+        setVal(p + "telComercial", obj.telComercial);
+        setVal(p + "salario", obj.salario);
+        setVal(p + "dataAdmissao", obj.dataAdmissao);
+        setVal(p + "outrasRendas", obj.outrasRendas);
+        setVal(p + "origemOutrasRendas", obj.origemOutrasRendas);
+        setVal(p + "confirmacaoOutrasRendas", obj.confirmacaoOutrasRendas);
+      };
+
+      fillProp("p1_", data.proponente1);
+      const p2Toggle = document.getElementById("temSegundoProponente");
+      p2Toggle.checked = Boolean(data.temSegundoProponente);
+      toggleP2(p2Toggle.checked);
+      if (data.proponente2) fillProp("p2_", data.proponente2);
+
+      if (data.analiseCredito) {
+        const ac = data.analiseCredito;
+        setRadio("ac_usouFgts", ac.usouFgts);
+        setRadio("ac_subsidioFgts", ac.subsidioFgts);
+        setRadio("ac_proprietarioImovel", ac.proprietarioImovel);
+        toggleImoveisProp(ac.proprietarioImovel === "Sim");
+        setVal("ac_fracao1", ac.fracao1);
+        setVal("ac_endProp1", ac.endProp1);
+        setVal("ac_fracao2", ac.fracao2);
+        setVal("ac_endProp2", ac.endProp2);
+        setVal("ac_outrosBens", ac.outrosBens);
+        setVal("im_cep", ac.imovelCep);
+        setVal("im_endereco", ac.imovelEndereco);
+        setVal("im_complemento", ac.imovelComplemento);
+        setVal("im_bairro", ac.imovelBairro);
+        setVal("im_municipio", ac.imovelMunicipio);
+        setVal("im_uf", ac.imovelUf);
+        setVal("im_vagas", ac.imovelVagas);
+      }
+
+      if (data.operacao) {
+        const op = data.operacao;
+        setVal("op_valorVenda", op.valorVenda);
+        setVal("op_entrada", op.entrada);
+        setRadio("op_utilizaraFgts", op.utilizaraFgts);
+        setVal("op_valorFgts", op.valorFgts);
+        setVal("op_valorFinanciamento", op.valorFinanciamento);
+        setVal("op_prazo", op.prazoAnos);
+        setRadio("op_amortizacao", op.amortizacao);
+      }
+
+      if (Array.isArray(data.documentos)) {
+        uploadedDocs = data.documentos.map((d) => ({ ...d, status: d.docPath ? "uploaded" : "local" }));
+        renderDocCategories();
+      }
+
+      if (data.declaracao) {
+        document.getElementById("dec_aceite").checked = Boolean(data.declaracao.aceite);
+        setVal("dec_local", data.declaracao.local);
+        setVal("dec_data", data.declaracao.data);
+        if (data.declaracao.assinatura1 && sigPads.sig1) sigPads.sig1.loadDataURL(data.declaracao.assinatura1);
+        if (data.declaracao.assinatura2 && sigPads.sig2) sigPads.sig2.loadDataURL(data.declaracao.assinatura2);
+      }
+
+      setVal("observacoes", data.observacoes);
+      updateCalculations();
+    }
+
+    function saveLocalDraft() {
+      try {
+        localStorage.setItem("sky_formosa_ficha_id", currentFichaId);
+        localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(collectFormData()));
+      } catch (e) {}
+    }
+
+    // ---------- Stepper Navigation ----------
+    function goToStep(idx) {
+      currentStep = Math.max(0, Math.min(steps.length - 1, idx));
+      steps.forEach((s, i) => s.classList.toggle("active", i === currentStep));
+      stepPills.forEach((p, i) => {
+        p.classList.toggle("active", i === currentStep);
+        p.classList.toggle("done", i < currentStep);
+        if (i === currentStep) p.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+      progressFill.style.width = (((currentStep + 1) / steps.length) * 100).toFixed(2) + "%";
+      document.getElementById("btnPrev").disabled = currentStep === 0;
+      document.getElementById("btnNext").style.display = currentStep === steps.length - 1 ? "none" : "inline-flex";
+
+      if (currentStep === 5) {
+        setTimeout(() => {
+          sigPads.sig1?.resize();
+          sigPads.sig2?.resize();
+        }, 50);
+      }
+      if (currentStep === 6) renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReview() {
+      const d = collectFormData();
+      const box = document.getElementById("reviewContainer");
+      const p1 = d.proponente1;
+      const p2 = d.proponente2;
+      box.innerHTML = `
+        <div class="review-block">
+          <h4><span>01. Primeiro Proponente</span><button type="button" class="btn btn-outline btn-sm" onclick="window.__goStep(0)">Editar</button></h4>
+          <div class="review-kv">
+            <div><span>Nome:</span> <strong>${p1.nome || "—"}</strong></div>
+            <div><span>CPF:</span> <strong>${p1.cpf || "—"}</strong></div>
+            <div><span>Celular:</span> <strong>${p1.celular || "—"}</strong></div>
+            <div><span>E-mail:</span> <strong>${p1.emailPrincipal || "—"}</strong></div>
+            <div><span>Salário:</span> <strong>R$ ${p1.salario || "0,00"}</strong></div>
+            <div><span>Cidade/UF:</span> <strong>${p1.municipio || "—"} / ${p1.uf || "—"}</strong></div>
+          </div>
+        </div>
+        <div class="review-block">
+          <h4><span>02. Segundo Proponente</span><button type="button" class="btn btn-outline btn-sm" onclick="window.__goStep(1)">Editar</button></h4>
+          <div class="review-kv">
+            ${d.temSegundoProponente && p2 ? `
+              <div><span>Vínculo:</span> <strong>${p2.vinculo || "—"}</strong></div>
+              <div><span>Nome:</span> <strong>${p2.nome || "—"}</strong></div>
+              <div><span>CPF:</span> <strong>${p2.cpf || "—"}</strong></div>
+              <div><span>Salário:</span> <strong>R$ ${p2.salario || "0,00"}</strong></div>
+            ` : `<div><span>Não incluído</span></div>`}
+          </div>
+        </div>
+        <div class="review-block">
+          <h4><span>03 & 04. Crédito e Operação</span><button type="button" class="btn btn-outline btn-sm" onclick="window.__goStep(3)">Editar</button></h4>
+          <div class="review-kv">
+            <div><span>Valor de Venda:</span> <strong>R$ ${d.operacao.valorVenda || "0,00"}</strong></div>
+            <div><span>Entrada:</span> <strong>R$ ${d.operacao.entrada || "0,00"}</strong></div>
+            <div><span>FGTS:</span> <strong>${d.operacao.utilizaraFgts || "—"} (R$ ${d.operacao.valorFgts || "0,00"})</strong></div>
+            <div><span>Financiamento:</span> <strong>R$ ${d.operacao.valorFinanciamento || "0,00"}</strong></div>
+            <div><span>Amortização / Prazo:</span> <strong>${d.operacao.amortizacao || "—"} / ${d.operacao.prazoAnos || "—"} anos</strong></div>
+          </div>
+        </div>
+        <div class="review-block">
+          <h4><span>Documentos e Assinatura</span><button type="button" class="btn btn-outline btn-sm" onclick="window.__goStep(4)">Editar</button></h4>
+          <div class="review-kv">
+            <div><span>Arquivos anexados:</span> <strong>${d.documentos.length} documento(s)</strong></div>
+            <div><span>Aceite legal:</span> <strong>${d.declaracao.aceite ? "Confirmado" : "Pendente"}</strong></div>
+          </div>
+        </div>
+      `;
+    }
+    window.__goStep = goToStep;
+
+    function toggleP2(show) {
+      document.getElementById("p2Container").style.display = show ? "block" : "none";
+      document.getElementById("sig2Box").style.display = show ? "block" : "none";
+    }
+
+    function toggleImoveisProp(show) {
+      document.getElementById("imoveisPropriosBox").style.display = show ? "block" : "none";
+    }
+
+    // ---------- Firebase Save & Load ----------
+    async function saveToFirestore(status) {
+      saveLocalDraft();
+      if (!hasFirebase || !fbDb || !currentUser) {
+        showToast("Rascunho salvo localmente. Faça login para enviar à nuvem.");
+        return false;
+      }
+
+      const data = collectFormData();
+      if (status === "enviada") {
+        if (!data.proponente1.nome || !data.proponente1.cpf || !data.proponente1.emailPrincipal || !data.proponente1.celular) {
+          showToast("Preencha Nome, CPF, E-mail e Celular do 1º Proponente.");
+          goToStep(0);
+          return false;
+        }
+        if (!data.declaracao.aceite) {
+          showToast("Confirme a Declaração e Autorização antes de enviar.");
+          goToStep(5);
+          return false;
+        }
+      }
+
+      try {
+        setStatus("syncing", "Salvando...");
+        const docRef = doc(fbDb, "sky_formosa_fichas", currentFichaId);
+        const existing = await getDoc(docRef);
+        const payload = {
+          uid: currentUser.uid,
+          status,
+          ...data,
+          updatedAt: serverTimestamp(),
+          createdAt: existing.exists() ? existing.data().createdAt : serverTimestamp()
+        };
+        const corretorParam = new URLSearchParams(window.location.search).get("corretor") || "";
+        const unidadeParam = new URLSearchParams(window.location.search).get("unidade") || "";
+        const emailCorretor = (currentUser.email || corretorParam).trim().toLowerCase();
+        if (emailCorretor) payload.corretorEmail = emailCorretor.slice(0, 160);
+        const unidadeVal = (unidadeParam || data.analiseCredito?.imovelComplemento || "").trim();
+        if (unidadeVal) payload.unidade = unidadeVal.slice(0, 60);
+
+        await setDoc(docRef, payload, { merge: true });
+        setStatus("online", "Sincronizado");
+        showToast(status === "enviada" ? "Ficha enviada para análise com sucesso!" : "Rascunho salvo no Firebase!");
+        return true;
+      } catch (err) {
+        console.error("Firestore save error:", err);
+        setStatus("offline", "Erro ao salvar");
+        showToast("Erro ao salvar no Firebase: " + (err.message || err.code));
+        return false;
+      }
+    }
+
+    async function loadUserFichas() {
+      const container = document.getElementById("fichasListContainer");
+      if (!hasFirebase || !fbDb || !currentUser) {
+        container.innerHTML = `<p style="font-size:13px; color:var(--muted);">Entre na sua conta para visualizar fichas salvas no Firebase.</p>`;
+        return;
+      }
+      container.innerHTML = `<p style="font-size:13px; color:var(--muted);">Carregando...</p>`;
+      try {
+        const colRef = collection(fbDb, "sky_formosa_fichas");
+        const isStaff = ["admin", "editor", "viewer"].includes(currentRole);
+        const q = isStaff
+          ? query(colRef, orderBy("updatedAt", "desc"))
+          : query(colRef, where("uid", "==", currentUser.uid));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          container.innerHTML = `<p style="font-size:13px; color:var(--muted);">Nenhuma ficha encontrada ainda.</p>`;
+          return;
+        }
+        container.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const nome = d.proponente1?.nome || "Sem nome";
+          const cpf = d.proponente1?.cpf || "CPF não informado";
+          const st = d.status || "rascunho";
+          const div = document.createElement("div");
+          div.className = "ficha-list-item";
+          div.innerHTML = `
+            <div>
+              <strong style="font-size:14px;">${nome}</strong>
+              <div style="font-size:12px; color:var(--muted);">${cpf} • ${d.documentos?.length || 0} doc(s)</div>
+              <span class="badge badge-${st}">${st === "enviada" ? "Enviada" : "Rascunho"}</span>
+            </div>
+            <button type="button" class="btn btn-teal btn-sm">Abrir</button>
+          `;
+          div.querySelector("button").addEventListener("click", () => {
+            currentFichaId = docSnap.id;
+            localStorage.setItem("sky_formosa_ficha_id", currentFichaId);
+            applyDataToForm(d);
+            saveLocalDraft();
+            document.getElementById("fichasModal").classList.remove("open");
+            showToast("Ficha carregada!");
+          });
+          container.appendChild(div);
+        });
+      } catch (err) {
+        container.innerHTML = `<p style="font-size:13px; color:var(--danger);">Erro ao carregar fichas: ${err.message}</p>`;
+      }
+    }
+
+    // ---------- Event Listeners ----------
+    stepPills.forEach((p) => p.addEventListener("click", () => goToStep(Number(p.dataset.step))));
+    document.getElementById("btnPrev").addEventListener("click", () => goToStep(currentStep - 1));
+    document.getElementById("btnNext").addEventListener("click", () => goToStep(currentStep + 1));
+    document.getElementById("btnQuickSave").addEventListener("click", () => saveToFirestore("rascunho"));
+    document.getElementById("btnSaveDraft").addEventListener("click", () => saveToFirestore("rascunho"));
+    document.getElementById("btnSubmitFicha").addEventListener("click", () => saveToFirestore("enviada"));
+    document.getElementById("btnPrintPdf").addEventListener("click", () => window.print());
+
+    document.getElementById("temSegundoProponente").addEventListener("change", (e) => {
+      toggleP2(e.target.checked);
+      updateCalculations();
+      saveLocalDraft();
+    });
+
+    form.querySelectorAll('input[name="ac_proprietarioImovel"]').forEach((r) => {
+      r.addEventListener("change", () => toggleImoveisProp(r.value === "Sim"));
+    });
+
+    document.getElementById("btnCopyAddr").addEventListener("click", () => {
+      ["cep", "endereco", "complemento", "bairro", "municipio", "uf", "tempoResidencia"].forEach((k) => {
+        document.getElementById("p2_" + k).value = document.getElementById("p1_" + k).value;
+      });
+      const r1 = form.querySelector('input[name="p1_tipoResidencia"]:checked');
+      if (r1) {
+        const r2 = form.querySelector(`input[name="p2_tipoResidencia"][value="${r1.value}"]`);
+        if (r2) r2.checked = true;
+      }
+      saveLocalDraft();
+      showToast("Endereço copiado do 1º Proponente.");
+    });
+
+    document.getElementById("op_valorFinanciamento").addEventListener("input", () => { financManual = true; });
+
+    form.addEventListener("input", (e) => {
+      const el = e.target;
+      const mask = el.dataset?.mask;
+      if (mask === "cpf") el.value = maskCPF(el.value);
+      if (mask === "cep") {
+        el.value = maskCEP(el.value);
+        const digits = onlyDigits(el.value);
+        if (digits.length === 8 && el.dataset.cepPrefix) fetchViaCEP(digits, el.dataset.cepPrefix);
+      }
+      if (mask === "phone") el.value = maskPhone(el.value);
+      if (mask === "money") el.value = maskMoney(el.value);
+
+      if (["op_valorVenda", "op_entrada", "op_valorFgts", "op_valorFinanciamento", "op_prazo", "p1_salario", "p1_outrasRendas", "p2_salario", "p2_outrasRendas"].includes(el.id)) {
+        updateCalculations();
+      }
+      saveLocalDraft();
+    });
+
+    form.addEventListener("change", () => {
+      updateCalculations();
+      saveLocalDraft();
+    });
+
+    document.getElementById("docList").addEventListener("change", (e) => {
+      if (e.target.matches('input[type="file"]')) {
+        handleFileUpload(Array.from(e.target.files), e.target.dataset.docCat);
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("docList").addEventListener("click", async (e) => {
+      const retryBtn = e.target.closest("[data-retry-doc]");
+      if (retryBtn) {
+        const docId = retryBtn.dataset.retryDoc;
+        const item = uploadedDocs.find((d) => d.id === docId);
+        const file = localFilesMap[docId];
+        if (item && file) uploadDocToFirestore(item, file);
+        return;
+      }
+      const viewBtn = e.target.closest("[data-view-doc]");
+      if (viewBtn) {
+        const docId = viewBtn.dataset.viewDoc;
+        const item = uploadedDocs.find((d) => d.id === docId);
+        if (!item) return;
+        showToast("Carregando documento...");
+        const src = item.preview || (await fetchDocDataUrl(item));
+        if (!src) return showToast("Documento não encontrado.");
+        const blobUrl = src.startsWith("data:") ? URL.createObjectURL(dataUrlToBlob(src)) : src;
+        window.open(blobUrl, "_blank", "noopener");
+        return;
+      }
+      const dlBtn = e.target.closest("[data-download-doc]");
+      if (dlBtn) {
+        const docId = dlBtn.dataset.downloadDoc;
+        const item = uploadedDocs.find((d) => d.id === docId);
+        if (!item) return;
+        showToast("Preparando download...");
+        let blobUrl = "";
+        if (localFilesMap[docId]) {
+          blobUrl = URL.createObjectURL(localFilesMap[docId]);
+        } else {
+          const src = await fetchDocDataUrl(item);
+          if (!src) return showToast("Documento não encontrado.");
+          blobUrl = URL.createObjectURL(dataUrlToBlob(src));
+        }
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = item.name || "documento";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        return;
+      }
+      const ocrBtn = e.target.closest("[data-ocr-doc]");
+      if (ocrBtn) {
+        const docId = ocrBtn.dataset.ocrDoc;
+        const item = uploadedDocs.find((d) => d.id === docId);
+        const fileOrUrl = localFilesMap[docId] || (item ? await fetchDocDataUrl(item) : "");
+        if (!fileOrUrl) {
+          showToast("Anexe o arquivo novamente para executar o OCR.");
+          return;
+        }
+        openOcrModal("p1_", item?.category);
+        runOcrPipeline(fileOrUrl, item?.name || "documento");
+        return;
+      }
+      const btn = e.target.closest("[data-remove-doc]");
+      if (!btn) return;
+      const docId = btn.dataset.removeDoc;
+      const idx = uploadedDocs.findIndex((d) => d.id === docId);
+      if (idx === -1) return;
+      const item = uploadedDocs[idx];
+      if (item.docPath && fbDb) {
+        try { await deleteDoc(doc(fbDb, "sky_formosa_fichas", currentFichaId, "documentos", docId)); } catch (err) {}
+      }
+      uploadedDocs.splice(idx, 1);
+      saveLocalDraft();
+      renderDocCategories();
+      showToast("Documento removido.");
+    });
+
+    document.querySelectorAll("[data-clear-sig]").forEach((btn) => {
+      btn.addEventListener("click", () => sigPads[btn.dataset.clearSig]?.clear());
+    });
+
+    // Modals
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => document.getElementById(btn.dataset.closeModal).classList.remove("open"));
+    });
+    document.getElementById("btnAuthModal").addEventListener("click", () => document.getElementById("authModal").classList.add("open"));
+    document.getElementById("btnBannerLogin").addEventListener("click", () => document.getElementById("authModal").classList.add("open"));
+    document.getElementById("btnMyFichas").addEventListener("click", () => {
+      document.getElementById("fichasModal").classList.add("open");
+      loadUserFichas();
+    });
+    document.getElementById("btnNewFicha").addEventListener("click", () => {
+      currentFichaId = generateId();
+      localStorage.setItem("sky_formosa_ficha_id", currentFichaId);
+      localStorage.removeItem(LOCAL_DRAFT_KEY);
+      form.reset();
+      uploadedDocs = [];
+      financManual = false;
+      sigPads.sig1?.clear();
+      sigPads.sig2?.clear();
+      toggleP2(false);
+      toggleImoveisProp(false);
+      renderDocCategories();
+      updateCalculations();
+      document.getElementById("fichasModal").classList.remove("open");
+      goToStep(0);
+      showToast("Nova ficha iniciada.");
+    });
+
+    // ---------- Initialize ----------
+    initSignaturePad("sig1");
+    initSignaturePad("sig2");
+    renderDocCategories();
+
+    if (!document.getElementById("dec_data").value) {
+      document.getElementById("dec_data").value = new Date().toISOString().slice(0, 10);
+    }
+
+    try {
+      const saved = localStorage.getItem(LOCAL_DRAFT_KEY);
+      if (saved) applyDataToForm(JSON.parse(saved));
+    } catch (e) {}
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramCliente = urlParams.get("cliente");
+    const paramUnidade = urlParams.get("unidade");
+    if (paramCliente && !document.getElementById("p1_nome").value) {
+      document.getElementById("p1_nome").value = paramCliente;
+    }
+    if (paramUnidade && !document.getElementById("im_complemento").value) {
+      document.getElementById("im_complemento").value = paramUnidade;
+    }
+
+    if (hasFirebase) {
+      const app = initializeApp(fbConfig);
+      fbAuth = getAuth(app);
+      fbDb = getFirestore(app);
+
+      onAuthStateChanged(fbAuth, async (user) => {
+        currentUser = user;
+        const banner = document.getElementById("authBanner");
+        if (user) {
+          banner.classList.remove("show");
+          const label = user.isAnonymous ? "Visitante" : (user.email || "Conectado");
+          setStatus("online", label);
+          document.getElementById("btnAuthModal").textContent = user.isAnonymous ? "Entrar" : "Conta";
+          document.getElementById("authUserBox").style.display = "block";
+          document.getElementById("authLoginBox").style.display = user.isAnonymous ? "block" : "none";
+          document.getElementById("authEmailDisplay").textContent = label;
+
+          if (user.email) {
+            try {
+              const permSnap = await getDoc(doc(fbDb, "sky_formosa_permissoes", user.email.toLowerCase()));
+              currentRole = permSnap.exists() ? permSnap.data().role : null;
+            } catch (e) { currentRole = null; }
+          } else {
+            currentRole = null;
+          }
+        } else {
+          setStatus("offline", "Desconectado");
+          document.getElementById("authUserBox").style.display = "none";
+          document.getElementById("authLoginBox").style.display = "block";
+          try {
+            await signInAnonymously(fbAuth);
+          } catch (err) {
+            banner.classList.add("show");
+          }
+        }
+      });
+
+      document.getElementById("btnGoogleLogin").addEventListener("click", async () => {
+        try {
+          await signInWithPopup(fbAuth, new GoogleAuthProvider());
+          document.getElementById("authModal").classList.remove("open");
+          showToast("Login realizado!");
+        } catch (err) {
+          showToast("Erro no login Google: " + err.message);
+        }
+      });
+
+      document.getElementById("btnEmailLogin").addEventListener("click", async () => {
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPassword").value;
+        if (!email || !pass) return showToast("Informe e-mail e senha.");
+        try {
+          await signInWithEmailAndPassword(fbAuth, email, pass);
+          document.getElementById("authModal").classList.remove("open");
+          showToast("Login realizado!");
+        } catch (err) {
+          showToast("Erro no login: " + err.message);
+        }
+      });
+
+      document.getElementById("btnLogout").addEventListener("click", async () => {
+        await signOut(fbAuth);
+        showToast("Sessão encerrada.");
+      });
+    } else {
+      setStatus("offline", "Modo Local");
+    }
+
+    goToStep(0);
+
+    // ---------- OCR Engine (Tesseract.js + PDF.js + Pré-processamento) ----------
+    const loadedScripts = {};
+    let ocrWorkerPromise = null;
+    let lastOcrSource = null;
+    let ocrRotation = 0;
+
+    function loadScript(src) {
+      if (loadedScripts[src]) return loadedScripts[src];
+      loadedScripts[src] = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("Falha ao carregar " + src));
+        document.head.appendChild(s);
+      });
+      return loadedScripts[src];
+    }
+
+    async function getOcrWorker() {
+      await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+      if (!ocrWorkerPromise) {
+        ocrWorkerPromise = (async () => {
+          const worker = await window.Tesseract.createWorker("por", 1, {
+            logger: (m) => {
+              if (m.status === "recognizing text" && typeof m.progress === "number") {
+                setOcrProgress(25 + Math.round(m.progress * 70), `Lendo texto (${Math.round(m.progress * 100)}%)...`);
+              }
+            }
+          });
+          await worker.setParameters({
+            tessedit_pageseg_mode: "6",
+            preserve_interword_spaces: "1"
+          });
+          return worker;
+        })();
+      }
+      return ocrWorkerPromise;
+    }
+
+    function computeOtsuThreshold(hist, total) {
+      let sum = 0;
+      for (let i = 0; i < 256; i++) sum += i * hist[i];
+      let sumB = 0, wB = 0, maxVar = 0, threshold = 128;
+      for (let t = 0; t < 256; t++) {
+        wB += hist[t];
+        if (wB === 0) continue;
+        const wF = total - wB;
+        if (wF === 0) break;
+        sumB += t * hist[t];
+        const mB = sumB / wB;
+        const mF = (sum - sumB) / wF;
+        const varBetween = wB * wF * (mB - mF) * (mB - mF);
+        if (varBetween > maxVar) {
+          maxVar = varBetween;
+          threshold = t;
+        }
+      }
+      return threshold;
+    }
+
+    async function preprocessImageForOcr(fileOrUrl, highContrast) {
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.crossOrigin = "anonymous";
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error("Não foi possível carregar a imagem."));
+        el.src = typeof fileOrUrl === "string" ? fileOrUrl : URL.createObjectURL(fileOrUrl);
+      });
+
+      const maxDim = 2200;
+      const scale = Math.min(2, maxDim / Math.max(img.width, img.height));
+      const rw = Math.max(1, Math.round(img.width * scale));
+      const rh = Math.max(1, Math.round(img.height * scale));
+      const rotated = ocrRotation === 90 || ocrRotation === 270;
+      const w = rotated ? rh : rw;
+      const h = rotated ? rw : rh;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate((ocrRotation * Math.PI) / 180);
+      ctx.drawImage(img, -rw / 2, -rh / 2, rw, rh);
+      ctx.restore();
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      const hist = new Uint32Array(256);
+      const grays = new Uint8Array(w * h);
+      const factor = highContrast ? 1.45 : 1.28;
+
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        gray = Math.max(0, Math.min(255, Math.round((gray - 128) * factor + 128)));
+        grays[p] = gray;
+        hist[gray]++;
+      }
+
+      const otsu = highContrast ? computeOtsuThreshold(hist, w * h) : -1;
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        const val = highContrast ? (grays[p] >= otsu ? 255 : 0) : grays[p];
+        d[i] = d[i + 1] = d[i + 2] = val;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      return canvas;
+    }
+
+    function setOcrProgress(pct, msg) {
+      const box = document.getElementById("ocrProgressBox");
+      box.classList.add("show");
+      document.getElementById("ocrProgressText").textContent = msg;
+      document.getElementById("ocrProgressBar").style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+
+    function openOcrModal(targetPrefix) {
+      if (targetPrefix) document.getElementById("ocrTarget").value = targetPrefix;
+      const summary = document.getElementById("ocrDocsSummary");
+      const btn = document.getElementById("btnStartBatchOcr");
+      if (!uploadedDocs.length) {
+        summary.textContent = "Nenhum documento carregado ainda. Anexe os arquivos na etapa 5 (Documentos) primeiro.";
+        btn.disabled = true;
+        btn.style.opacity = "0.6";
+      } else {
+        summary.textContent = `${uploadedDocs.length} documento(s) carregado(s) e pronto(s) para extração.`;
+        btn.disabled = false;
+        btn.style.opacity = "1";
+      }
+      document.getElementById("ocrModal").classList.add("open");
+    }
+
+    document.getElementById("btnOpenOcrHeader").addEventListener("click", () => openOcrModal(currentStep === 1 ? "p2_" : "p1_"));
+    document.querySelectorAll("[data-open-ocr]").forEach((b) => {
+      b.addEventListener("click", () => openOcrModal(b.dataset.openOcr));
+    });
+
+    document.getElementById("btnStartBatchOcr").addEventListener("click", () => {
+      runBatchOcrPipeline();
+    });
+
+    async function extractPdfTextOrImages(fileOrUrl) {
+      setOcrProgress(10, "Carregando leitor de PDF...");
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+      const data = typeof fileOrUrl === "string"
+        ? await (await fetch(fileOrUrl)).arrayBuffer()
+        : await fileOrUrl.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data }).promise;
+      const maxPages = Math.min(pdf.numPages, 4);
+      let combinedText = "";
+
+      for (let i = 1; i <= maxPages; i++) {
+        const page = await pdf.getPage(i);
+        const tc = await page.getTextContent();
+        const rowsMap = new Map();
+        for (const it of tc.items) {
+          const str = (it.str || "").trim();
+          if (!str) continue;
+          const yKey = Math.round((it.transform?.[5] || 0) / 4) * 4;
+          const x = it.transform?.[4] || 0;
+          if (!rowsMap.has(yKey)) rowsMap.set(yKey, []);
+          rowsMap.get(yKey).push({ x, str });
+        }
+        const sortedY = Array.from(rowsMap.keys()).sort((a, b) => b - a);
+        for (const y of sortedY) {
+          const cols = rowsMap.get(y).sort((a, b) => a.x - b.x).map((c) => c.str);
+          combinedText += cols.join("  ") + "\n";
+        }
+      }
+
+      if (combinedText.trim().length >= 40) {
+        return { mode: "pdf-text", text: combinedText };
+      }
+
+      setOcrProgress(25, "PDF escaneado. Carregando motor OCR...");
+      const worker = await getOcrWorker();
+      let ocrText = "";
+      const scanPages = Math.min(pdf.numPages, 2);
+      for (let i = 1; i <= scanPages; i++) {
+        const page = await pdf.getPage(i);
+        const vp = page.getViewport({ scale: 2.2 });
+        const canvas = document.createElement("canvas");
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+        setOcrProgress(30 + i * 30, `Reconhecendo página ${i} de ${scanPages}...`);
+        const res = await worker.recognize(canvas);
+        ocrText += (res?.data?.text || "") + "\n";
+      }
+      return { mode: "pdf-ocr", text: ocrText };
+    }
+
+    async function runBatchOcrPipeline() {
+      if (!uploadedDocs.length) {
+        showToast("Carregue os documentos primeiro.");
+        return;
+      }
+      const btn = document.getElementById("btnStartBatchOcr");
+      const resultsWrap = document.getElementById("ocrResultsWrap");
+      const rawDetails = document.getElementById("ocrRawDetails");
+      resultsWrap.style.display = "none";
+      rawDetails.style.display = "none";
+      btn.disabled = true;
+
+      const hintMap = { identidade: "id", cpf: "id", residencia: "residencia", renda: "renda" };
+      const highContrast = document.getElementById("ocrHighContrast").checked;
+      const mergedFields = [];
+      let allRawText = "";
+
+      try {
+        for (let i = 0; i < uploadedDocs.length; i++) {
+          const item = uploadedDocs[i];
+          const basePct = Math.round((i / uploadedDocs.length) * 90);
+          setOcrProgress(basePct + 5, `Lendo documento ${i + 1} de ${uploadedDocs.length}: ${item.name}...`);
+
+          const fileOrUrl = localFilesMap[item.id] || (await fetchDocDataUrl(item));
+          if (!fileOrUrl) continue;
+
+          const isPdf = item.type === "application/pdf" || (item.name || "").toLowerCase().endsWith(".pdf");
+          let rawText = "";
+          if (isPdf) {
+            const out = await extractPdfTextOrImages(fileOrUrl);
+            rawText = out.text;
+          } else {
+            const processedCanvas = await preprocessImageForOcr(fileOrUrl, highContrast);
+            const worker = await getOcrWorker();
+            const res = await worker.recognize(processedCanvas);
+            rawText = res?.data?.text || "";
+          }
+
+          allRawText += `\n=== ${item.name} ===\n${rawText.trim()}\n`;
+          const docFields = parseOcrText(rawText, hintMap[item.category] || "auto");
+          for (const f of docFields) {
+            if (!mergedFields.some((m) => m.key === f.key && m.group === f.group)) {
+              mergedFields.push(f);
+            }
+          }
+        }
+
+        setOcrProgress(95, "Consultando ViaCEP e organizando campos...");
+        document.getElementById("ocrRawText").value = allRawText.trim();
+        rawDetails.style.display = "block";
+
+        await enrichOcrWithViaCep(mergedFields);
+        setOcrProgress(100, `Extração concluída (${uploadedDocs.length} documento(s) lido(s))!`);
+        renderOcrResults(mergedFields);
+      } catch (err) {
+        console.error("Batch OCR error:", err);
+        setOcrProgress(0, "Erro no OCR: " + (err.message || "tente novamente."));
+        showToast("Erro ao extrair dados dos documentos.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function isValidCpf(cpfDigits) {
+      if (!cpfDigits || cpfDigits.length !== 11 || /^(\d)\1{10}$/.test(cpfDigits)) return false;
+      for (let t = 9; t < 11; t++) {
+        let sum = 0;
+        for (let i = 0; i < t; i++) sum += parseInt(cpfDigits[i], 10) * (t + 1 - i);
+        const rem = (sum * 10) % 11;
+        const digit = rem === 10 ? 0 : rem;
+        if (digit !== parseInt(cpfDigits[t], 10)) return false;
+      }
+      return true;
+    }
+
+    async function enrichOcrWithViaCep(fields) {
+      const cepField = fields.find((f) => f.key === "cep");
+      if (!cepField) return;
+      const digits = onlyDigits(cepField.value);
+      if (digits.length !== 8) return;
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+        const d = await res.json();
+        if (d.erro) return;
+        const addIfMissing = (key, label, val) => {
+          if (val && !fields.some((f) => f.key === key)) {
+            fields.push({ key, label: `${label} (ViaCEP)`, value: val, group: "prop" });
+          }
+        };
+        addIfMissing("endereco", "Endereço Residencial", d.logradouro);
+        addIfMissing("bairro", "Bairro", d.bairro);
+        addIfMissing("municipio", "Município", d.localidade);
+        addIfMissing("uf", "UF", d.uf);
+      } catch (e) {}
+    }
+
+    function toIsoDate(brDate) {
+      const m = brDate.match(/(\d{2})[\/\-](\d{2})[\/\-](\d{4})/);
+      return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
+    }
+
+    function parseProponenteBlock(blockText, hint, groupPrefix, labelSuffix, found) {
+      const clean = (blockText || "").replace(/\r/g, "");
+      const lines = clean.split("\n").map((l) => l.trim()).filter(Boolean);
+      const add = (key, label, value, type = "text") => {
+        const v = (value || "").trim();
+        if (!v || found.some((f) => f.key === key && f.group === groupPrefix)) return;
+        found.push({ key, label: labelSuffix ? `${label} (${labelSuffix})` : label, value: v, group: groupPrefix, type });
+      };
+
+      // CPF com validação Módulo 11
+      const cpfCandidates = clean.match(/\b\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}\b/g) || [];
+      const validCpf = cpfCandidates.map(onlyDigits).find(isValidCpf) || (cpfCandidates[0] ? onlyDigits(cpfCandidates[0]) : "");
+      if (validCpf.length === 11) add("cpf", "CPF", maskCPF(validCpf));
+
+      // RG
+      const rgMatch = clean.match(/\b(?:RG|REGISTRO\s+GERAL|DOC\.?\s*IDENTIDADE(?:\s*\/\s*[ÓO]RG[ÃA]O\s+EMISSOR)?)\s*[:\-]?\s*([0-9A-Z.\-\/]{6,18})/i);
+      if (rgMatch && !/^(?:NASCIMENTO|NOME|M[ÃA]E)/i.test(rgMatch[1])) add("rg", "RG", rgMatch[1].trim());
+
+      // Sexo
+      const sexoMatch = clean.match(/\bSEXO\s*[:\-]?\s*(MASCULINO|FEMININO|M|F)\b/i);
+      if (sexoMatch) add("sexo", "Sexo (M/F)", sexoMatch[1].toUpperCase().startsWith("F") ? "F" : "M", "radio");
+
+      // Nacionalidade / Naturalidade
+      const nacMatch = clean.match(/NACIONALIDADE[:\s]+([A-ZÀ-Úa-zà-ú\s]{4,30})/i);
+      if (nacMatch) {
+        const v = nacMatch[1].split(/\s{2,}|\n|NATURAL|NASC|RG/i)[0].trim();
+        if (v) add("nacionalidade", "Nacionalidade", v);
+      }
+      const natMatch = clean.match(/(?:NATURAL\s+DE|NATURALIDADE)[:\s]+([A-ZÀ-Úa-zà-ú\s\/\-]{3,40})/i);
+      if (natMatch) {
+        const v = natMatch[1].split(/\s{2,}|\n|NASC|RG/i)[0].trim();
+        if (v) add("naturalDe", "Natural de", v);
+      }
+
+      // Estado Civil
+      const ecMatch = clean.match(/\b(SOLTEIR[OA]|CASAD[OA]|UNI[ÃA]O\s+EST[ÁA]VEL|DIVORCIAD[OA]|SEPARAD[OA]|VI[ÚU]V[OA])\b/i);
+      if (ecMatch) {
+        const raw = ecMatch[1].toUpperCase();
+        const norm = raw.startsWith("SOLTEIR") ? "Solteiro(a)"
+          : raw.startsWith("CASAD") ? "Casado(a)"
+          : raw.startsWith("UNI") ? "União Estável"
+          : raw.startsWith("DIVORC") ? "Divorciado(a)"
+          : raw.startsWith("SEPAR") ? "Separado(a)" : "Viúvo(a)";
+        add("estadoCivil", "Estado Civil", norm);
+      }
+
+      // E-mails (Principal e Secundário)
+      const emails = clean.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
+      if (emails[0]) add("emailPrincipal", "E-mail Principal", emails[0].toLowerCase());
+      if (emails[1] && emails[1].toLowerCase() !== emails[0].toLowerCase()) add("emailSecundario", "E-mail Secundário", emails[1].toLowerCase());
+
+      // Telefones (Celular, Residencial, Recado)
+      const phones = clean.match(/\(?\d{2}\)?\s*9?\d{4}[-\s]?\d{4}/g) || [];
+      const cel = phones.find((p) => onlyDigits(p).length === 11);
+      const fixo = phones.find((p) => onlyDigits(p).length === 10);
+      if (cel) add("celular", "Celular", maskPhone(cel));
+      if (fixo) add("telResidencial", "Telefone Residencial", maskPhone(fixo));
+
+      // CEP
+      const cepMatch = clean.match(/\b(\d{5}-\d{3})\b/) || clean.match(/CEP[:\s]*(\d{5}-?\d{3})/i);
+      if (cepMatch) add("cep", "CEP Residencial", maskCEP(cepMatch[1]));
+
+      // Datas
+      const nascCtx = clean.match(/(?:NASCIMENTO|DATA\s+(?:DE\s+)?NASC\.?|DT\.?\s*NASC)[:\s]*(\d{2}[\/\-]\d{2}[\/\-]\d{4})/i);
+      if (nascCtx) {
+        add("nascimento", "Data de Nascimento", toIsoDate(nascCtx[1]));
+      } else if (hint === "id") {
+        const dates = clean.match(/\b\d{2}[\/\-]\d{2}[\/\-](?:19\d{2}|20[0-2]\d)\b/g) || [];
+        const birthCandidate = dates.find((dt) => parseInt(dt.slice(-4), 10) <= 2008);
+        if (birthCandidate) add("nascimento", "Data de Nascimento", toIsoDate(birthCandidate));
+      }
+
+      const admCtx = clean.match(/(?:ADMISS[ÃA]O|DATA\s+ADMISS[ÃA]O)[:\s]*(\d{2}[\/\-]\d{2}[\/\-]\d{4})/i);
+      if (admCtx) add("dataAdmissao", "Data de Admissão", toIsoDate(admCtx[1]));
+
+      // Nome Completo
+      const nomeLabel = clean.match(/(?:NOME\s+COMPLETO|NOME\s+DO\s+PROPONENTE|NOME\s+E\s+SOBRENOME|NOME)[:\s]+([A-ZÀ-Úa-zà-ú\s]{5,60})/i);
+      if (nomeLabel) {
+        const candidate = nomeLabel[1].split(/\s{2,}|\n|CPF|RG|SEXO|NASC|DOC/i)[0].trim();
+        if (candidate.split(/\s+/).length >= 2 && !/^DA\s+M[ÃA]E/i.test(candidate)) add("nome", "Nome Completo", candidate);
+      } else if (hint === "id" || hint === "auto") {
+        const upperLine = lines.find((l) => /^[A-ZÀ-Ú\s]{8,55}$/.test(l) && l.split(/\s+/).length >= 2 && !/REPÚBLICA|CARTEIRA|HABILITA|IDENTIDADE|BRASIL|MINISTÉRIO|SECRETARIA|DETRAN|FICHA\s+CADASTRAL/.test(l));
+        if (upperLine) add("nome", "Nome Completo", upperLine);
+      }
+
+      // Nome da Mãe / Filiação
+      const maeMatch = clean.match(/(?:NOME\s+DA\s+M[ÃA]E|M[ÃA]E)[:\s]+([A-ZÀ-Úa-zà-ú\s]{5,60})/i);
+      if (maeMatch) {
+        const candidate = maeMatch[1].split(/\s{2,}|\n|PAI|CPF|RG|ESTADO/i)[0].trim();
+        if (candidate.split(/\s+/).length >= 2) add("nomeMae", "Nome da Mãe", candidate);
+      } else {
+        const filMatch = clean.match(/FILIA[ÇC][ÃA]O[:\s]*\n([^\n]+)(?:\n([^\n]+))?/i);
+        if (filMatch) {
+          const maeLine = (filMatch[2] || filMatch[1] || "").trim();
+          if (maeLine.split(/\s+/).length >= 2) add("nomeMae", "Nome da Mãe", maeLine);
+        }
+      }
+
+      // Endereço / Complemento / Bairro / Município / UF
+      const endMatch = clean.match(/(?:ENDERE[ÇC]O\s+RESIDENCIAL|ENDERE[ÇC]O|LOGRADOURO|(?:RUA|AV\.?|AVENIDA|ALAMEDA)\s+)([^\n]{5,70})/i);
+      if (endMatch) {
+        const v = endMatch[0].replace(/^(?:ENDERE[ÇC]O\s+RESIDENCIAL|ENDERE[ÇC]O|LOGRADOURO)[:\s]*/i, "").split(/\s{2,}|COMPLEMENTO|BAIRRO|CEP/i)[0].trim();
+        if (v && !/^DO\s+IM[ÓO]VEL/i.test(v)) add("endereco", "Endereço Residencial", v);
+      }
+
+      const compMatch = clean.match(/COMPLEMENTO[:\s]+([^\n]{2,35})/i);
+      if (compMatch) add("complemento", "Complemento", compMatch[1].split(/\s{2,}|BAIRRO|CEP/i)[0].trim());
+
+      const bairroMatch = clean.match(/BAIRRO[:\s]+([A-ZÀ-Úa-zà-ú0-9\s]{2,35})/i);
+      if (bairroMatch) add("bairro", "Bairro", bairroMatch[1].split(/\s{2,}|\n|MUNIC|CIDADE|CEP/i)[0].trim());
+
+      const munMatch = clean.match(/MUNIC[ÍI]PIO[:\s]+([A-ZÀ-Úa-zà-ú\s]{2,35})/i);
+      if (munMatch) add("municipio", "Município", munMatch[1].split(/\s{2,}|\n|UF|CEP/i)[0].trim());
+
+      const ufMatch = clean.match(/\bUF[:\s\-]*([A-Z]{2})\b/);
+      if (ufMatch) add("uf", "UF", ufMatch[1]);
+
+      // Dados Profissionais / Renda
+      const profMatch = clean.match(/PROFISS[ÃA]O[:\s]+([A-ZÀ-Úa-zà-ú\s]{3,40})/i);
+      if (profMatch) add("profissao", "Profissão", profMatch[1].split(/\s{2,}|\n|EMPRESA/i)[0].trim());
+
+      const empMatch = clean.match(/(?:EMPRESA\s+ONDE\s+TRABALHA|EMPRESA|EMPREGADOR|RAZ[ÃA]O\s+SOCIAL)[:\s]+([^\n]{3,55})/i);
+      if (empMatch) add("empresa", "Empresa", empMatch[1].split(/\s{2,}|PROPRIET/i)[0].trim());
+
+      const cargoMatch = clean.match(/(?:CARGO(?:\s+ATUAL)?|FUN[ÇC][ÃA]O)[:\s]+([^\n]{3,40})/i);
+      if (cargoMatch) add("cargoAtual", "Cargo Atual", cargoMatch[1].split(/\s{2,}|TEMPO|SAL/i)[0].trim());
+
+      const salMatch = clean.match(/(?:SAL[ÁA]RIO(?:\s+BASE|\s+BRUTO|\s+L[ÍI]QUIDO)?|RENDA\s+MENSAL|TOTAL\s+L[ÍI]QUIDO|VALOR\s+L[ÍI]QUIDO)[:\sR$]*([\d.]+,\d{2})/i);
+      if (salMatch) add("salario", "Salário (R$)", salMatch[1]);
+
+      const outrasMatch = clean.match(/OUTRAS\s+RENDAS[^0-9\n]*([\d.]+,\d{2})/i);
+      if (outrasMatch) add("outrasRendas", "Outras Rendas (R$)", outrasMatch[1]);
+    }
+
+    function parseOcrText(text, hint) {
+      const clean = (text || "").replace(/\r/g, "");
+      const found = [];
+      const addGlobal = (key, label, value, group, type = "text") => {
+        const v = (value || "").trim();
+        if (!v || found.some((f) => f.key === key && f.group === group)) return;
+        found.push({ key, label, value: v, group, type });
+      };
+
+      // Verifica se é uma Ficha Cadastral com seções 01 / 02 / 03 / 04
+      const idx02 = clean.search(/02\s+DADOS\s+DO\s+SEGUNDO\s+PROPONENTE/i);
+      const idx03 = clean.search(/03\s+DADOS\s+PARA\s+AN[ÁA]LISE/i);
+      const idx04 = clean.search(/04\s+VALORES\s+DA\s+OPERA[ÇC][ÃA]O/i);
+
+      if (idx02 !== -1) {
+        const sec1 = clean.slice(0, idx02);
+        const endSec2 = idx03 !== -1 ? idx03 : (idx04 !== -1 ? idx04 : clean.length);
+        const sec2 = clean.slice(idx02, endSec2);
+        parseProponenteBlock(sec1, hint, "p1_", "1º Prop.", found);
+        parseProponenteBlock(sec2, hint, "p2_", "2º Prop.", found);
+      } else {
+        const endSec1 = idx03 !== -1 ? idx03 : (idx04 !== -1 ? idx04 : clean.length);
+        parseProponenteBlock(clean.slice(0, endSec1), hint, "prop", "", found);
+      }
+
+      // Seção 03: Imóvel Pretendido
+      const sec3 = idx03 !== -1 ? clean.slice(idx03, idx04 !== -1 ? idx04 : clean.length) : "";
+      if (sec3) {
+        const imEnd = sec3.match(/ENDERE[ÇC]O\s+DO\s+IM[ÓO]VEL[:\s]+([^\n]{5,70})/i);
+        if (imEnd) addGlobal("endereco", "Endereço do Imóvel", imEnd[1].split(/\s{2,}|COMPLEMENTO/i)[0], "im_");
+        const imVagas = sec3.match(/VAGAS\s+DE\s+GARAGEM[:\s]*(\d+)/i);
+        if (imVagas) addGlobal("vagas", "Vagas de Garagem", imVagas[1], "im_");
+      }
+
+      // Seção 04: Valores da Operação
+      const opSrc = idx04 !== -1 ? clean.slice(idx04) : clean;
+      const vendaMatch = opSrc.match(/VALOR\s+DE\s+VENDA[^0-9\n]*([\d.]+,\d{2})/i);
+      if (vendaMatch) addGlobal("valorVenda", "Valor de Venda (R$)", vendaMatch[1], "op_");
+
+      const entMatch = opSrc.match(/ENTRADA[^0-9\n]*([\d.]+,\d{2})/i);
+      if (entMatch) addGlobal("entrada", "Entrada (R$)", entMatch[1], "op_");
+
+      const fgtsMatch = opSrc.match(/VALOR\s+DO\s+FGTS[^0-9\n]*([\d.]+,\d{2})/i);
+      if (fgtsMatch) addGlobal("valorFgts", "Valor FGTS (R$)", fgtsMatch[1], "op_");
+
+      const finMatch = opSrc.match(/VALOR\s+DO\s+FINANCIAMENTO[^0-9\n]*([\d.]+,\d{2})/i);
+      if (finMatch) addGlobal("valorFinanciamento", "Valor do Financiamento (R$)", finMatch[1], "op_");
+
+      const prazoMatch = opSrc.match(/PRAZO\s*\(?ANOS\)?[:\s]*(\d{1,2})\b/i);
+      if (prazoMatch) addGlobal("prazo", "Prazo (Anos)", prazoMatch[1], "op_");
+
+      if (/TABELA\s+PRICE/i.test(opSrc) && !/\bSAC\b/.test(opSrc)) addGlobal("amortizacao", "Amortização", "Tabela Price", "op_", "radio");
+      else if (/\bSAC\b/.test(opSrc) && !/TABELA\s+PRICE/i.test(opSrc)) addGlobal("amortizacao", "Amortização", "SAC", "op_", "radio");
+
+      return found;
+    }
+
+    function renderOcrResults(fields) {
+      const wrap = document.getElementById("ocrResultsWrap");
+      const list = document.getElementById("ocrResultsList");
+      list.innerHTML = "";
+      if (!fields.length) {
+        wrap.style.display = "block";
+        list.innerHTML = `<p style="font-size:12px; color:var(--muted);">Nenhum campo estruturado detectado. Tente ativar <strong>Alto contraste</strong> e clicar em <strong>Reprocessar</strong>, ou consulte o texto bruto abaixo.</p>`;
+        document.getElementById("btnApplyOcr").style.display = "none";
+        return;
+      }
+      document.getElementById("btnApplyOcr").style.display = "inline-flex";
+      fields.forEach((f, idx) => {
+        const row = document.createElement("div");
+        row.className = "ocr-row";
+        row.innerHTML = `
+          <input type="checkbox" checked data-ocr-idx="${idx}" />
+          <div>
+            <label>${f.label}</label>
+            <input type="text" value="${f.value.replace(/"/g, "&quot;")}" data-ocr-val="${idx}" data-ocr-key="${f.key}" data-ocr-group="${f.group}" data-ocr-type="${f.type || "text"}" />
+          </div>
+        `;
+        list.appendChild(row);
+      });
+      wrap.style.display = "block";
+    }
+
+    document.getElementById("btnOcrToggleAll").addEventListener("click", () => {
+      const boxes = Array.from(document.querySelectorAll("#ocrResultsList input[type='checkbox']"));
+      const allChecked = boxes.every((b) => b.checked);
+      boxes.forEach((b) => { b.checked = !allChecked; });
+    });
+
+    document.getElementById("btnApplyOcr").addEventListener("click", () => {
+      const targetPrefix = document.getElementById("ocrTarget").value || "p1_";
+      if (targetPrefix === "p2_") {
+        const p2Toggle = document.getElementById("temSegundoProponente");
+        p2Toggle.checked = true;
+        toggleP2(true);
+      }
+
+      let applied = 0;
+      let cepToLookup = "";
+      document.querySelectorAll("#ocrResultsList .ocr-row").forEach((row) => {
+        const cb = row.querySelector("input[type='checkbox']");
+        const inp = row.querySelector("input[type='text']");
+        if (!cb?.checked || !inp) return;
+        const grp = inp.dataset.ocrGroup;
+        const prefix = ["op_", "im_", "ac_", "p1_", "p2_"].includes(grp) ? grp : targetPrefix;
+        if (prefix === "p2_") {
+          const p2Toggle = document.getElementById("temSegundoProponente");
+          p2Toggle.checked = true;
+          toggleP2(true);
+        }
+        const fullName = prefix + inp.dataset.ocrKey;
+        const val = inp.value.trim();
+        if (inp.dataset.ocrType === "radio") {
+          const rEl = form.querySelector(`input[name="${fullName}"][value="${val}"]`);
+          if (rEl) { rEl.checked = true; applied++; }
+          return;
+        }
+        const targetEl = document.getElementById(fullName);
+        if (targetEl) {
+          targetEl.value = val;
+          applied++;
+          if (inp.dataset.ocrKey === "cep") cepToLookup = onlyDigits(val);
+        }
+      });
+
+      if (cepToLookup.length === 8) fetchViaCEP(cepToLookup, targetPrefix);
+      updateCalculations();
+      saveLocalDraft();
+      document.getElementById("ocrModal").classList.remove("open");
+      showToast(`${applied} campo(s) preenchido(s) por OCR!`);
+    });
+  </script>
+</body>
+</html>

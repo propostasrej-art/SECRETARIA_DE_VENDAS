@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky Formosa | Turita Desenvolvimento Imobiliário — Viva à altura dos seus planos</title>
+  <meta name="description" content="Condomínio Residencial Sky Formosa na Vila Formosa, Zona Leste de São Paulo. 40 apartamentos boutique de 1 ou 2 dormitórios com lazer no 4º pavimento." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #005875;
+      --teal-dark: #004157;
+      --orange: #ee7415;
+      --orange-hover: #d8640b;
+      --cream: #fbece0;
+      --cream-light: #fdf6f0;
+      --slate: #5c6860;
+      --text: #1f2937;
+      --muted: #52606d;
+      --white: #ffffff;
+      --green: #16a34a;
+      --border: #ecd9c9;
+      --shadow-sm: 0 4px 14px rgba(0, 88, 117, 0.08);
+      --shadow-md: 0 12px 32px rgba(0, 88, 117, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--cream-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--teal);
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(238, 116, 21, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hover);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--teal);
+      border: 2px solid var(--teal);
+    }
+
+    .btn-outline:hover {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: var(--cream);
+      padding: 64px 0 96px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero-slogan {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+      margin-bottom: 18px;
+    }
+
+    .hero-address {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--teal);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      background: rgba(0, 88, 117, 0.08);
+      color: var(--teal);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .badge-orange {
+      background: rgba(238, 116, 21, 0.14);
+      color: #b45309;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: var(--teal);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .hero-card h3 {
+      color: var(--white);
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: #ffb067;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .wave-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* 3 Highlight Cards */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .highlight-card {
+      border-radius: 20px;
+      padding: 32px 26px;
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-card.teal {
+      background: var(--teal);
+    }
+
+    .highlight-card.orange {
+      background: var(--orange);
+    }
+
+    .highlight-card .big {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 10px;
+      color: var(--orange);
+    }
+
+    .highlight-card.orange .big {
+      color: var(--white);
+    }
+
+    .highlight-card p {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    /* Localização */
+    .bg-cream {
+      background: var(--cream);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .location-panel {
+      background: var(--teal);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+
+    .location-panel h3 {
+      color: var(--white);
+      font-size: 1.75rem;
+      margin: 14px 0 8px;
+    }
+
+    .bus-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      margin-top: 24px;
+    }
+
+    .poi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .poi-item {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    .poi-time {
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Público / Enquadramento */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .white-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 26px;
+      color: var(--text);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .enquadramento-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .enq-card {
+      flex: 1;
+      border-radius: 20px;
+      padding: 28px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .enq-card .num {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .enq-card.teal { background: var(--teal); }
+    .enq-card.orange { background: var(--orange); }
+
+    /* Lazer & Apartamento */
+    .leisure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .leisure-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 26px;
+      border-top: 5px solid var(--orange);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .leisure-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    /* Mix de Unidades */
+    .mix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .floor-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .floor-tier {
+      border-radius: 16px;
+      padding: 20px 24px;
+      color: var(--white);
+    }
+
+    .floor-tier.t1 { background: var(--teal); }
+    .floor-tier.t2 { background: var(--orange); }
+    .floor-tier.t3 { background: var(--slate); }
+    .floor-tier.t4 { background: #dcebf0; color: var(--teal); }
+
+    .floor-tier h4 {
+      color: inherit;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .mix-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mix-table th {
+      background: var(--teal);
+      color: var(--white);
+      padding: 13px 16px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .mix-table td {
+      padding: 11px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .mix-table tr:nth-child(even) td {
+      background: #fdf6f0;
+    }
+
+    .mix-notes {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Diferenciais */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* 5 Argumentos */
+    .args-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .arg-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 44px 240px 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .arg-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .arg-title {
+      font-weight: 800;
+      color: var(--teal);
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .faq-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .faq-card.featured {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    .faq-card h3 {
+      font-size: 1.08rem;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .faq-card.featured h3 {
+      color: #ffb067;
+    }
+
+    /* Status Legal + Contato */
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .apto-box {
+      background: var(--teal);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .apto-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .lead-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .lead-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .lead-form input,
+    .lead-form select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #d5c5b8;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .lead-form input:focus,
+    .lead-form select:focus {
+      outline: 2px solid var(--teal);
+      border-color: transparent;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--teal-dark);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero-grid,
+      .location-grid,
+      .audience-grid,
+      .mix-grid,
+      .diff-grid,
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+      .highlights-grid,
+      .leisure-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .arg-item {
+        grid-template-columns: 44px 1fr;
+      }
+      .arg-desc {
+        grid-column: 1 / -1;
+      }
+      .lead-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand-logo" aria-label="Sky Formosa">
+        <svg width="142" height="36" viewBox="0 0 210 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M98 14C104 6 116 6 122 14H98Z" fill="#EE7415"/>
+          <text x="2" y="40" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" fill="#005875" letter-spacing="1">SKY</text>
+          <text x="86" y="34" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#005875" letter-spacing="4">FORMOSA</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#empreendimento">Empreendimento</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#lazer">Lazer</a>
+        <a href="#unidades">Unidades</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+
+      <a href="#contato" class="btn btn-primary">Quero Saber Mais</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="topo" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Turita Desenvolvimento Imobiliário</span>
+        <h1>Condomínio Residencial Sky Formosa</h1>
+        <p class="hero-slogan">Viva à altura dos seus planos.</p>
+        <div class="hero-address">
+          <span>📍</span>
+          <span>Av. Renata, 722 · Chácara Belenzinho · Vila Formosa · São Paulo/SP</span>
+        </div>
+        <div class="hero-badges">
+          <span class="badge">1 ou 2 dormitórios</span>
+          <span class="badge">35,78 a 79,35 m²</span>
+          <span class="badge">40 unidades · Torre única</span>
+          <span class="badge badge-orange">HIS-2 e HMP</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#contato" class="btn btn-primary">Simular Condições</a>
+          <a href="#unidades" class="btn btn-outline">Ver Mix de Unidades</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Resumo do Empreendimento</h3>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>40</strong>
+            <span>Apartamentos em torre única</span>
+          </div>
+          <div class="stat-box">
+            <strong>13</strong>
+            <span>Pavimentos residenciais</span>
+          </div>
+          <div class="stat-box">
+            <strong>4º pav.</strong>
+            <span>Lazer com piscina e deck</span>
+          </div>
+          <div class="stat-box">
+            <strong>14</strong>
+            <span>Vagas cobertas no térreo</span>
+          </div>
+          <div class="stat-box">
+            <strong>32</strong>
+            <span>Unidades HIS-2</span>
+          </div>
+          <div class="stat-box">
+            <strong>8</strong>
+            <span>Unidades HMP (até 10 SM)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" width="100%" height="54">
+        <path d="M0,45 C320,10 620,75 980,35 C1200,10 1340,35 1440,25 L1440,70 L0,70 Z" fill="#EE7415"/>
+        <path d="M0,55 C360,20 740,80 1120,38 C1280,20 1380,45 1440,40 L1440,70 L0,70 Z" fill="#005875"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Por que Sky Formosa -->
+  <section id="empreendimento">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">O Empreendimento</span>
+        <h2>Uma oportunidade pensada para o seu conforto</h2>
+        <p>Lançamento boutique com poucas unidades para quem busca exclusividade, praticidade e mobilidade na Zona Leste de São Paulo.</p>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-card teal">
+          <div class="big">40</div>
+          <p><strong>Apartamentos boutique:</strong> poucas unidades em torre única, para morar com exclusividade.</p>
+        </div>
+        <div class="highlight-card teal">
+          <div class="big">1 ou 2</div>
+          <p><strong>Dormitórios</strong> com e sem terraço, além de lazer completo com piscina no 4º pavimento.</p>
+        </div>
+        <div class="highlight-card orange">
+          <div class="big">Vagas</div>
+          <p><strong>14 vagas cobertas no térreo</strong> com opção de vaga disponível conforme tipologia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Localização -->
+  <section id="localizacao" class="bg-cream">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Localização</span>
+        <h2>Mobilidade e serviços a poucos minutos</h2>
+        <p>Tudo o que você precisa no dia a dia, com fácil acesso ao comércio, áreas verdes e transporte público.</p>
+      </div>
+
+      <div class="location-grid">
+        <div class="location-panel">
+          <div>
+            <span class="eyebrow" style="color:#ffb067;">Endereço</span>
+            <h3>Avenida Renata, 722</h3>
+            <p>Chácara Belenzinho · Distrito Vila Formosa · Zona Leste de São Paulo</p>
+          </div>
+          <div class="bus-tag">
+            <span>🚌</span>
+            <span>Ônibus na porta do empreendimento</span>
+          </div>
+        </div>
+
+        <div class="poi-list">
+          <div class="poi-item">
+            <span>🌳 Praça Manoel Ariza</span>
+            <span class="poi-time">3 min</span>
+          </div>
+          <div class="poi-item">
+            <span>🛒 Supermercado</span>
+            <span class="poi-time">5 min</span>
+          </div>
+          <div class="poi-item">
+            <span>📚 Biblioteca Paulo Setúbal</span>
+            <span class="poi-time">7 min</span>
+          </div>
+          <div class="poi-item">
+            <span>🌿 Parque Ceret</span>
+            <span class="poi-time">10 min</span>
+          </div>
+          <div class="poi-item">
+            <span>🛍️ Shopping Anália Franco</span>
+            <span class="poi-time">12 min</span>
+          </div>
+          <div class="poi-item">
+            <span>🚇 Futura Estação Metrô Vila Formosa</span>
+            <span class="poi-time">15 min</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">*Tempos aproximados de deslocamento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para quem é -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Perfil</span>
+        <h2>Para quem é o Sky Formosa?</h2>
+      </div>
+
+      <div class="audience-grid">
+        <div class="white-card">
+          <h3>Descubra o privilégio de morar em um lugar pensado para poucos!</h3>
+          <ul class="check-list">
+            <li>Apenas 40 unidades em torre única</li>
+            <li>Ideal para você que quer comprar o primeiro imóvel</li>
+            <li>Busca 1 ou 2 dormitórios, praticidade e segurança</li>
+            <li>Valoriza mobilidade e serviços por perto</li>
+            <li>Entrega prevista para <strong>nov/29</strong> com pagamento diluído na planta</li>
+          </ul>
+        </div>
+
+        <div class="enquadramento-stack">
+          <div class="enq-card teal">
+            <div class="num">32</div>
+            <div>
+              <strong>Unidades HIS-2</strong>
+              <p style="font-size:0.9rem; opacity:0.9;">Enquadramento habitacional facilitado.</p>
+            </div>
+          </div>
+          <div class="enq-card orange">
+            <div class="num">8</div>
+            <div>
+              <strong>Unidades HMP</strong>
+              <p style="font-size:0.9rem; opacity:0.95;">Para renda familiar de até 10 salários mínimos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lazer -->
+  <section id="lazer" class="bg-cream">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Lazer no 4º Pavimento</span>
+        <h2>Lazer de clube sem sair de casa</h2>
+        <p>Pavimento exclusivo dedicado ao bem-estar, convivência e saúde da sua família.</p>
+      </div>
+
+      <div class="leisure-grid">
+        <div class="leisure-card">
+          <h3>🏊 Piscina &amp; Solarium</h3>
+          <p>Piscina com deck molhado, solarium e lavabo de apoio com vista aberta da região.</p>
+        </div>
+        <div class="leisure-card">
+          <h3>🎉 Salão de Festas</h3>
+          <p>Ambiente integrado, acolhedor e equipado para receber amigos e celebrar momentos especiais.</p>
+        </div>
+        <div class="leisure-card">
+          <h3>🏋️ Espaço Fitness</h3>
+          <p>Academia completa para manter sua rotina de treino e foco sem precisar sair do condomínio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mix de Unidades -->
+  <section id="unidades">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Mix de Unidades</span>
+        <h2>Como as 40 unidades se distribuem</h2>
+        <p>Plantas funcionais de 1 ou 2 dormitórios com sala e cozinha integradas, área de serviço, banheiro com cerâmica no piso e no box e terraço privativo conforme tipologia.</p>
+      </div>
+
+      <div class="mix-grid">
+        <div class="floor-stack">
+          <div class="floor-tier t1">
+            <h4>5º ao 13º pavimento</h4>
+            <p>2 aptos por andar · 43,82 m² · 18 unidades</p>
+          </div>
+          <div class="floor-tier t2">
+            <h4>4º pavimento</h4>
+            <p>Lazer + 1 apto Garden (42): 43,82 m² + 35,53 m² descobertos</p>
+          </div>
+          <div class="floor-tier t3">
+            <h4>1º ao 3º pavimento</h4>
+            <p>7 aptos por andar · 35,78 a 44,09 m² · 21 unidades</p>
+          </div>
+          <div class="floor-tier t4">
+            <h4>Térreo</h4>
+            <p>Guarita, acessos, 14 vagas cobertas, lixeira e áreas técnicas</p>
+          </div>
+        </div>
+
+        <div>
+          <table class="mix-table">
+            <thead>
+              <tr>
+                <th>Final (1º ao 3º)</th>
+                <th>Área total (m²)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>41,64*</td></tr>
+              <tr><td>02</td><td>41,64</td></tr>
+              <tr><td>03</td><td>38,03</td></tr>
+              <tr><td>04</td><td>38,03</td></tr>
+              <tr><td>05</td><td>44,09</td></tr>
+              <tr><td>06</td><td>42,06</td></tr>
+              <tr><td>07</td><td>41,34</td></tr>
+            </tbody>
+          </table>
+          <div class="mix-notes">
+            <p>• Apto 11: 35,78 m² &nbsp;|&nbsp; • PCD: aptos 13 e 15</p>
+            <p>• HMP: 42 (Garden), 101, 111, 112, 121, 122, 131, 132</p>
+            <p style="margin-top:6px;"><em>Áreas conforme projeto aprovado e memorial de incorporação.</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section id="diferenciais" class="bg-cream">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Diferenciais</span>
+        <h2>O que você cliente irá receber</h2>
+      </div>
+
+      <div class="diff-grid">
+        <div class="white-card">
+          <h3>🏠 No apartamento</h3>
+          <ul class="check-list">
+            <li>Terraço com piso cerâmico*</li>
+            <li>Ponto para lavadora ou grill no terraço*</li>
+            <li>Sala e cozinha integradas</li>
+            <li>Gás encanado para o fogão</li>
+            <li>Cerâmica no piso do banheiro e no box</li>
+            <li>Banheiro impermeabilizado</li>
+            <li>Dreno e carga para ar-condicionado no dormitório de casal</li>
+          </ul>
+          <p style="font-size:0.84rem; color:var(--muted); margin-top:14px;">*Conforme tipologia. Itens de entrega conforme memorial descritivo.</p>
+        </div>
+
+        <div class="white-card">
+          <h3>🌱 Economia e sustentabilidade</h3>
+          <ul class="check-list">
+            <li>Previsão de medição individualizada de água, gás e energia</li>
+            <li>Torneiras com arejador</li>
+            <li>Descarga de duplo acionamento</li>
+            <li>LED nas áreas comuns</li>
+            <li>Torneiras temporizadas nas áreas comuns</li>
+            <li>Captação e reúso de água da chuva</li>
+            <li>Ponto de água de reúso para jardinagem</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Argumentos -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Por que escolher</span>
+        <h2>5 argumentos para morar no Sky Formosa</h2>
+      </div>
+
+      <div class="args-list">
+        <div class="arg-item">
+          <div class="arg-num">1</div>
+          <div class="arg-title">Localização com mobilidade</div>
+          <div class="arg-desc">Ônibus na porta e futura Estação Vila Formosa do metrô.</div>
+        </div>
+        <div class="arg-item">
+          <div class="arg-num">2</div>
+          <div class="arg-title">Planta funcional com terraço</div>
+          <div class="arg-desc">1 ou 2 dormitórios, sala e cozinha integradas e terraço privativo, conforme tipologia.</div>
+        </div>
+        <div class="arg-item">
+          <div class="arg-num">3</div>
+          <div class="arg-title">Lazer em pavimento exclusivo</div>
+          <div class="arg-desc">Piscina com deck molhado, solarium, academia e salão de festas.</div>
+        </div>
+        <div class="arg-item">
+          <div class="arg-num">4</div>
+          <div class="arg-title">Acesso à primeira moradia</div>
+          <div class="arg-desc">Enquadramento HIS-2 e HMP.</div>
+        </div>
+        <div class="arg-item">
+          <div class="arg-num">5</div>
+          <div class="arg-title">Compra com segurança</div>
+          <div class="arg-desc">Grupo Turita — empresa com mais de 35 anos de experiência.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="duvidas" class="bg-cream">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Perguntas Frequentes</span>
+        <h2>Tem dúvidas? Nós respondemos!</h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card featured">
+          <h3>“Não conheço a Turita DI.”</h3>
+          <p>É do Grupo Turita, o mesmo da FBS, 3ª maior construtora do estado de São Paulo.</p>
+        </div>
+        <div class="faq-card">
+          <h3>“Tem vaga?”</h3>
+          <p>Tem opção de vaga: 14 vagas cobertas no térreo.</p>
+        </div>
+        <div class="faq-card">
+          <h3>“Quando fica pronto?”</h3>
+          <p>Entrega prevista para nov/29. Na planta, o pagamento é diluído e cabe no bolso.</p>
+        </div>
+        <div class="faq-card">
+          <h3>“Posso comprar para alugar?”</h3>
+          <p>Pode, com regras: o inquilino também precisa ser enquadrado e não vale curta temporada.</p>
+        </div>
+        <div class="faq-card">
+          <h3>“Minha renda passa de 6 salários.”</h3>
+          <p>O Sky tem 8 unidades HMP, para renda familiar de até 10 salários mínimos.</p>
+        </div>
+        <div class="faq-card">
+          <h3>“40 m² não é pequeno?”</h3>
+          <p>São 1 ou 2 dormitórios, e o lazer com piscina leva a vida para fora do apartamento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status + Contato -->
+  <section id="contato">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Status do Empreendimento &amp; Atendimento</span>
+        <h2>Incorporação registrada: apto para vendas</h2>
+      </div>
+
+      <div class="status-grid" style="margin-bottom: 32px;">
+        <div class="white-card">
+          <h3>Condomínio Residencial Sky Formosa</h3>
+          <ul class="check-list">
+            <li>Matrícula nº 18.072</li>
+            <li>Registro R.10/18.072, de 11/11/2026</li>
+            <li>9º Oficial de Registro de Imóveis de São Paulo</li>
+            <li>Patrimônio de afetação: Av.11/18.072</li>
+            <li>Alvará 37182-24-SP-ALV</li>
+          </ul>
+        </div>
+
+        <div class="apto-box">
+          <div class="apto-icon">✓</div>
+          <h3 style="color:#fff; font-size:1.5rem; margin-bottom:6px;">APTO PARA VENDAS</h3>
+          <p style="opacity:0.9;">Lei Federal nº 4.591/1964</p>
+        </div>
+      </div>
+
+      <div class="white-card">
+        <h3 style="margin-bottom: 8px;">Receba a tabela e simule seu financiamento</h3>
+        <p style="color:var(--muted); margin-bottom:20px;">Preencha seus dados para receber a apresentação completa, plantas e disponibilidade das 40 unidades.</p>
+        <form class="lead-form" id="leadForm">
+          <input type="text" id="nome" placeholder="Seu nome completo" required />
+          <input type="tel" id="telefone" placeholder="WhatsApp / Telefone" required />
+          <input type="email" id="email" placeholder="Seu melhor e-mail" required />
+          <select id="interesse">
+            <option value="1 dormitório">Interesse: 1 dormitório</option>
+            <option value="2 dormitórios" selected>Interesse: 2 dormitórios</option>
+            <option value="Garden (42)">Interesse: Apto Garden (42)</option>
+            <option value="Unidade HMP">Interesse: Unidade HMP (até 10 SM)</option>
+          </select>
+          <button type="submit" class="btn btn-primary full">Solicitar Atendimento Sky Formosa</button>
+        </form>
+        <div class="form-feedback" id="formFeedback">
+          Solicitação registrada! Em breve um especialista da Turita entrará em contato.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <strong>SKY FORMOSA — Turita Desenvolvimento Imobiliário</strong>
+      <p>Av. Renata, 722 · Chácara Belenzinho · Vila Formosa · São Paulo/SP</p>
+      <p>Viva à altura dos seus planos.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('leadForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const interesse = document.getElementById('interesse').value;
+      const feedback = document.getElementById('formFeedback');
+      feedback.textContent = `Obrigado, ${nome}! Seu interesse em "${interesse}" no Sky Formosa foi registrado.`;
+      feedback.style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

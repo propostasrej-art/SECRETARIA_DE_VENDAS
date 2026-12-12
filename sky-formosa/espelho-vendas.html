@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espelho de Vendas — Condomínio Residencial Sky Formosa (NBR 12.721)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #005875;
+      --teal-dark: #004157;
+      --orange: #ee7415;
+      --cream: #fbece0;
+      --bg: #f6f3ef;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2d8ce;
+
+      /* Status colors */
+      --st-disp-bg: #ecfdf5;
+      --st-disp-bd: #10b981;
+      --st-disp-tx: #065f46;
+
+      --st-res-bg: #fffbeb;
+      --st-res-bd: #f59e0b;
+      --st-res-tx: #92400e;
+
+      --st-vend-bg: #fef2f2;
+      --st-vend-bd: #ef4444;
+      --st-vend-tx: #991b1b;
+
+      --st-bloq-bg: #f1f5f9;
+      --st-bloq-bd: #94a3b8;
+      --st-bloq-tx: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .topbar {
+      background: var(--teal);
+      color: var(--white);
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-block h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .title-block p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-orange { background: var(--orange); color: var(--white); }
+    .btn-light { background: rgba(255,255,255,0.16); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--teal); border: 1px solid var(--border); }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    /* Toolbar / Filters */
+    .toolbar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      border: 2px solid;
+    }
+    .dot.disp { background: var(--st-disp-bg); border-color: var(--st-disp-bd); }
+    .dot.res { background: var(--st-res-bg); border-color: var(--st-res-bd); }
+    .dot.vend { background: var(--st-vend-bg); border-color: var(--st-vend-bd); }
+    .dot.bloq { background: var(--st-bloq-bg); border-color: var(--st-bloq-bd); }
+
+    /* Espelho Matrix: Pavimentos na Horizontal, Numerações na Horizontal */
+    .mirror-board {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .floor-row {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .floor-label {
+      background: var(--cream);
+      border-right: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .floor-label strong {
+      color: var(--teal);
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .floor-label span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .units-horizontal {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 10px;
+      overflow-x: auto;
+      align-items: stretch;
+    }
+
+    .unit-card {
+      min-width: 138px;
+      flex: 1 1 0;
+      border-radius: 10px;
+      border: 2px solid;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 88, 117, 0.12);
+    }
+
+    .unit-card.hidden {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .unit-card.status-disponivel { background: var(--st-disp-bg); border-color: var(--st-disp-bd); color: var(--st-disp-tx); }
+    .unit-card.status-reservada { background: var(--st-res-bg); border-color: var(--st-res-bd); color: var(--st-res-tx); }
+    .unit-card.status-vendida { background: var(--st-vend-bg); border-color: var(--st-vend-bd); color: var(--st-vend-tx); }
+    .unit-card.status-bloqueada { background: var(--st-bloq-bg); border-color: var(--st-bloq-bd); color: var(--st-bloq-tx); }
+
+    .unit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .unit-num {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      background: rgba(0,0,0,0.08);
+    }
+
+    .tag-hmp { background: #ffedd5; color: #c2410c; }
+    .tag-pcd { background: #dbeafe; color: #1d4ed8; }
+    .tag-garden { background: #dcfce7; color: #15803d; }
+    .tag-comum { background: #e2e8f0; color: #334155; }
+
+    .unit-area {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .unit-sub {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .unit-broker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(0,0,0,0.15);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .leisure-banner {
+      flex: 1 1 auto;
+      background: #e0f2fe;
+      border: 1px dashed #0284c7;
+      color: #0369a1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 18px;
+      max-width: 540px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-header h2 {
+      color: var(--teal);
+      font-size: 1.3rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .spec-item {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .spec-item small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .spec-item strong {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .status-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .status-opt {
+      padding: 9px 6px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .status-opt.active {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .broker-form {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .broker-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .broker-field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .broker-field input:focus {
+      outline: 2px solid var(--teal);
+      border-color: transparent;
+    }
+
+    .broker-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .saved-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #059669;
+      display: none;
+    }
+
+    .nbr-footer {
+      margin-top: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .auth-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .auth-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .role-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .role-admin { background: #ede9fe; color: #6d28d9; }
+    .role-editor { background: #dcfce7; color: #15803d; }
+    .role-viewer { background: #e0f2fe; color: #0369a1; }
+    .role-local { background: #fef3c7; color: #b45309; }
+    .role-blocked { background: #fee2e2; color: #b91c1c; }
+
+    .auth-gate {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      max-width: 460px;
+      margin: 28px auto;
+      box-shadow: 0 10px 28px rgba(0, 88, 117, 0.08);
+    }
+
+    .auth-gate h2 {
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .auth-gate p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .auth-form input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .perm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 12px;
+    }
+
+    .perm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .floor-row { grid-template-columns: 1fr; }
+      .floor-label { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar, .top-actions { display: none !important; }
+      .floor-row { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="logo-rj-imoveis.png" alt="R & J Imóveis" style="width:46px;height:46px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex-shrink:0;" />
+        <div class="title-block">
+          <h1>ESPELHO DE VENDAS — CONDOMÍNIO RESIDENCIAL SKY FORMOSA</h1>
+          <p>Av. Renata, 722 · Vila Formosa · São Paulo/SP &nbsp;|&nbsp; SPE Avenida Renata Ltda (CNPJ 67.091.178/0001-66) &nbsp;|&nbsp; Alvará 37182-24-SP-ALV</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a href="portal.html" class="btn btn-light">← Voltar</a>
+        <a href="index.html" class="btn btn-light">Ver Página do Produto</a>
+        <button class="btn btn-light" id="btnResetStatuses" onclick="resetStatuses()">Resetar Status</button>
+        <button class="btn btn-orange" onclick="window.print()">Imprimir Espelho</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Barra de Autenticação / Firebase -->
+    <div class="auth-bar" id="authBar">
+      <div class="auth-status">
+        <span class="role-badge role-local" id="roleBadge">Modo Local</span>
+        <span id="authUserText">Firebase não configurado (edite firebase-config.js para sincronizar em nuvem)</span>
+      </div>
+      <div class="top-actions" id="authActions"></div>
+    </div>
+
+    <!-- Gate de Login (quando Firebase ativo e usuário deslogado/não autorizado) -->
+    <div class="auth-gate" id="authGate" style="display:none;">
+      <h2>Acesso Restrito — Sky Formosa</h2>
+      <p id="authGateMsg">Entre com seu e-mail autorizado para visualizar ou editar o Espelho de Vendas.</p>
+      <form class="auth-form" id="loginForm">
+        <input type="email" id="loginEmail" placeholder="E-mail autorizado" required />
+        <input type="password" id="loginPassword" placeholder="Senha" required />
+        <button type="submit" class="btn btn-orange" style="justify-content:center;">Entrar com E-mail</button>
+      </form>
+      <div style="margin: 12px 0; font-size:0.8rem; color:var(--muted);">ou</div>
+      <button type="button" class="btn btn-outline" id="googleLoginBtn" style="width:100%; justify-content:center;">Entrar com Google</button>
+      <p id="loginError" style="color:#b91c1c; font-size:0.82rem; margin-top:10px; display:none;"></p>
+    </div>
+
+    <div id="mirrorApp">
+    <!-- KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi"><small>Total Unidades</small><strong>40 Aptos + 14 Vagas</strong></div>
+      <div class="kpi"><small>Disponíveis</small><strong id="kpi-disp" style="color:#059669;">0</strong></div>
+      <div class="kpi"><small>Reservadas</small><strong id="kpi-res" style="color:#d97706;">0</strong></div>
+      <div class="kpi"><small>Vendidas</small><strong id="kpi-vend" style="color:#dc2626;">0</strong></div>
+      <div class="kpi"><small>Enquadramento</small><strong>32 HIS-2 · 8 HMP</strong></div>
+      <div class="kpi"><small>Área Global (NBR)</small><strong>2.537,37 m²</strong></div>
+    </section>
+
+    <!-- Filtros e Legenda -->
+    <div class="toolbar">
+      <div class="filters" id="filterBar">
+        <button class="filter-pill active" data-filter="all">Todos</button>
+        <button class="filter-pill" data-filter="disponivel">Disponíveis</button>
+        <button class="filter-pill" data-filter="reservada">Reservadas</button>
+        <button class="filter-pill" data-filter="vendida">Vendidas</button>
+        <button class="filter-pill" data-filter="HIS-2">HIS-2</button>
+        <button class="filter-pill" data-filter="HMP">HMP</button>
+        <button class="filter-pill" data-filter="PCD">PCD</button>
+        <button class="filter-pill" data-filter="VAGA">Vagas</button>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><i class="dot disp"></i> Disponível</span>
+        <span class="legend-item"><i class="dot res"></i> Reservada</span>
+        <span class="legend-item"><i class="dot vend"></i> Vendida</span>
+        <span class="legend-item"><i class="dot bloq"></i> Bloqueada / Comum</span>
+      </div>
+    </div>
+
+    <!-- Espelho Horizontal -->
+    <div class="mirror-board" id="mirrorBoard"></div>
+
+    <!-- Rodapé Técnico NBR 12.721 -->
+    <div class="nbr-footer">
+      <strong>Base Técnica — NBR 12.721 (29/Out/2026):</strong>
+      52 unidades autônomas registradas (40 apartamentos + 12 vagas autônomas de garagem, além de 2 vagas de uso comum, totalizando 14 vagas).
+      Área privativa total: 1.624,035 m² (real: 1.806,010 m²) · Área comum real: 731,360 m² · Custo global da construção: R$ 3.560.677,17 (R$ 1.626,64/m²).
+      Responsável técnico: Carlos Alberto Milanese Storrer Filho (CREA 5070319447 · ART 2620263415633).
+    </div>
+    </div><!-- /#mirrorApp -->
+  </main>
+
+  <!-- Modal de Permissões (apenas Admin) -->
+  <div class="modal-backdrop" id="permModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Gerenciar Permissões</h2>
+        <button class="close-btn" onclick="document.getElementById('permModal').classList.remove('open')">&times;</button>
+      </div>
+      <form id="permForm" style="display:grid; grid-template-columns:1fr 120px auto; gap:8px;">
+        <input type="email" id="permEmail" placeholder="E-mail do usuário" required style="padding:9px 10px; border:1px solid var(--border); border-radius:8px;" />
+        <select id="permRole" style="padding:9px 8px; border:1px solid var(--border); border-radius:8px;">
+          <option value="corretor">Corretor (Visualizar)</option>
+          <option value="viewer">Visualizar</option>
+          <option value="editor">Editar</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button type="submit" class="btn btn-orange">Liberar</button>
+      </form>
+      <div class="perm-list" id="permList"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Detalhes da Unidade -->
+  <div class="modal-backdrop" id="unitModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Unidade</h2>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="spec-grid" id="modalSpecs"></div>
+      <div>
+        <small style="font-weight:700; color:var(--muted); text-transform:uppercase; font-size:0.74rem;">Alterar Status Comercial</small>
+        <div class="status-selector" id="statusSelector">
+          <button class="status-opt" data-status="disponivel">Disponível</button>
+          <button class="status-opt" data-status="reservada">Reservada</button>
+          <button class="status-opt" data-status="vendida">Vendida</button>
+          <button class="status-opt" data-status="bloqueada">Bloqueada</button>
+        </div>
+      </div>
+      <div class="broker-form">
+        <div class="broker-field">
+          <label for="inputCorretor">Corretor</label>
+          <input type="text" id="inputCorretor" placeholder="Nome do corretor" />
+        </div>
+        <div class="broker-field">
+          <label for="inputEquipe">Equipe</label>
+          <input type="text" id="inputEquipe" placeholder="Nome da equipe" />
+        </div>
+        <div class="broker-actions">
+          <span class="saved-hint" id="savedHint">Salvo!</span>
+          <a href="proposta-comercial.html" id="unitProposalLink" class="btn btn-outline" style="background:var(--teal);color:#fff;border-color:var(--teal);">Proposta Comercial</a>
+          <button type="button" class="btn btn-orange" id="saveBrokerBtn">Salvar Corretor / Equipe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const STORAGE_KEY = 'sky_formosa_espelho_v1';
+    const BROKER_KEY = 'sky_formosa_corretor_v1';
+
+    const fbConfig = window.SKY_FIREBASE_CONFIG || {};
+    const useFirebase = Boolean(fbConfig.apiKey && fbConfig.projectId);
+    let fbAuth = null;
+    let fbDb = null;
+    let currentUser = null;
+    let currentRole = useFirebase ? null : 'admin'; // local mode allows editing
+    let unsubUnits = null;
+    let unsubPerms = null;
+
+    // Dados exatos da NBR 12.721 (Quadros II, IV-A, IV-B e Auxiliar)
+    const HMP_UNITS = new Set(['42', '101', '111', '112', '121', '122', '131', '132']);
+    const PCD_UNITS = new Set(['13', '15']);
+
+    function buildFloors() {
+      const floors = [];
+
+      // 13º ao 5º Pavimento (2 aptos por andar: finais 1 e 2)
+      for (let f = 13; f >= 5; f--) {
+        const units = [1, 2].map(finalNum => {
+          const code = `${f}${finalNum}`;
+          return {
+            id: code,
+            label: `Apto ${code}`,
+            floor: `${f}º Pavimento`,
+            type: 'APTO',
+            enq: HMP_UNITS.has(code) ? 'HMP' : 'HIS-2',
+            pcd: false,
+            coberta: 34.310,
+            descoberta: 9.510,
+            privTotal: 43.820,
+            comum: 17.592,
+            realTotal: 61.412,
+            fracao: '0,024054',
+            custo: 'R$ 85.649,54'
+          };
+        });
+        floors.push({
+          floorTitle: `${f}º Pavimento`,
+          floorSub: '2 aptos/andar · 43,82 m²',
+          units
+        });
+      }
+
+      // 4º Pavimento (Lazer + Apto Garden 42)
+      floors.push({
+        floorTitle: '4º Pavimento',
+        floorSub: 'Lazer + Garden 42',
+        banner: 'Lazer Exclusivo: Piscina com deck molhado, Solarium, Salão de Festas e Espaço Fitness',
+        units: [
+          {
+            id: '42',
+            label: 'Apto 42 (Garden)',
+            floor: '4º Pavimento',
+            type: 'APTO',
+            enq: 'HMP',
+            garden: true,
+            pcd: false,
+            coberta: 34.310,
+            descoberta: 9.510,
+            privTotal: 43.820,
+            comum: 17.592,
+            realTotal: 61.412,
+            fracao: '0,024054',
+            custo: 'R$ 85.649,54'
+          }
+        ]
+      });
+
+      // 3º, 2º e 1º Pavimentos (7 aptos por andar: finais 1 a 7)
+      const specsByFinal = {
+        1: { coberta: 35.780, descoberta: 5.860, privTotal: 41.640, comum: 17.432, realTotal: 59.072, fracao: '0,023836', custo: 'R$ 84.871,21' },
+        2: { coberta: 35.780, descoberta: 5.860, privTotal: 41.640, comum: 17.432, realTotal: 59.072, fracao: '0,023836', custo: 'R$ 84.871,21' },
+        3: { coberta: 38.030, descoberta: 0.000, privTotal: 38.030, comum: 17.126, realTotal: 55.156, fracao: '0,023417', custo: 'R$ 83.380,32' },
+        4: { coberta: 38.030, descoberta: 0.000, privTotal: 38.030, comum: 17.126, realTotal: 55.156, fracao: '0,023417', custo: 'R$ 83.380,32' },
+        5: { coberta: 44.090, descoberta: 0.000, privTotal: 44.090, comum: 19.855, realTotal: 63.945, fracao: '0,027148', custo: 'R$ 96.666,79' },
+        6: { coberta: 36.200, descoberta: 5.860, privTotal: 42.060, comum: 17.622, realTotal: 59.682, fracao: '0,024094', custo: 'R$ 85.792,05' },
+        7: { coberta: 35.480, descoberta: 5.860, privTotal: 41.340, comum: 17.297, realTotal: 58.637, fracao: '0,023651', custo: 'R$ 84.213,46' }
+      };
+
+      for (let f = 3; f >= 1; f--) {
+        const units = [];
+        for (let finalNum = 1; finalNum <= 7; finalNum++) {
+          const code = `${f}${finalNum}`;
+          let s = specsByFinal[finalNum];
+          // Exceção NBR 12.721: Apto 11 não tem área descoberta
+          if (code === '11') {
+            s = { coberta: 35.780, descoberta: 0.000, privTotal: 35.780, comum: 16.113, realTotal: 51.893, fracao: '0,022032', custo: 'R$ 78.447,22' };
+          }
+          units.push({
+            id: code,
+            label: `Apto ${code}`,
+            floor: `${f}º Pavimento`,
+            type: 'APTO',
+            enq: HMP_UNITS.has(code) ? 'HMP' : 'HIS-2',
+            pcd: PCD_UNITS.has(code),
+            ...s
+          });
+        }
+        floors.push({
+          floorTitle: `${f}º Pavimento`,
+          floorSub: '7 aptos/andar · finais 01 a 07',
+          units
+        });
+      }
+
+      // Térreo - Vagas de Garagem (14 vagas: 12 autônomas + 2 uso comum)
+      const vagas = [];
+      for (let v = 1; v <= 14; v++) {
+        const vStr = String(v).padStart(2, '0');
+        const isComum = (v === 8 || v === 9);
+        vagas.push({
+          id: `V${vStr}`,
+          label: `Vaga ${vStr}`,
+          floor: 'Térreo',
+          type: 'VAGA',
+          enq: isComum ? 'Uso Comum' : 'Autônoma',
+          isComum,
+          coberta: isComum ? 0 : 9.900,
+          descoberta: 0,
+          privTotal: isComum ? 0 : 9.900,
+          comum: isComum ? 0 : 2.229,
+          realTotal: isComum ? 0 : 12.129,
+          fracao: isComum ? '—' : '0,003048',
+          custo: isComum ? '—' : 'R$ 10.852,82',
+          defaultStatus: isComum ? 'bloqueada' : 'disponivel'
+        });
+      }
+
+      floors.push({
+        floorTitle: 'Térreo — Vagas',
+        floorSub: '12 autônomas + 2 uso comum',
+        units: vagas
+      });
+
+      return floors;
+    }
+
+    const floorsData = buildFloors();
+    const allUnitsMap = {};
+    floorsData.forEach(fl => fl.units.forEach(u => { allUnitsMap[u.id] = u; }));
+
+    let statusMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let brokerMap = JSON.parse(localStorage.getItem(BROKER_KEY) || '{}');
+    let activeFilter = 'all';
+    let selectedUnitId = null;
+
+    function getStatus(unit) {
+      return statusMap[unit.id] || unit.defaultStatus || 'disponivel';
+    }
+
+    function saveStatuses() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statusMap));
+    }
+
+    function saveBrokers() {
+      localStorage.setItem(BROKER_KEY, JSON.stringify(brokerMap));
+    }
+
+    function canEdit() {
+      return currentRole === 'admin' || currentRole === 'editor';
+    }
+
+    async function persistUnitToCloud(unitId) {
+      if (!useFirebase || !fbDb || !canEdit()) return;
+      const u = allUnitsMap[unitId];
+      const st = getStatus(u);
+      const bInfo = brokerMap[unitId] || {};
+      await setDoc(doc(fbDb, 'sky_formosa_unidades', unitId), {
+        status: st,
+        corretor: bInfo.corretor || '',
+        equipe: bInfo.equipe || '',
+        updatedBy: (currentUser && currentUser.email) || 'local',
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    window.resetStatuses = function resetStatuses() {
+      if (!canEdit()) return alert('Seu perfil é somente leitura.');
+      if (confirm('Deseja restaurar o status, corretor e equipe de todas as unidades para o padrão inicial?')) {
+        statusMap = {};
+        brokerMap = {};
+        saveStatuses();
+        saveBrokers();
+        render();
+      }
+    };
+
+    function matchesFilter(unit) {
+      const st = getStatus(unit);
+      if (activeFilter === 'all') return true;
+      if (['disponivel', 'reservada', 'vendida'].includes(activeFilter)) return st === activeFilter;
+      if (activeFilter === 'HIS-2') return unit.enq === 'HIS-2';
+      if (activeFilter === 'HMP') return unit.enq === 'HMP';
+      if (activeFilter === 'PCD') return !!unit.pcd;
+      if (activeFilter === 'VAGA') return unit.type === 'VAGA';
+      return true;
+    }
+
+    function updateKPIs() {
+      let disp = 0, res = 0, vend = 0;
+      Object.values(allUnitsMap).forEach(u => {
+        if (u.type === 'APTO') {
+          const st = getStatus(u);
+          if (st === 'disponivel') disp++;
+          else if (st === 'reservada') res++;
+          else if (st === 'vendida') vend++;
+        }
+      });
+      document.getElementById('kpi-disp').textContent = `${disp} aptos`;
+      document.getElementById('kpi-res').textContent = `${res} aptos`;
+      document.getElementById('kpi-vend').textContent = `${vend} aptos`;
+    }
+
+    function render() {
+      const board = document.getElementById('mirrorBoard');
+      board.innerHTML = '';
+
+      floorsData.forEach(fl => {
+        const row = document.createElement('div');
+        row.className = 'floor-row';
+
+        const lbl = document.createElement('div');
+        lbl.className = 'floor-label';
+        lbl.innerHTML = `<strong>${fl.floorTitle}</strong><span>${fl.floorSub}</span>`;
+        row.appendChild(lbl);
+
+        const unitsWrap = document.createElement('div');
+        unitsWrap.className = 'units-horizontal';
+
+        if (fl.banner) {
+          const b = document.createElement('div');
+          b.className = 'leisure-banner';
+          b.textContent = fl.banner;
+          unitsWrap.appendChild(b);
+        }
+
+        fl.units.forEach(u => {
+          const st = getStatus(u);
+          const card = document.createElement('div');
+          card.className = `unit-card status-${st}${matchesFilter(u) ? '' : ' hidden'}`;
+          card.onclick = () => openModal(u.id);
+
+          let tagsHtml = '';
+          if (u.type === 'APTO') {
+            tagsHtml += `<span class="tag ${u.enq === 'HMP' ? 'tag-hmp' : ''}">${u.enq}</span>`;
+            if (u.pcd) tagsHtml += `<span class="tag tag-pcd">PCD</span>`;
+            if (u.garden) tagsHtml += `<span class="tag tag-garden">Garden</span>`;
+          } else {
+            tagsHtml += `<span class="tag ${u.isComum ? 'tag-comum' : ''}">${u.enq}</span>`;
+          }
+
+          const areaText = u.privTotal > 0 ? `${u.privTotal.toFixed(2).replace('.', ',')} m² priv.` : 'Uso Comum';
+          const subText = u.type === 'APTO'
+            ? `Real: ${u.realTotal.toFixed(2).replace('.', ',')} m²`
+            : (u.isComum ? 'Condomínio' : `Real: ${u.realTotal.toFixed(2).replace('.', ',')} m²`);
+
+          const bInfo = brokerMap[u.id] || {};
+          const brokerParts = [bInfo.corretor, bInfo.equipe].filter(Boolean);
+          const brokerHtml = brokerParts.length
+            ? `<div class="unit-broker" title="${brokerParts.join(' · ')}">${brokerParts.join(' · ')}</div>`
+            : '';
+
+          card.innerHTML = `
+            <div class="unit-head">
+              <span class="unit-num">${u.id}</span>
+              <div class="tag-row">${tagsHtml}</div>
+            </div>
+            <div>
+              <div class="unit-area">${areaText}</div>
+              <div class="unit-sub">${subText}</div>
+              ${brokerHtml}
+            </div>
+          `;
+          unitsWrap.appendChild(card);
+        });
+
+        row.appendChild(unitsWrap);
+        board.appendChild(row);
+      });
+
+      updateKPIs();
+    }
+
+    function openModal(unitId) {
+      selectedUnitId = unitId;
+      const u = allUnitsMap[unitId];
+      const st = getStatus(u);
+
+      document.getElementById('modalTitle').textContent = `${u.label} — ${u.floor}`;
+      document.getElementById('modalSpecs').innerHTML = `
+        <div class="spec-item"><small>Enquadramento / Tipo</small><strong>${u.enq}${u.pcd ? ' (PCD)' : ''}${u.garden ? ' (Garden)' : ''}</strong></div>
+        <div class="spec-item"><small>Área Privativa Coberta</small><strong>${u.coberta.toFixed(3).replace('.', ',')} m²</strong></div>
+        <div class="spec-item"><small>Área Privativa Descoberta</small><strong>${u.descoberta.toFixed(3).replace('.', ',')} m²</strong></div>
+        <div class="spec-item"><small>Área Privativa Total</small><strong>${u.privTotal.toFixed(3).replace('.', ',')} m²</strong></div>
+        <div class="spec-item"><small>Área de Uso Comum</small><strong>${u.comum.toFixed(3).replace('.', ',')} m²</strong></div>
+        <div class="spec-item"><small>Área Real Total</small><strong>${u.realTotal.toFixed(3).replace('.', ',')} m²</strong></div>
+        <div class="spec-item"><small>Fração Ideal</small><strong>${u.fracao}</strong></div>
+        <div class="spec-item"><small>Custo Construção (Q-IVA)</small><strong>${u.custo}</strong></div>
+      `;
+
+      document.querySelectorAll('#statusSelector .status-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === st);
+        btn.disabled = !canEdit();
+        btn.onclick = async () => {
+          if (!canEdit()) return;
+          statusMap[unitId] = btn.dataset.status;
+          saveStatuses();
+          render();
+          openModal(unitId);
+          await persistUnitToCloud(unitId);
+        };
+      });
+
+      const bInfo = brokerMap[unitId] || {};
+      const inputCorr = document.getElementById('inputCorretor');
+      const inputEq = document.getElementById('inputEquipe');
+      const saveBtn = document.getElementById('saveBrokerBtn');
+      inputCorr.value = bInfo.corretor || '';
+      inputEq.value = bInfo.equipe || '';
+      inputCorr.disabled = !canEdit();
+      inputEq.disabled = !canEdit();
+      saveBtn.style.display = canEdit() ? 'inline-flex' : 'none';
+      document.getElementById('savedHint').style.display = 'none';
+
+      const propLink = document.getElementById('unitProposalLink');
+      if (propLink) {
+        const q = new URLSearchParams({
+          unidade: u.label,
+          empreendimento: 'Condomínio Residencial Sky Formosa',
+          torre: 'Torre Única',
+          corretor: bInfo.corretor || '',
+          equipe: bInfo.equipe || ''
+        });
+        propLink.href = `proposta-comercial.html?${q.toString()}`;
+      }
+
+      saveBtn.onclick = async () => {
+        if (!canEdit()) return;
+        const corretor = inputCorr.value.trim();
+        const equipe = inputEq.value.trim();
+        if (corretor || equipe) {
+          brokerMap[unitId] = { corretor, equipe };
+        } else {
+          delete brokerMap[unitId];
+        }
+        saveBrokers();
+        render();
+        await persistUnitToCloud(unitId);
+        const hint = document.getElementById('savedHint');
+        hint.style.display = 'inline';
+        setTimeout(() => { hint.style.display = 'none'; }, 2000);
+      };
+
+      document.getElementById('unitModal').classList.add('open');
+    }
+
+    window.closeModal = function closeModal() {
+      document.getElementById('unitModal').classList.remove('open');
+    };
+
+    document.getElementById('unitModal').addEventListener('click', (e) => {
+      if (e.target.id === 'unitModal') closeModal();
+    });
+
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-pill')) return;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      activeFilter = e.target.dataset.filter;
+      render();
+    });
+
+    function updateAuthUI() {
+      const badge = document.getElementById('roleBadge');
+      const userTxt = document.getElementById('authUserText');
+      const actions = document.getElementById('authActions');
+      const gate = document.getElementById('authGate');
+      const app = document.getElementById('mirrorApp');
+
+      if (!useFirebase) {
+        badge.className = 'role-badge role-local';
+        badge.textContent = 'Modo Local';
+        userTxt.textContent = 'Firebase não configurado (edite firebase-config.js para sincronizar em nuvem)';
+        actions.innerHTML = '';
+        gate.style.display = 'none';
+        app.style.display = 'block';
+        return;
+      }
+
+      if (!currentUser) {
+        badge.className = 'role-badge role-blocked';
+        badge.textContent = 'Desconectado';
+        userTxt.textContent = 'Faça login para acessar o Espelho de Vendas';
+        actions.innerHTML = '';
+        gate.style.display = 'block';
+        app.style.display = 'none';
+        return;
+      }
+
+      if (!currentRole) {
+        badge.className = 'role-badge role-blocked';
+        badge.textContent = 'Sem Permissão';
+        userTxt.textContent = `${currentUser.email} — acesso não liberado pelo administrador`;
+        actions.innerHTML = `<button class="btn btn-outline" id="logoutBtn">Sair</button>`;
+        document.getElementById('logoutBtn').onclick = () => signOut(fbAuth);
+        gate.style.display = 'block';
+        document.getElementById('authGateMsg').textContent = `O e-mail ${currentUser.email} ainda não possui permissão em sky_formosa_permissoes.`;
+        app.style.display = 'none';
+        return;
+      }
+
+      const roleLabels = { admin: 'Admin (Edição + Gestão)', editor: 'Editor', corretor: 'Corretor (Somente Visualização)', viewer: 'Visualização (Somente Leitura)' };
+      const roleCls = { admin: 'role-admin', editor: 'role-editor', corretor: 'role-viewer', viewer: 'role-viewer' };
+      badge.className = `role-badge ${roleCls[currentRole] || 'role-viewer'}`;
+      badge.textContent = roleLabels[currentRole] || currentRole;
+      const resetBtn = document.getElementById('btnResetStatuses');
+      if (resetBtn) resetBtn.style.display = canEdit() ? 'inline-flex' : 'none';
+      userTxt.textContent = `Conectado como ${currentUser.email}`;
+      actions.innerHTML = `
+        ${currentRole === 'admin' ? '<button class="btn btn-outline" id="openPermBtn">Gerenciar Permissões</button>' : ''}
+        <button class="btn btn-outline" id="logoutBtn">Sair</button>
+      `;
+      document.getElementById('logoutBtn').onclick = () => signOut(fbAuth);
+      if (currentRole === 'admin') {
+        document.getElementById('openPermBtn').onclick = openPermModal;
+      }
+      gate.style.display = 'none';
+      app.style.display = 'block';
+    }
+
+    function subscribeUnits() {
+      if (unsubUnits) unsubUnits();
+      unsubUnits = onSnapshot(collection(fbDb, 'sky_formosa_unidades'), (snap) => {
+        statusMap = {};
+        brokerMap = {};
+        snap.forEach((d) => {
+          const data = d.data();
+          if (data.status) statusMap[d.id] = data.status;
+          if (data.corretor || data.equipe) {
+            brokerMap[d.id] = { corretor: data.corretor || '', equipe: data.equipe || '' };
+          }
+        });
+        render();
+      });
+    }
+
+    function openPermModal() {
+      const modal = document.getElementById('permModal');
+      const listEl = document.getElementById('permList');
+      modal.classList.add('open');
+
+      if (unsubPerms) unsubPerms();
+      unsubPerms = onSnapshot(collection(fbDb, 'sky_formosa_permissoes'), (snap) => {
+        listEl.innerHTML = '';
+        snap.forEach((d) => {
+          const data = d.data();
+          const row = document.createElement('div');
+          row.className = 'perm-row';
+          row.innerHTML = `
+            <div><strong>${d.id}</strong> · <span style="text-transform:uppercase;">${data.role}</span></div>
+            <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem;">Remover</button>
+          `;
+          row.querySelector('button').onclick = async () => {
+            if (d.id === currentUser?.email?.toLowerCase()) {
+              return alert('Você não pode remover sua própria permissão.');
+            }
+            if (!confirm(`Remover o acesso de ${d.id}?`)) return;
+            try {
+              await deleteDoc(doc(fbDb, 'sky_formosa_permissoes', d.id));
+              try { await deleteDoc(doc(fbDb, 'sky_formosa_solicitacoes', d.id)); } catch (e) {}
+            } catch (err) {
+              alert('Erro ao remover: ' + (err.message || err.code));
+            }
+          };
+          listEl.appendChild(row);
+        });
+      });
+
+      document.getElementById('permForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('permEmail').value.trim().toLowerCase();
+        const role = document.getElementById('permRole').value;
+        await setDoc(doc(fbDb, 'sky_formosa_permissoes', email), {
+          role,
+          updatedBy: currentUser.email,
+          updatedAt: serverTimestamp()
+        });
+        document.getElementById('permEmail').value = '';
+      };
+    }
+
+    if (useFirebase) {
+      const fbApp = initializeApp(fbConfig);
+      fbAuth = getAuth(fbApp);
+      fbDb = getFirestore(fbApp);
+
+      document.getElementById('loginForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('loginError');
+        errEl.style.display = 'none';
+        try {
+          await signInWithEmailAndPassword(
+            fbAuth,
+            document.getElementById('loginEmail').value.trim(),
+            document.getElementById('loginPassword').value
+          );
+        } catch (err) {
+          errEl.textContent = 'Erro ao entrar: ' + err.message;
+          errEl.style.display = 'block';
+        }
+      };
+
+      document.getElementById('googleLoginBtn').onclick = async () => {
+        const errEl = document.getElementById('loginError');
+        errEl.style.display = 'none';
+        try {
+          await signInWithPopup(fbAuth, new GoogleAuthProvider());
+        } catch (err) {
+          errEl.textContent = 'Erro no login Google: ' + err.message;
+          errEl.style.display = 'block';
+        }
+      };
+
+      onAuthStateChanged(fbAuth, async (user) => {
+        currentUser = user;
+        currentRole = null;
+        if (unsubUnits) { unsubUnits(); unsubUnits = null; }
+
+        if (user && user.email) {
+          try {
+            const permSnap = await getDoc(doc(fbDb, 'sky_formosa_permissoes', user.email.toLowerCase()));
+            if (permSnap.exists()) {
+              currentRole = permSnap.data().role;
+              subscribeUnits();
+            }
+          } catch (e) {
+            console.error('Erro ao ler permissão:', e);
+          }
+        }
+        updateAuthUI();
+      });
+    } else {
+      updateAuthUI();
+      render();
+    }
+  </script>
+</body>
+</html>

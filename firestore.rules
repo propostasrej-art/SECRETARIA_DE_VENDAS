@@ -1,0 +1,586 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: sky_formosa_permissoes
+// Document ID: {email} (lowercase verified email address)
+// Fields:
+//   - role: string (required, one of: 'admin', 'editor', 'corretor', 'viewer')
+//   - nome: string (optional, max 120 chars)
+//   - updatedAt: timestamp (required)
+//   - updatedBy: string (required, max 160 chars)
+//
+// Collection: sky_formosa_unidades
+// Document ID: {unitId}
+// Fields:
+//   - status: string (required, one of: 'disponivel', 'reservada', 'vendida', 'bloqueada')
+//   - corretor: string (required, max 120 chars)
+//   - equipe: string (required, max 120 chars)
+//   - updatedBy: string (required, max 160 chars)
+//   - updatedAt: timestamp (required)
+//
+// Collection: sky_formosa_fichas
+// Document ID: {fichaId}
+// Fields:
+//   - uid: string (required, immutable, max 128 chars)
+//   - status: string (required, 'rascunho' or 'enviada' on create, max 40 chars)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//   - proponente1: map (required, max 50 keys)
+//   - analiseCredito: map (required, max 40 keys)
+//   - operacao: map (required, max 40 keys)
+//   - declaracao: map (required, max 30 keys)
+//   - proponente2: map or null (optional, max 50 keys if map)
+//   - temSegundoProponente: bool (optional)
+//   - documentos: list (optional, max 50 items)
+//   - observacoes: string (optional, max 5000 chars)
+//   - corretorEmail: string (optional, max 160 chars)
+//   - unidade: string (optional, max 60 chars)
+//
+// Subcollection: sky_formosa_fichas/{fichaId}/documentos
+// Document ID: {docId}
+// Fields:
+//   - uid: string (required, immutable, 1..128 chars)
+//   - category: string (required, 1..60 chars)
+//   - name: string (required, 1..200 chars)
+//   - size: int (required, 1..25000000)
+//   - type: string (required, 1..100 chars)
+//   - dataUrl: string (required, 1..950000 chars)
+//   - isChunked: bool (optional)
+//   - chunkCount: int (optional, 1..50)
+//   - createdAt: timestamp (required)
+//
+// Subcollection: sky_formosa_fichas/{fichaId}/documentos/{docId}/chunks
+// Document ID: {chunkId}
+// Fields:
+//   - uid: string (required, immutable, 1..128 chars)
+//   - index: int (required, 0..49)
+//   - data: string (required, 1..900000 chars)
+//   - createdAt: timestamp (required)
+//
+// Collection: sky_formosa_solicitacoes
+// Document ID: {email} (lowercase email address)
+// Fields:
+//   - email: string (required, matches document ID, valid lowercase email, 5..160 chars)
+//   - nome: string (required, 2..120 chars)
+//   - telefone: string (optional, max 40 chars)
+//   - equipe: string (optional, max 120 chars)
+//   - roleSolicitado: string (required, one of: 'corretor', 'viewer', 'editor')
+//   - status: string (required, 'pendente' on create; one of: 'pendente', 'aprovada', 'recusada')
+//   - uid: string (required, immutable, 1..128 chars)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Collection: sky_formosa_propostas
+// Document ID: {propostaId}
+// Fields:
+//   - uid: string (required, immutable, 1..128 chars)
+//   - status: string (required, one of: 'rascunho', 'enviada')
+//   - dataProposta: string (optional, max 30 chars)
+//   - empreendimento: string (optional, max 160 chars)
+//   - unidade: string (required, 1..80 chars)
+//   - torre: string (optional, max 80 chars)
+//   - corretor1: string (optional, max 120 chars)
+//   - gerente1: string (optional, max 120 chars)
+//   - corretor2: string (optional, max 120 chars)
+//   - equipe: string (optional, max 120 chars)
+//   - titular1: map (required, max 20 keys)
+//   - titular2: map or null (optional, max 20 keys if map)
+//   - temTitular2: bool (optional)
+//   - parcelas: list (required, max 40 items)
+//   - valorTotal: string (optional, max 40 chars)
+//   - observacoes: string (optional, max 5000 chars)
+//   - assinaturas: map (optional, max 5 keys)
+//   - createdAt: timestamp (required, immutable)
+//   - updatedAt: timestamp (required)
+//
+// Collection: sky_formosa_config
+// Document ID: {configId}
+// Fields:
+//   - webhookUrl: string (required, max 500 chars)
+//   - apiKey: string (optional, max 256 chars)
+//   - ativo: bool (required)
+//   - updatedBy: string (required, 1..160 chars)
+//   - updatedAt: timestamp (required)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isAuthenticated() &&
+        request.auth.token.email != null &&
+        request.auth.token.email_verified == true;
+    }
+
+    function userEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function hasPermissionDoc() {
+      return exists(/databases/$(database)/documents/sky_formosa_permissoes/$(userEmail()));
+    }
+
+    function getUserRole() {
+      return get(/databases/$(database)/documents/sky_formosa_permissoes/$(userEmail())).data.role;
+    }
+
+    function hasAnyRole(allowedRoles) {
+      return isVerifiedUser() &&
+        hasPermissionDoc() &&
+        getUserRole() in allowedRoles;
+    }
+
+    function isAdmin() {
+      return hasAnyRole(['admin']);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 160 &&
+        email == email.lower() &&
+        email.matches('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$');
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in both create and update)
+    // ===============================================================
+
+    function isValidPermissao(data) {
+      return data.keys().hasOnly(['role', 'nome', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasAll(['role', 'updatedAt', 'updatedBy']) &&
+        data.role in ['admin', 'editor', 'corretor', 'viewer'] &&
+        isValidOptionalString(data, 'nome', 120) &&
+        data.updatedAt is timestamp &&
+        data.updatedBy is string &&
+        data.updatedBy.size() > 0 &&
+        data.updatedBy.size() <= 160;
+    }
+
+    function isValidUnidade(data) {
+      return data.keys().hasOnly(['status', 'corretor', 'equipe', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasAll(['status', 'corretor', 'equipe', 'updatedBy', 'updatedAt']) &&
+        data.status in ['disponivel', 'reservada', 'vendida', 'bloqueada'] &&
+        data.corretor is string &&
+        data.corretor.size() <= 120 &&
+        data.equipe is string &&
+        data.equipe.size() <= 120 &&
+        data.updatedBy is string &&
+        data.updatedBy.size() <= 160 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFicha(data) {
+      return data.keys().hasOnly([
+          'uid',
+          'status',
+          'createdAt',
+          'updatedAt',
+          'proponente1',
+          'analiseCredito',
+          'operacao',
+          'declaracao',
+          'proponente2',
+          'temSegundoProponente',
+          'documentos',
+          'observacoes',
+          'corretorEmail',
+          'unidade'
+        ]) &&
+        data.keys().hasAll([
+          'uid',
+          'status',
+          'createdAt',
+          'updatedAt',
+          'proponente1',
+          'analiseCredito',
+          'operacao',
+          'declaracao'
+        ]) &&
+        data.uid is string &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.status is string &&
+        data.status.size() > 0 &&
+        data.status.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.proponente1 is map &&
+        data.proponente1.size() <= 50 &&
+        data.analiseCredito is map &&
+        data.analiseCredito.size() <= 40 &&
+        data.operacao is map &&
+        data.operacao.size() <= 40 &&
+        data.declaracao is map &&
+        data.declaracao.size() <= 30 &&
+        (!('proponente2' in data) ||
+          data.proponente2 == null ||
+          (data.proponente2 is map && data.proponente2.size() <= 50)) &&
+        (!('temSegundoProponente' in data) ||
+          data.temSegundoProponente is bool) &&
+        (!('documentos' in data) ||
+          (data.documentos is list && data.documentos.size() <= 50)) &&
+        isValidOptionalString(data, 'observacoes', 5000) &&
+        isValidOptionalString(data, 'corretorEmail', 160) &&
+        isValidOptionalString(data, 'unidade', 60);
+    }
+
+    function isValidDocumento(data) {
+      return data.keys().hasOnly([
+          'uid',
+          'category',
+          'name',
+          'size',
+          'type',
+          'dataUrl',
+          'isChunked',
+          'chunkCount',
+          'createdAt'
+        ]) &&
+        data.keys().hasAll([
+          'uid',
+          'category',
+          'name',
+          'size',
+          'type',
+          'dataUrl',
+          'createdAt'
+        ]) &&
+        data.uid is string &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.category is string &&
+        data.category.size() > 0 &&
+        data.category.size() <= 60 &&
+        data.name is string &&
+        data.name.size() > 0 &&
+        data.name.size() <= 200 &&
+        data.size is int &&
+        data.size > 0 &&
+        data.size <= 25000000 &&
+        data.type is string &&
+        data.type.size() > 0 &&
+        data.type.size() <= 100 &&
+        data.dataUrl is string &&
+        data.dataUrl.size() > 0 &&
+        data.dataUrl.size() <= 950000 &&
+        (!('isChunked' in data) || data.isChunked is bool) &&
+        (!('chunkCount' in data) ||
+          (data.chunkCount is int && data.chunkCount >= 1 && data.chunkCount <= 50)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidDocChunk(data) {
+      return data.keys().hasOnly(['uid', 'index', 'data', 'createdAt']) &&
+        data.keys().hasAll(['uid', 'index', 'data', 'createdAt']) &&
+        data.uid is string &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.index is int &&
+        data.index >= 0 &&
+        data.index < 50 &&
+        data.data is string &&
+        data.data.size() > 0 &&
+        data.data.size() <= 900000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSolicitacao(email, data) {
+      return isValidEmail(email) &&
+        data.keys().hasOnly([
+          'email',
+          'nome',
+          'telefone',
+          'equipe',
+          'roleSolicitado',
+          'status',
+          'uid',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasAll([
+          'email',
+          'nome',
+          'roleSolicitado',
+          'status',
+          'uid',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.email == email &&
+        data.nome is string &&
+        data.nome.size() >= 2 &&
+        data.nome.size() <= 120 &&
+        isValidOptionalString(data, 'telefone', 40) &&
+        isValidOptionalString(data, 'equipe', 120) &&
+        data.roleSolicitado in ['corretor', 'viewer', 'editor'] &&
+        data.status in ['pendente', 'aprovada', 'recusada'] &&
+        data.uid is string &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidConfig(data) {
+      return data.keys().hasOnly(['webhookUrl', 'apiKey', 'ativo', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasAll(['webhookUrl', 'ativo', 'updatedBy', 'updatedAt']) &&
+        data.webhookUrl is string &&
+        data.webhookUrl.size() <= 500 &&
+        isValidOptionalString(data, 'apiKey', 256) &&
+        data.ativo is bool &&
+        data.updatedBy is string &&
+        data.updatedBy.size() > 0 &&
+        data.updatedBy.size() <= 160 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProposta(data) {
+      return data.keys().hasOnly([
+          'uid',
+          'status',
+          'dataProposta',
+          'empreendimento',
+          'unidade',
+          'torre',
+          'corretor1',
+          'gerente1',
+          'corretor2',
+          'equipe',
+          'titular1',
+          'titular2',
+          'temTitular2',
+          'parcelas',
+          'valorTotal',
+          'observacoes',
+          'assinaturas',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasAll([
+          'uid',
+          'status',
+          'unidade',
+          'titular1',
+          'parcelas',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.status in ['rascunho', 'enviada'] &&
+        data.unidade is string &&
+        data.unidade.size() > 0 &&
+        data.unidade.size() <= 80 &&
+        data.titular1 is map &&
+        data.titular1.keys().size() <= 20 &&
+        data.parcelas is list &&
+        data.parcelas.size() <= 40 &&
+        isValidOptionalString(data, 'dataProposta', 30) &&
+        isValidOptionalString(data, 'empreendimento', 160) &&
+        isValidOptionalString(data, 'torre', 80) &&
+        isValidOptionalString(data, 'corretor1', 120) &&
+        isValidOptionalString(data, 'gerente1', 120) &&
+        isValidOptionalString(data, 'corretor2', 120) &&
+        isValidOptionalString(data, 'equipe', 120) &&
+        isValidOptionalString(data, 'valorTotal', 40) &&
+        isValidOptionalString(data, 'observacoes', 5000) &&
+        (!('temTitular2' in data) || data.temTitular2 is bool) &&
+        (!('titular2' in data) ||
+          data.titular2 == null ||
+          (data.titular2 is map && data.titular2.keys().size() <= 20)) &&
+        (!('assinaturas' in data) ||
+          (data.assinaturas is map && data.assinaturas.keys().size() <= 5)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /sky_formosa_permissoes/{email} {
+      // Verified users can read their own permission document; admins can get/list all.
+      allow get: if (isVerifiedUser() && email == userEmail()) || isAdmin();
+      allow list: if isAdmin();
+
+      // Only admins can manage user permissions, with strict schema & email ID validation.
+      allow create: if isAdmin() &&
+        isValidEmail(email) &&
+        isValidPermissao(request.resource.data);
+
+      allow update: if isAdmin() &&
+        isValidEmail(email) &&
+        isValidPermissao(request.resource.data);
+
+      allow delete: if isAdmin();
+    }
+
+    match /sky_formosa_solicitacoes/{email} {
+      // Users can read their own registration request; admins can get/list all requests.
+      allow get: if (isAuthenticated() &&
+        request.auth.token.email != null &&
+        email == userEmail()) || isAdmin();
+      allow list: if isAdmin();
+
+      // Authenticated users can submit a pending registration request for their own email and uid.
+      allow create: if isAuthenticated() &&
+        request.auth.token.email != null &&
+        email == userEmail() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'pendente' &&
+        isValidSolicitacao(email, request.resource.data);
+
+      // Only admins can update requests (e.g. approve/reject), preserving immutable uid and createdAt.
+      allow update: if isAdmin() &&
+        isValidSolicitacao(email, request.resource.data) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.createdAt == resource.data.createdAt;
+
+      // Admins or the requesting user can delete the request.
+      allow delete: if isAdmin() ||
+        (isAuthenticated() &&
+          request.auth.token.email != null &&
+          email == userEmail());
+    }
+
+    match /sky_formosa_unidades/{unitId} {
+      // Any user with a valid role ('admin', 'editor', 'corretor', 'viewer') can read units.
+      allow read: if hasAnyRole(['admin', 'editor', 'corretor', 'viewer']);
+
+      // Only 'admin' and 'editor' can create or update units, with strict field validation.
+      allow create: if hasAnyRole(['admin', 'editor']) &&
+        isValidUnidade(request.resource.data);
+
+      allow update: if hasAnyRole(['admin', 'editor']) &&
+        isValidUnidade(request.resource.data);
+
+      // Only 'admin' can delete units.
+      allow delete: if isAdmin();
+    }
+
+    match /sky_formosa_fichas/{fichaId} {
+      // Owners can read (get/list) their own fichas; admin, editor, corretor, and viewer can read all.
+      allow read: if (isAuthenticated() && resource.data.uid == request.auth.uid) ||
+        hasAnyRole(['admin', 'editor', 'corretor', 'viewer']);
+
+      // Any authenticated user (including anonymous auth) can create a ficha for themselves.
+      allow create: if isAuthenticated() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status in ['rascunho', 'enviada'] &&
+        isValidFicha(request.resource.data);
+
+      // Owners (while keeping valid owner-level status) or admin/editor can update,
+      // preserving immutable uid and createdAt and enforcing strict schema validation.
+      allow update: if isValidFicha(request.resource.data) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          (isAuthenticated() && resource.data.uid == request.auth.uid &&
+            (request.resource.data.status in ['rascunho', 'enviada'] ||
+             request.resource.data.status == resource.data.status)) ||
+          hasAnyRole(['admin', 'editor'])
+        );
+
+      // Only 'admin' can delete fichas.
+      allow delete: if isAdmin();
+
+      match /documentos/{docId} {
+        // Owners can read their own documents; admin, editor, corretor, and viewer can read all.
+        allow read: if (isAuthenticated() && resource.data.uid == request.auth.uid) ||
+          hasAnyRole(['admin', 'editor', 'corretor', 'viewer']);
+
+        // Authenticated users can create documents owned by themselves with valid schema.
+        allow create: if isAuthenticated() &&
+          request.resource.data.uid == request.auth.uid &&
+          isValidDocumento(request.resource.data);
+
+        // Owners or admin/editor can update documents while preserving uid and valid schema.
+        allow update: if ((isAuthenticated() && resource.data.uid == request.auth.uid) ||
+          hasAnyRole(['admin', 'editor'])) &&
+          request.resource.data.uid == resource.data.uid &&
+          isValidDocumento(request.resource.data);
+
+        // Owners or admins can delete documents.
+        allow delete: if (isAuthenticated() && resource.data.uid == request.auth.uid) ||
+          isAdmin();
+
+        match /chunks/{chunkId} {
+          // Owners can read their own chunks; admin, editor, corretor, and viewer can read all.
+          allow read: if (isAuthenticated() && resource.data.uid == request.auth.uid) ||
+            hasAnyRole(['admin', 'editor', 'corretor', 'viewer']);
+
+          // Authenticated users can create chunks owned by themselves with valid schema.
+          allow create: if isAuthenticated() &&
+            request.resource.data.uid == request.auth.uid &&
+            isValidDocChunk(request.resource.data);
+
+          // Chunks are immutable; delete and recreate if needed.
+          allow update: if false;
+
+          // Owners or admins can delete chunks.
+          allow delete: if (isAuthenticated() && resource.data.uid == request.auth.uid) ||
+            isAdmin();
+        }
+      }
+    }
+
+    match /sky_formosa_propostas/{propostaId} {
+      // Owners can read their own propostas; admin, editor, corretor, and viewer can read all.
+      allow read: if (isAuthenticated() && resource.data.uid == request.auth.uid) ||
+        hasAnyRole(['admin', 'editor', 'corretor', 'viewer']);
+
+      // Authenticated users can create a proposta owned by themselves with valid schema.
+      allow create: if isAuthenticated() &&
+        request.resource.data.uid == request.auth.uid &&
+        isValidProposta(request.resource.data);
+
+      // Owners or admin/editor can update, preserving immutable uid and createdAt.
+      allow update: if ((isAuthenticated() && resource.data.uid == request.auth.uid) ||
+        hasAnyRole(['admin', 'editor'])) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        isValidProposta(request.resource.data);
+
+      // Only 'admin' can delete propostas.
+      allow delete: if isAdmin();
+    }
+
+    match /sky_formosa_config/{configId} {
+      // Admin, editor, and corretor roles can read integration settings.
+      allow read: if hasAnyRole(['admin', 'editor', 'corretor']);
+
+      // Only admins can create, update, or delete configuration documents.
+      allow create: if isAdmin() &&
+        isValidConfig(request.resource.data);
+
+      allow update: if isAdmin() &&
+        isValidConfig(request.resource.data);
+
+      allow delete: if isAdmin();
+    }
+
+    // Default deny for all other paths.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

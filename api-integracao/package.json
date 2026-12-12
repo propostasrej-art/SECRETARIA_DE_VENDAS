@@ -1,0 +1,12 @@
+{
+  "name": "secvendas-rej-api",
+  "version": "1.0.0",
+  "description": "API REST para recebimento e consulta de Propostas Comerciais e Documentos - Secvendas ReJ",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

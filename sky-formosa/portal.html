@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#005875" />
+  <title>Portal Secvendas ReJ — Secretaria de Vendas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #005875;
+      --teal-dark: #003e54;
+      --teal-light: #e6f2f6;
+      --orange: #ee7415;
+      --orange-hover: #d8640b;
+      --cream: #fbece0;
+      --cream-light: #fdf6f0;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #52606d;
+      --border: #dce4ea;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 6px 22px rgba(0, 88, 117, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--teal);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .auth-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .dot.online { background: #4ade80; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      padding: 28px 16px 46px;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(238, 116, 21, 0.22);
+      border: 1px solid rgba(238, 116, 21, 0.55);
+      color: #ffd8b8;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(22px, 4vw, 30px);
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 14px;
+      max-width: 640px;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1080px;
+      margin: -26px auto 40px;
+      padding: 0 16px;
+    }
+
+    /* Live KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-card strong {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--teal);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Portal Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 88, 117, 0.13);
+    }
+
+    .portal-card.featured {
+      border: 2px solid var(--orange);
+      background: linear-gradient(180deg, #fffaf6 0%, #ffffff 45%);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    .portal-card.featured .card-badge {
+      background: var(--cream);
+      color: var(--orange-hover);
+    }
+
+    .portal-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .portal-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-outline { background: #fff; color: var(--teal); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input {
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    .perm-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .role-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .role-admin { background: #fee2e2; color: #991b1b; }
+    .role-editor { background: #fef3c7; color: #92400e; }
+    .role-corretor { background: #dcfce7; color: #166534; }
+    .role-viewer { background: #e0f2fe; color: #075985; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 24px 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="logo-rj-imoveis.png" alt="R & J Imóveis" style="width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:3px;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,0.15);" />
+        <div>
+          <div class="brand-title">Portal Secvendas ReJ</div>
+          <div class="brand-sub">Secretaria de Vendas • R &amp; J Imóveis</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <button type="button" class="auth-pill" id="btnSettings" title="Configurações e Permissões">⚙ Configurações</button>
+        <button type="button" class="auth-pill" id="btnAuth">
+          <span class="dot" id="authDot"></span>
+          <span id="authText">Entrar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">Central do Corretor e Secretaria</span>
+      <h1>Empreendimentos e Ferramentas de Venda</h1>
+      <p>Acesse rapidamente o Espelho de Vendas em tempo real, envie o link da Ficha Cadastral para clientes e consulte materiais do empreendimento.</p>
+    </div>
+  </section>
+
+  <main class="main">
+    <div id="portalGate" class="portal-card" style="display:block;max-width:540px;margin:0 auto 24px;text-align:center;">
+      <span class="card-badge">Acesso Restrito</span>
+      <h3 id="gateTitle">Portal Secvendas ReJ</h3>
+      <p id="gateMsg" style="margin:8px 0 16px;">Entre com sua conta autorizada ou solicite seu cadastro para acessar o portal.</p>
+      <div id="gateActions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btnGateLogin">Entrar</button>
+        <button type="button" class="btn btn-outline" id="btnGateRegister">Solicitar Cadastro</button>
+      </div>
+    </div>
+
+    <div id="portalApp" style="display:none;">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <small>Sky Formosa • Total</small>
+        <strong id="kpiTotal">40</strong>
+      </div>
+      <div class="kpi-card">
+        <small>Disponíveis</small>
+        <strong id="kpiDisp" style="color:var(--success);">—</strong>
+      </div>
+      <div class="kpi-card">
+        <small>Reservadas</small>
+        <strong id="kpiRes" style="color:var(--warning);">—</strong>
+      </div>
+      <div class="kpi-card">
+        <small>Fichas Recebidas</small>
+        <strong id="kpiFichas">—</strong>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>Empreendimento: Sky Formosa</span>
+    </div>
+
+    <div class="cards-grid">
+      <article class="portal-card featured">
+        <div>
+          <span class="card-badge">Tempo Real • Firebase</span>
+          <h3>Espelho de Vendas — Sky Formosa</h3>
+          <p>Consulte disponibilidade das 40 unidades (NBR 12.721), reserve apartamentos e acompanhe status por corretor e equipe.</p>
+        </div>
+        <div class="card-actions">
+          <a href="espelho-vendas.html" class="btn btn-primary">Abrir Espelho de Vendas</a>
+          <button type="button" class="btn btn-outline" data-copy-path="espelho-vendas.html">Copiar Link do Espelho</button>
+        </div>
+      </article>
+
+      <article class="portal-card">
+        <div>
+          <span class="card-badge">Celular + OCR + Documentos</span>
+          <h3>Ficha Cadastral Digital</h3>
+          <p>Formulário responsivo para clientes preencherem dados de financiamento, fazerem leitura por OCR, anexarem documentos e assinarem na tela.</p>
+        </div>
+        <div class="card-actions">
+          <a href="ficha-cadastral.html" class="btn btn-teal">Abrir Ficha Cadastral</a>
+          <button type="button" class="btn btn-primary" id="btnOpenSendLink">Enviar Link para Cadastro</button>
+        </div>
+      </article>
+
+      <article class="portal-card">
+        <div>
+          <span class="card-badge">Material Comercial</span>
+          <h3>Apresentação Sky Formosa</h3>
+          <p>Página oficial do empreendimento na Vila Formosa com localização, lazer no 4º pavimento, diferenciais e mix de unidades.</p>
+        </div>
+        <div class="card-actions">
+          <a href="index.html" class="btn btn-teal">Abrir Página do Empreendimento</a>
+          <button type="button" class="btn btn-outline" data-copy-path="index.html">Copiar Link da Página</button>
+        </div>
+      </article>
+    </div>
+    </div>
+  </main>
+
+  <footer>
+    Portal Secvendas ReJ • Secretaria de Vendas Integrada ao Firebase (skyformosa-ac6b2)
+  </footer>
+
+  <!-- Modal Enviar Link de Cadastro -->
+  <div class="modal-backdrop" id="sendLinkModal">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h3>Enviar Link para Cadastro</h3>
+        <button type="button" class="btn btn-outline" style="min-height:34px;padding:6px 10px;font-size:12px;" id="btnCloseSendLink">Fechar</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+        Gere e envie o link da Ficha Cadastral Digital para o cliente preencher pelo celular.
+      </p>
+      <div class="field">
+        <label for="slCliente">Nome do Cliente (opcional)</label>
+        <input id="slCliente" type="text" placeholder="Ex: João Silva" />
+      </div>
+      <div class="field">
+        <label for="slWhatsapp">WhatsApp do Cliente (opcional)</label>
+        <input id="slWhatsapp" type="tel" inputmode="tel" placeholder="(11) 99999-9999" />
+      </div>
+      <div class="field">
+        <label for="slUnidade">Unidade de Interesse (opcional)</label>
+        <input id="slUnidade" type="text" placeholder="Ex: Apto 42" />
+      </div>
+      <div class="field">
+        <label for="slPreview">Link Gerado</label>
+        <input id="slPreview" type="text" readonly style="background:#f8fafc;font-size:12px;color:var(--teal-dark);" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+        <button type="button" class="btn btn-primary" id="btnSendWa" style="grid-column:1 / -1;background:#16a34a;">Enviar por WhatsApp</button>
+        <button type="button" class="btn btn-teal" id="btnSendEmail">Enviar por E-mail</button>
+        <button type="button" class="btn btn-outline" id="btnCopySl">Copiar Link</button>
+        <button type="button" class="btn btn-outline" id="btnShareSl" style="grid-column:1 / -1;display:none;">Compartilhar pelo Celular</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Configurações e Permissões -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal" style="max-width:520px;max-height:88vh;overflow-y:auto;">
+      <div class="modal-head">
+        <h3>Configurações — Permissões</h3>
+        <button type="button" class="btn btn-outline" style="min-height:34px;padding:6px 10px;font-size:12px;" id="btnCloseSettings">Fechar</button>
+      </div>
+
+      <div id="permStatusBox" style="padding:10px 12px;border-radius:10px;background:var(--teal-light);color:var(--teal-dark);font-size:13px;margin-bottom:14px;">
+        Faça login para consultar suas permissões.
+      </div>
+
+      <div id="permAdminSection" style="display:none;">
+        <form id="permForm" style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+          <div class="field">
+            <label for="permEmail">E-mail do Usuário</label>
+            <input id="permEmail" type="email" required placeholder="usuario@exemplo.com" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="permNome">Nome (opcional)</label>
+              <input id="permNome" type="text" maxlength="120" placeholder="Nome completo" />
+            </div>
+            <div class="field">
+              <label for="permRole">Nível de Acesso</label>
+              <select id="permRole" style="min-height:42px;padding:9px 10px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;background:#fff;">
+                <option value="corretor">Corretor (Visualizar Espelho, sem editar)</option>
+                <option value="viewer">Visualização (Apenas ver Espelho, sem editar)</option>
+                <option value="editor">Editor (Reservar / Editar)</option>
+                <option value="admin">Admin (Total + Gestão)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+            <input type="checkbox" id="permSendPw" checked style="width:17px;height:17px;accent-color:var(--teal);" />
+            <label for="permSendPw" style="font-size:12px;font-weight:600;color:var(--text);cursor:pointer;">
+              Criar acesso e enviar link por e-mail para o usuário cadastrar senha
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Salvar Permissão</button>
+        </form>
+
+        <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);margin-bottom:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">Link de Cadastro de Usuário (Solicitação de Acesso)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input id="regLinkInput" type="text" readonly style="flex:1;min-width:180px;min-height:36px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;background:#fff;" />
+            <button type="button" class="btn btn-teal" id="btnCopyRegLink" style="min-height:36px;padding:6px 10px;font-size:12px;">Copiar</button>
+            <button type="button" class="btn btn-primary" id="btnWaRegLink" style="min-height:36px;padding:6px 10px;font-size:12px;background:#16a34a;">WhatsApp</button>
+          </div>
+        </div>
+
+        <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);margin-bottom:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">Integração API Externa (Proposta e Documentos)</div>
+          <form id="apiConfigForm">
+            <div class="field" style="margin-bottom:8px;">
+              <label for="apiWebhookUrl">URL do Endpoint / Webhook (POST)</label>
+              <input id="apiWebhookUrl" type="url" placeholder="http://localhost:3080/api/proposta-documentos" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="apiKeyInput">Chave API / Token (opcional)</label>
+              <input id="apiKeyInput" type="text" placeholder="Enviada em X-API-Key e Bearer" />
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-bottom:8px;cursor:pointer;">
+              <input type="checkbox" id="apiAtivo" checked style="width:16px;height:16px;accent-color:var(--teal);" />
+              Integração ativa
+            </label>
+            <div style="display:flex;gap:6px;">
+              <button type="submit" class="btn btn-teal" style="flex:1;min-height:36px;padding:6px 10px;font-size:12px;">Salvar API</button>
+              <button type="button" class="btn btn-outline" id="btnTestApi" style="min-height:36px;padding:6px 10px;font-size:12px;">Testar</button>
+            </div>
+          </form>
+        </div>
+
+        <h4 style="font-size:13px;color:var(--orange-hover);margin-bottom:8px;">Solicitações de Cadastro Pendentes</h4>
+        <div id="solicitacoesList" style="margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <p style="font-size:12px;color:var(--muted);">Nenhuma solicitação pendente.</p>
+        </div>
+
+        <h4 style="font-size:13px;color:var(--teal);margin-bottom:8px;">Usuários Autorizados</h4>
+        <div id="permList">
+          <p style="font-size:12px;color:var(--muted);">Carregando...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login / Cadastro de Usuário -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal" style="max-height:90vh;overflow-y:auto;">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Acesso Secvendas ReJ</h3>
+        <button type="button" class="btn btn-outline" style="min-height:34px;padding:6px 10px;font-size:12px;" id="btnCloseAuth">Fechar</button>
+      </div>
+      <div id="userBox" style="display:none;">
+        <p style="font-size:13px;margin-bottom:8px;">Conectado como: <strong id="userEmail"></strong></p>
+        <div id="userAccessStatus" style="padding:10px 12px;border-radius:10px;font-size:12px;margin-bottom:12px;display:none;"></div>
+        <button type="button" class="btn btn-outline" id="btnLogout" style="width:100%;">Sair</button>
+      </div>
+      <div id="loginBox">
+        <button type="button" class="btn btn-teal" id="btnGoogle" style="width:100%;margin-bottom:12px;">Entrar com Google</button>
+        <div class="field">
+          <label for="emailInput">E-mail</label>
+          <input id="emailInput" type="email" placeholder="corretor@rdjimoveis.com.br" />
+        </div>
+        <div class="field">
+          <label for="passInput">Senha</label>
+          <input id="passInput" type="password" placeholder="••••••" />
+        </div>
+        <button type="button" class="btn btn-primary" id="btnEmail" style="width:100%;margin-bottom:10px;">Entrar com E-mail</button>
+        <button type="button" class="btn btn-outline" id="btnShowRegister" style="width:100%;">Não tem acesso? Cadastre-se aqui</button>
+      </div>
+      <div id="registerBox" style="display:none;">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Preencha seus dados para solicitar acesso ao Portal Secvendas ReJ. Um administrador aprovará seu cadastro.
+        </p>
+        <form id="registerForm">
+          <div class="field">
+            <label for="regNome">Nome Completo *</label>
+            <input id="regNome" type="text" required maxlength="120" placeholder="Seu nome completo" />
+          </div>
+          <div class="field">
+            <label for="regEmail">E-mail *</label>
+            <input id="regEmail" type="email" required placeholder="seuemail@exemplo.com" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="field">
+              <label for="regTel">WhatsApp</label>
+              <input id="regTel" type="tel" maxlength="40" placeholder="(11) 99999-9999" />
+            </div>
+            <div class="field">
+              <label for="regEquipe">Equipe / Imobiliária</label>
+              <input id="regEquipe" type="text" maxlength="120" placeholder="Ex: R & J" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="regRole">Perfil Solicitado</label>
+            <select id="regRole" style="min-height:42px;padding:9px 10px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;background:#fff;">
+              <option value="corretor">Corretor (Visualizar Espelho, sem editar)</option>
+              <option value="viewer">Visualização (Apenas ver Espelho)</option>
+              <option value="editor">Editor (Reservar e Editar)</option>
+            </select>
+          </div>
+          <div class="field" id="regPassField">
+            <label for="regPass">Criar Senha (mín. 6 caracteres) *</label>
+            <input id="regPass" type="password" required minlength="6" placeholder="••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:8px;">Enviar Solicitação de Cadastro</button>
+          <button type="button" class="btn btn-teal" id="btnGoogleRegister" style="width:100%;margin-bottom:8px;">Cadastrar / Solicitar com Google</button>
+          <button type="button" class="btn btn-outline" id="btnBackToLogin" style="width:100%;">Já tenho conta (Voltar ao Login)</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="firebase-config.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      sendEmailVerification,
+      updateProfile,
+      GoogleAuthProvider,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    document.querySelectorAll("[data-copy-path]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const url = new URL(btn.dataset.copyPath, window.location.href).href;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("Link copiado: " + url);
+        } catch {
+          showToast(url);
+        }
+      });
+    });
+
+    const modal = document.getElementById("authModal");
+    const settingsModal = document.getElementById("settingsModal");
+    const sendLinkModal = document.getElementById("sendLinkModal");
+    document.getElementById("btnAuth").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("btnCloseAuth").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("btnSettings").addEventListener("click", () => settingsModal.classList.add("open"));
+    document.getElementById("btnCloseSettings").addEventListener("click", () => settingsModal.classList.remove("open"));
+    document.getElementById("btnCloseSendLink").addEventListener("click", () => sendLinkModal.classList.remove("open"));
+
+    let loggedEmail = "";
+    function buildCadastroUrl() {
+      const url = new URL("ficha-cadastral.html", window.location.href);
+      const cli = document.getElementById("slCliente").value.trim();
+      const uni = document.getElementById("slUnidade").value.trim();
+      if (loggedEmail) url.searchParams.set("corretor", loggedEmail);
+      if (uni) url.searchParams.set("unidade", uni);
+      if (cli) url.searchParams.set("cliente", cli);
+      document.getElementById("slPreview").value = url.href;
+      return url.href;
+    }
+
+    document.getElementById("btnOpenSendLink").addEventListener("click", () => {
+      buildCadastroUrl();
+      if (navigator.share) document.getElementById("btnShareSl").style.display = "inline-flex";
+      sendLinkModal.classList.add("open");
+    });
+
+    ["slCliente", "slUnidade"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", buildCadastroUrl);
+    });
+
+    document.getElementById("btnCopySl").addEventListener("click", async () => {
+      const link = buildCadastroUrl();
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast("Link de cadastro copiado!");
+      } catch {
+        showToast(link);
+      }
+    });
+
+    document.getElementById("btnSendWa").addEventListener("click", () => {
+      const link = buildCadastroUrl();
+      const cli = document.getElementById("slCliente").value.trim();
+      const phone = document.getElementById("slWhatsapp").value.replace(/\D/g, "");
+      const saudacao = cli ? `Olá ${cli},` : "Olá,";
+      const msg = `${saudacao} segue o link para preencher sua Ficha Cadastral Digital e enviar seus documentos:\n${link}`;
+      const waBase = phone ? `https://wa.me/${phone.startsWith("55") ? phone : "55" + phone}` : "https://wa.me/";
+      window.open(`${waBase}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    document.getElementById("btnSendEmail").addEventListener("click", () => {
+      const link = buildCadastroUrl();
+      const cli = document.getElementById("slCliente").value.trim();
+      const subj = "Ficha Cadastral Digital — Sky Formosa (R & J Imóveis)";
+      const body = `${cli ? `Olá ${cli},\n\n` : "Olá,\n\n"}Segue o link para preenchimento da sua Ficha Cadastral e envio dos documentos pelo celular ou computador:\n\n${link}\n\nAtenciosamente,\nSecretaria de Vendas • R & J Imóveis`;
+      window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    });
+
+    document.getElementById("btnShareSl").addEventListener("click", async () => {
+      const link = buildCadastroUrl();
+      try {
+        await navigator.share({
+          title: "Ficha Cadastral Digital — R & J Imóveis",
+          text: "Acesse o link para preencher sua Ficha Cadastral e enviar seus documentos:",
+          url: link
+        });
+      } catch (e) {}
+    });
+
+    const cfg = window.SKY_FIREBASE_CONFIG || {};
+    if (cfg.apiKey && cfg.projectId) {
+      const app = initializeApp(cfg);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const secApp = initializeApp(cfg, "userCreator");
+      const secAuth = getAuth(secApp);
+      let currentUser = null;
+      let unsubPerms = null;
+      let unsubSolicitacoes = null;
+      let unsubMyPerm = null;
+      let unsubMySol = null;
+      let isSubmittingRegister = false;
+
+      document.getElementById("btnGateLogin").addEventListener("click", () => {
+        showAuthTab("login");
+        modal.classList.add("open");
+      });
+      document.getElementById("btnGateRegister").addEventListener("click", () => {
+        showAuthTab("register");
+        modal.classList.add("open");
+      });
+
+      const regUrl = new URL("portal.html?cadastro=1", window.location.href).href;
+      document.getElementById("regLinkInput").value = regUrl;
+      document.getElementById("btnCopyRegLink").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(regUrl);
+          showToast("Link de cadastro de usuário copiado!");
+        } catch { showToast(regUrl); }
+      });
+      document.getElementById("btnWaRegLink").addEventListener("click", () => {
+        const txt = `Olá! Acesse o link abaixo para solicitar seu cadastro de acesso ao Portal Secvendas ReJ:\n${regUrl}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+      });
+
+      function showAuthTab(tab) {
+        const isReg = tab === "register";
+        const isLoggedIn = Boolean(currentUser && !currentUser.isAnonymous && currentUser.email);
+        document.getElementById("userBox").style.display = (!isReg && isLoggedIn) ? "block" : "none";
+        document.getElementById("loginBox").style.display = (!isReg && !isLoggedIn) ? "block" : "none";
+        document.getElementById("registerBox").style.display = isReg ? "block" : "none";
+        document.getElementById("btnGoogleRegister").style.display = isLoggedIn ? "none" : "inline-flex";
+        document.getElementById("btnBackToLogin").style.display = isLoggedIn ? "none" : "inline-flex";
+
+        const passField = document.getElementById("regPassField");
+        const passInput = document.getElementById("regPass");
+        if (isLoggedIn) {
+          passField.style.display = "none";
+          passInput.required = false;
+        } else {
+          passField.style.display = "flex";
+          passInput.required = true;
+        }
+        document.getElementById("authModalTitle").textContent = isReg ? "Solicitar Cadastro" : "Acesso Secvendas ReJ";
+      }
+      document.getElementById("btnShowRegister").addEventListener("click", () => showAuthTab("register"));
+      document.getElementById("btnBackToLogin").addEventListener("click", () => showAuthTab("login"));
+
+      if (new URLSearchParams(window.location.search).get("cadastro") === "1") {
+        showAuthTab("register");
+        modal.classList.add("open");
+      }
+
+      async function sendUserPasswordSetupLink(email) {
+        try {
+          const tempPass = "Tmp#" + Math.random().toString(36).slice(2) + "A1!";
+          try {
+            await createUserWithEmailAndPassword(secAuth, email, tempPass);
+            await signOut(secAuth);
+          } catch (createErr) {
+            if (createErr?.code !== "auth/email-already-in-use") {
+              console.warn("Create user aviso:", createErr?.code);
+            }
+          }
+          await sendPasswordResetEmail(auth, email, {
+            url: new URL("portal.html", window.location.href).href
+          });
+          showToast("Link para cadastro de senha enviado para " + email);
+        } catch (err) {
+          showToast("Erro ao enviar link de senha: " + (err.message || err.code));
+        }
+      }
+
+      const roleLabels = { admin: "Admin", editor: "Editor", corretor: "Corretor (Somente Espelho)", viewer: "Visualização (Somente Espelho)" };
+
+      async function loadKpis() {
+        try {
+          const uniSnap = await getDocs(collection(db, "sky_formosa_unidades"));
+          let disp = 0, res = 0;
+          uniSnap.forEach((d) => {
+            const st = d.data().status;
+            if (st === "disponivel") disp++;
+            else if (st === "reservada") res++;
+          });
+          if (!uniSnap.empty) {
+            document.getElementById("kpiDisp").textContent = disp;
+            document.getElementById("kpiRes").textContent = res;
+          }
+        } catch (e) {}
+
+        try {
+          const fSnap = await getDocs(collection(db, "sky_formosa_fichas"));
+          document.getElementById("kpiFichas").textContent = fSnap.size;
+        } catch (e) {}
+      }
+
+      function startAdminSolicitacoesListener() {
+        if (unsubSolicitacoes) unsubSolicitacoes();
+        const listEl = document.getElementById("solicitacoesList");
+        const settingsBtn = document.getElementById("btnSettings");
+        unsubSolicitacoes = onSnapshot(collection(db, "sky_formosa_solicitacoes"), (snap) => {
+          listEl.innerHTML = "";
+          const pendentes = [];
+          snap.forEach((d) => {
+            if (d.data().status === "pendente") pendentes.push({ id: d.id, ...d.data() });
+          });
+          settingsBtn.textContent = pendentes.length ? `⚙ Configurações (${pendentes.length})` : "⚙ Configurações";
+          if (!pendentes.length) {
+            listEl.innerHTML = `<p style="font-size:12px;color:var(--muted);">Nenhuma solicitação pendente.</p>`;
+            return;
+          }
+          pendentes.forEach((s) => {
+            const row = document.createElement("div");
+            row.className = "perm-item";
+            row.style.flexDirection = "column";
+            row.style.alignItems = "stretch";
+            row.innerHTML = `
+              <div>
+                <strong>${s.nome}</strong> <span style="font-size:12px;color:var(--muted);">(${s.email})</span>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+                  ${s.telefone ? `WhatsApp: ${s.telefone} • ` : ""}${s.equipe ? `Equipe: ${s.equipe} • ` : ""}Solicitado: <strong>${roleLabels[s.roleSolicitado] || s.roleSolicitado}</strong>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                <select class="sol-role" style="flex:1;min-width:130px;min-height:34px;padding:4px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;background:#fff;">
+                  <option value="corretor" ${s.roleSolicitado === "corretor" ? "selected" : ""}>Corretor (Visualizar)</option>
+                  <option value="viewer" ${s.roleSolicitado === "viewer" ? "selected" : ""}>Visualização</option>
+                  <option value="editor" ${s.roleSolicitado === "editor" ? "selected" : ""}>Editor</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <button type="button" class="btn btn-primary" data-approve="${s.id}" style="min-height:34px;padding:4px 12px;font-size:12px;background:#16a34a;">Aprovar</button>
+                <button type="button" class="btn btn-outline" data-reject="${s.id}" style="min-height:34px;padding:4px 10px;font-size:12px;color:#dc2626;border-color:#fca5a5;">Recusar</button>
+              </div>
+            `;
+            row.querySelector("[data-approve]").addEventListener("click", async () => {
+              const chosenRole = row.querySelector(".sol-role").value;
+              try {
+                const permPayload = {
+                  role: chosenRole,
+                  updatedBy: currentUser.email.toLowerCase(),
+                  updatedAt: serverTimestamp()
+                };
+                if (s.nome) permPayload.nome = String(s.nome).slice(0, 120);
+                await setDoc(doc(db, "sky_formosa_permissoes", s.email), permPayload);
+                await updateDoc(doc(db, "sky_formosa_solicitacoes", s.email), {
+                  status: "aprovada",
+                  updatedAt: serverTimestamp()
+                });
+                showToast(`Acesso aprovado para ${s.nome}!`);
+              } catch (err) {
+                showToast("Erro ao aprovar: " + (err.message || err.code));
+              }
+            });
+            row.querySelector("[data-reject]").addEventListener("click", async () => {
+              try {
+                await updateDoc(doc(db, "sky_formosa_solicitacoes", s.email), {
+                  status: "recusada",
+                  updatedAt: serverTimestamp()
+                });
+                showToast("Solicitação recusada.");
+              } catch (err) {
+                showToast("Erro ao recusar: " + (err.message || err.code));
+              }
+            });
+            listEl.appendChild(row);
+          });
+        });
+      }
+
+      document.getElementById("btnGoogleRegister").addEventListener("click", async () => {
+        try {
+          isSubmittingRegister = true;
+          const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+          const u = cred.user;
+          const email = (u.email || "").toLowerCase();
+          if (!email) throw new Error("Conta Google sem e-mail.");
+
+          const permSnap = await getDoc(doc(db, "sky_formosa_permissoes", email));
+          if (permSnap.exists()) {
+            modal.classList.remove("open");
+            showToast("Você já possui acesso liberado!");
+            return;
+          }
+
+          try { await deleteDoc(doc(db, "sky_formosa_solicitacoes", email)); } catch (de) {}
+          const nome = document.getElementById("regNome").value.trim() || u.displayName || email.split("@")[0];
+          const telefone = document.getElementById("regTel").value.trim();
+          const equipe = document.getElementById("regEquipe").value.trim();
+          const roleSolicitado = document.getElementById("regRole").value || "corretor";
+          const solPayload = {
+            email,
+            nome: nome.slice(0, 120),
+            roleSolicitado,
+            status: "pendente",
+            uid: u.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          };
+          if (telefone) solPayload.telefone = telefone;
+          if (equipe) solPayload.equipe = equipe;
+          await setDoc(doc(db, "sky_formosa_solicitacoes", email), solPayload);
+
+          modal.classList.remove("open");
+          showToast("Solicitação enviada com Google! Aguarde a aprovação do administrador.");
+          await renderRemovedOrPendingGate(u);
+        } catch (err) {
+          showToast("Erro no cadastro com Google: " + (err.message || err.code));
+        } finally {
+          isSubmittingRegister = false;
+        }
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nome = document.getElementById("regNome").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const telefone = document.getElementById("regTel").value.trim();
+        const equipe = document.getElementById("regEquipe").value.trim();
+        const roleSolicitado = document.getElementById("regRole").value;
+        const pass = document.getElementById("regPass").value;
+        const alreadySignedIn = currentUser && !currentUser.isAnonymous && currentUser.email?.toLowerCase() === email;
+        if (!nome || !email || (!alreadySignedIn && pass.length < 6)) return;
+
+        isSubmittingRegister = true;
+        try {
+          let activeUser = alreadySignedIn ? currentUser : null;
+          if (!activeUser) {
+            try {
+              const cred = await createUserWithEmailAndPassword(auth, email, pass);
+              await updateProfile(cred.user, { displayName: nome });
+              try { await sendEmailVerification(cred.user); } catch (ve) {}
+              activeUser = cred.user;
+            } catch (authErr) {
+              if (authErr?.code === "auth/email-already-in-use") {
+                try {
+                  const cred = await signInWithEmailAndPassword(auth, email, pass);
+                  activeUser = cred.user;
+                } catch (loginErr) {
+                  showToast("E-mail já cadastrado. Use sua senha atual ou faça login para reenviar a solicitação.");
+                  return;
+                }
+              } else {
+                throw authErr;
+              }
+            }
+          }
+
+          try { await deleteDoc(doc(db, "sky_formosa_solicitacoes", email)); } catch (de) {}
+
+          const solPayload = {
+            email,
+            nome,
+            roleSolicitado,
+            status: "pendente",
+            uid: activeUser.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          };
+          if (telefone) solPayload.telefone = telefone;
+          if (equipe) solPayload.equipe = equipe;
+          await setDoc(doc(db, "sky_formosa_solicitacoes", email), solPayload);
+
+          document.getElementById("registerForm").reset();
+          modal.classList.remove("open");
+          showToast("Solicitação enviada! Aguarde a aprovação do administrador.");
+          if (currentUser) await renderRemovedOrPendingGate(currentUser);
+        } catch (err) {
+          showToast("Erro no cadastro: " + (err.message || err.code));
+        } finally {
+          isSubmittingRegister = false;
+        }
+      });
+
+      document.getElementById("apiConfigForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentUser?.email) return;
+        const webhookUrl = document.getElementById("apiWebhookUrl").value.trim();
+        const apiKey = document.getElementById("apiKeyInput").value.trim();
+        const ativo = document.getElementById("apiAtivo").checked;
+        try {
+          const payload = {
+            webhookUrl,
+            ativo,
+            updatedBy: currentUser.email.toLowerCase(),
+            updatedAt: serverTimestamp()
+          };
+          if (apiKey) payload.apiKey = apiKey;
+          await setDoc(doc(db, "sky_formosa_config", "integracao"), payload);
+          showToast("Configuração de API salva!");
+        } catch (err) {
+          showToast("Erro ao salvar API: " + (err.message || err.code));
+        }
+      });
+
+      document.getElementById("btnTestApi").addEventListener("click", async () => {
+        const url = document.getElementById("apiWebhookUrl").value.trim();
+        const key = document.getElementById("apiKeyInput").value.trim();
+        if (!url) return showToast("Informe a URL do endpoint primeiro.");
+        try {
+          const healthUrl = url.replace(/\/proposta-documentos\/?$/, "/health");
+          const headers = key ? { "X-API-Key": key, "Authorization": `Bearer ${key}` } : {};
+          const res = await fetch(healthUrl, { method: "GET", headers });
+          showToast(res.ok ? "Conexão com a API OK!" : `API respondeu status ${res.status}`);
+        } catch (err) {
+          showToast("Não foi possível conectar: " + err.message);
+        }
+      });
+
+      async function loadApiConfig() {
+        try {
+          const snap = await getDoc(doc(db, "sky_formosa_config", "integracao"));
+          if (snap.exists()) {
+            const c = snap.data();
+            document.getElementById("apiWebhookUrl").value = c.webhookUrl || "";
+            document.getElementById("apiKeyInput").value = c.apiKey || "";
+            document.getElementById("apiAtivo").checked = c.ativo !== false;
+          }
+        } catch (e) {}
+      }
+
+      function startAdminPermsListener() {
+        if (unsubPerms) unsubPerms();
+        const listEl = document.getElementById("permList");
+        unsubPerms = onSnapshot(collection(db, "sky_formosa_permissoes"), (snap) => {
+          listEl.innerHTML = "";
+          if (snap.empty) {
+            listEl.innerHTML = `<p style="font-size:12px;color:var(--muted);">Nenhum usuário cadastrado.</p>`;
+            return;
+          }
+          snap.forEach((d) => {
+            const data = d.data();
+            const row = document.createElement("div");
+            row.className = "perm-item";
+            row.innerHTML = `
+              <div style="min-width:0;">
+                <strong style="display:block;word-break:break-all;">${d.id}</strong>
+                ${data.nome ? `<span style="font-size:12px;color:var(--muted);display:block;">${data.nome}</span>` : ""}
+                <span class="role-tag role-${data.role}">${roleLabels[data.role] || data.role}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                <button type="button" class="btn btn-outline" data-send-pw="${d.id}" style="min-height:32px;padding:4px 10px;font-size:12px;">Link de Senha</button>
+                <button type="button" class="btn btn-outline" data-del-perm="${d.id}" style="min-height:32px;padding:4px 10px;font-size:12px;color:#dc2626;border-color:#fca5a5;">Remover</button>
+              </div>
+            `;
+            row.querySelector("[data-send-pw]").addEventListener("click", () => {
+              sendUserPasswordSetupLink(d.id);
+            });
+            row.querySelector("[data-del-perm]").addEventListener("click", async () => {
+              const targetEmail = d.id;
+              if (targetEmail === currentUser?.email?.toLowerCase()) {
+                showToast("Você não pode remover sua própria permissão.");
+                return;
+              }
+              if (!confirm(`Remover o acesso de ${targetEmail}?`)) return;
+              try {
+                await deleteDoc(doc(db, "sky_formosa_permissoes", targetEmail));
+                try {
+                  await deleteDoc(doc(db, "sky_formosa_solicitacoes", targetEmail));
+                } catch (solErr) {}
+                showToast(`Usuário ${targetEmail} removido.`);
+              } catch (err) {
+                console.error("Erro ao remover usuário:", err);
+                showToast("Erro ao remover: " + (err.message || err.code));
+              }
+            });
+            listEl.appendChild(row);
+          });
+        });
+      }
+
+      document.getElementById("permForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentUser?.email) return;
+        const email = document.getElementById("permEmail").value.trim().toLowerCase();
+        const nome = document.getElementById("permNome").value.trim();
+        const role = document.getElementById("permRole").value;
+        if (!email) return;
+        try {
+          const payload = {
+            role,
+            updatedBy: currentUser.email.toLowerCase(),
+            updatedAt: serverTimestamp()
+          };
+          if (nome) payload.nome = nome;
+          await setDoc(doc(db, "sky_formosa_permissoes", email), payload);
+          const sendPw = document.getElementById("permSendPw").checked;
+          document.getElementById("permEmail").value = "";
+          document.getElementById("permNome").value = "";
+          showToast("Permissão salva para " + email);
+          if (sendPw) await sendUserPasswordSetupLink(email);
+        } catch (err) {
+          showToast("Erro ao salvar permissão: " + err.message);
+        }
+      });
+
+      async function renderRemovedOrPendingGate(user) {
+        const portalApp = document.getElementById("portalApp");
+        const portalGate = document.getElementById("portalGate");
+        const gateTitle = document.getElementById("gateTitle");
+        const gateMsg = document.getElementById("gateMsg");
+        const gateActions = document.getElementById("gateActions");
+        const accessBox = document.getElementById("userAccessStatus");
+
+        portalApp.style.display = "none";
+        portalGate.style.display = "block";
+        accessBox.style.display = "block";
+
+        let solStatus = null;
+        try {
+          const solSnap = await getDoc(doc(db, "sky_formosa_solicitacoes", user.email.toLowerCase()));
+          if (solSnap.exists()) solStatus = solSnap.data().status;
+        } catch (e) {}
+
+        if (solStatus === "aprovada" && !user.emailVerified) {
+          gateTitle.textContent = "Confirme seu E-mail";
+          gateMsg.innerHTML = `Seu acesso para <strong>${user.email}</strong> já foi aprovado! Clique no link de verificação enviado para o seu e-mail e depois toque em atualizar.`;
+          gateActions.innerHTML = `
+            <button type="button" class="btn btn-primary" id="btnReloadVerif">Já confirmei (Atualizar)</button>
+            <button type="button" class="btn btn-teal" id="btnResendVerif">Reenviar Verificação</button>
+            <button type="button" class="btn btn-outline" id="btnGateLogout">Sair</button>
+          `;
+          document.getElementById("btnReloadVerif").addEventListener("click", async () => {
+            await user.reload();
+            window.location.href = "portal.html";
+          });
+          document.getElementById("btnResendVerif").addEventListener("click", async () => {
+            try { await sendEmailVerification(user); showToast("E-mail de verificação reenviado!"); }
+            catch (e) { showToast("Erro: " + e.message); }
+          });
+          accessBox.style.background = "var(--warning-bg)";
+          accessBox.style.color = "#92400e";
+          accessBox.textContent = "Aprovado! Aguardando confirmação do e-mail.";
+        } else if (solStatus === "pendente") {
+          gateTitle.textContent = "Aguardando Aprovação";
+          gateMsg.innerHTML = `Sua solicitação (<strong>${user.email}</strong>) foi enviada e aguarda aprovação do administrador.`
+            + (!user.emailVerified ? `<br><br><span style="color:var(--orange-hover);font-weight:600;">Importante: confirme também o link de verificação enviado para o seu e-mail.</span>` : "");
+          gateActions.innerHTML = (!user.emailVerified ? `<button type="button" class="btn btn-teal" id="btnResendVerif">Reenviar Verificação</button>` : "")
+            + `<button type="button" class="btn btn-outline" id="btnGateLogout">Sair</button>`;
+          if (!user.emailVerified) {
+            document.getElementById("btnResendVerif").addEventListener("click", async () => {
+              try {
+                await sendEmailVerification(user);
+                showToast("E-mail de verificação reenviado!");
+              } catch (e) { showToast("Erro: " + e.message); }
+            });
+          }
+          accessBox.style.background = "var(--warning-bg)";
+          accessBox.style.color = "#92400e";
+          accessBox.textContent = "Solicitação enviada! Aguardando aprovação do administrador.";
+        } else {
+          gateTitle.textContent = solStatus === "recusada" ? "Solicitação Recusada" : "Acesso Removido ou Não Liberado";
+          gateMsg.textContent = `O e-mail ${user.email} não possui permissão ativa. Para acessar o portal, recadastre-se e solicite aprovação do administrador.`;
+          gateActions.innerHTML = `
+            <button type="button" class="btn btn-primary" id="btnGateRerequest">Recadastrar e Solicitar Aprovação</button>
+            <button type="button" class="btn btn-outline" id="btnGateLogout">Sair</button>
+          `;
+          accessBox.style.background = "#fee2e2";
+          accessBox.style.color = "#991b1b";
+          accessBox.textContent = "Acesso removido ou não autorizado. Solicite aprovação novamente.";
+          document.getElementById("btnGateRerequest").addEventListener("click", () => {
+            document.getElementById("regEmail").value = user.email;
+            if (user.displayName) document.getElementById("regNome").value = user.displayName;
+            showAuthTab("register");
+            modal.classList.add("open");
+          });
+        }
+        document.getElementById("btnGateLogout").addEventListener("click", () => signOut(auth));
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        const dot = document.getElementById("authDot");
+        const txt = document.getElementById("authText");
+        const statusBox = document.getElementById("permStatusBox");
+        const adminSec = document.getElementById("permAdminSection");
+        const portalApp = document.getElementById("portalApp");
+        const portalGate = document.getElementById("portalGate");
+
+        if (unsubMyPerm) { unsubMyPerm(); unsubMyPerm = null; }
+
+        if (user && !user.isAnonymous && user.email) {
+          loggedEmail = user.email.toLowerCase();
+          dot.classList.add("online");
+          txt.textContent = user.email;
+          document.getElementById("userBox").style.display = "block";
+          document.getElementById("loginBox").style.display = "none";
+          document.getElementById("userEmail").textContent = user.email;
+
+          unsubMyPerm = onSnapshot(doc(db, "sky_formosa_permissoes", loggedEmail), async (permSnap) => {
+            const accessBox = document.getElementById("userAccessStatus");
+            const role = permSnap.exists() ? permSnap.data().role : null;
+            if (role === "admin") {
+              modal.classList.remove("open");
+              if (window.location.search.includes("cadastro=1")) history.replaceState(null, "", "portal.html");
+              portalGate.style.display = "none";
+              portalApp.style.display = "block";
+              loadKpis();
+              statusBox.innerHTML = `Conectado como <strong>${user.email}</strong> • Perfil: <strong>Admin</strong> (pode gerenciar permissões).`;
+              accessBox.style.display = "block";
+              accessBox.style.background = "var(--success-bg)";
+              accessBox.style.color = "#166534";
+              accessBox.textContent = "Acesso liberado: Administrador";
+              adminSec.style.display = "block";
+              startAdminPermsListener();
+              startAdminSolicitacoesListener();
+              loadApiConfig();
+            } else if (role) {
+              modal.classList.remove("open");
+              if (window.location.search.includes("cadastro=1")) history.replaceState(null, "", "portal.html");
+              portalGate.style.display = "none";
+              portalApp.style.display = "block";
+              loadKpis();
+              statusBox.innerHTML = `Conectado como <strong>${user.email}</strong> • Perfil: <strong>${roleLabels[role] || role}</strong>. Apenas administradores podem alterar permissões.`;
+              accessBox.style.display = "block";
+              accessBox.style.background = "var(--success-bg)";
+              accessBox.style.color = "#166534";
+              accessBox.textContent = `Acesso liberado: ${roleLabels[role] || role}`;
+              adminSec.style.display = "none";
+            } else {
+              if (unsubPerms) { unsubPerms(); unsubPerms = null; }
+              if (unsubSolicitacoes) { unsubSolicitacoes(); unsubSolicitacoes = null; }
+              statusBox.innerHTML = `O e-mail <strong>${user.email}</strong> ainda não possui permissão em <code>sky_formosa_permissoes</code>.`;
+              adminSec.style.display = "none";
+              if (!isSubmittingRegister) await renderRemovedOrPendingGate(user);
+            }
+          }, async () => {
+            adminSec.style.display = "none";
+            if (!isSubmittingRegister) await renderRemovedOrPendingGate(user);
+          });
+        } else {
+          loggedEmail = "";
+          if (unsubPerms) { unsubPerms(); unsubPerms = null; }
+          if (unsubSolicitacoes) { unsubSolicitacoes(); unsubSolicitacoes = null; }
+          portalApp.style.display = "none";
+          portalGate.style.display = "block";
+          document.getElementById("gateTitle").textContent = "Portal Secvendas ReJ";
+          document.getElementById("gateMsg").textContent = "Entre com sua conta autorizada ou solicite seu cadastro para acessar o portal.";
+          document.getElementById("gateActions").innerHTML = `
+            <button type="button" class="btn btn-primary" id="btnGateLoginDyn">Entrar</button>
+            <button type="button" class="btn btn-outline" id="btnGateRegDyn">Solicitar Cadastro</button>
+          `;
+          document.getElementById("btnGateLoginDyn").addEventListener("click", () => { showAuthTab("login"); modal.classList.add("open"); });
+          document.getElementById("btnGateRegDyn").addEventListener("click", () => { showAuthTab("register"); modal.classList.add("open"); });
+          document.getElementById("btnSettings").textContent = "⚙ Configurações";
+          document.getElementById("userAccessStatus").style.display = "none";
+          dot.classList.remove("online");
+          txt.textContent = "Entrar";
+          document.getElementById("userBox").style.display = "none";
+          document.getElementById("loginBox").style.display = "block";
+          statusBox.textContent = "Faça login com uma conta de administrador para definir permissões.";
+          adminSec.style.display = "none";
+        }
+      });
+
+      document.getElementById("btnGoogle").addEventListener("click", async () => {
+        try {
+          await signInWithPopup(auth, new GoogleAuthProvider());
+          modal.classList.remove("open");
+          showToast("Login realizado!");
+        } catch (err) {
+          showToast("Erro: " + err.message);
+        }
+      });
+
+      document.getElementById("btnEmail").addEventListener("click", async () => {
+        const em = document.getElementById("emailInput").value.trim();
+        const pw = document.getElementById("passInput").value;
+        if (!em || !pw) return showToast("Informe e-mail e senha.");
+        try {
+          await signInWithEmailAndPassword(auth, em, pw);
+          modal.classList.remove("open");
+          showToast("Login realizado!");
+        } catch (err) {
+          showToast("Erro: " + err.message);
+        }
+      });
+
+      document.getElementById("btnLogout").addEventListener("click", async () => {
+        await signOut(auth);
+        showToast("Sessão encerrada.");
+      });
+    }
+  </script>
+</body>
+</html>
