@@ -93,6 +93,10 @@ rules_version = '2';
 //   - valorTotal: string (optional, max 40 chars)
 //   - observacoes: string (optional, max 5000 chars)
 //   - assinaturas: map (optional, max 5 keys)
+//   - aprovacaoStatus: string (optional, one of: 'pendente', 'aprovada', 'recusada')
+//   - aprovacaoObs: string (optional, max 1000 chars)
+//   - aprovacaoPor: string (optional, max 160 chars)
+//   - aprovacaoEm: timestamp or null (optional)
 //   - createdAt: timestamp (required, immutable)
 //   - updatedAt: timestamp (required)
 //
@@ -371,6 +375,10 @@ service cloud.firestore {
           'valorTotal',
           'observacoes',
           'assinaturas',
+          'aprovacaoStatus',
+          'aprovacaoObs',
+          'aprovacaoPor',
+          'aprovacaoEm',
           'createdAt',
           'updatedAt'
         ]) &&
@@ -409,8 +417,35 @@ service cloud.firestore {
           (data.titular2 is map && data.titular2.keys().size() <= 20)) &&
         (!('assinaturas' in data) ||
           (data.assinaturas is map && data.assinaturas.keys().size() <= 5)) &&
+        (!('aprovacaoStatus' in data) ||
+          (data.aprovacaoStatus is string &&
+           data.aprovacaoStatus in ['pendente', 'aprovada', 'recusada'])) &&
+        isValidOptionalString(data, 'aprovacaoObs', 1000) &&
+        isValidOptionalString(data, 'aprovacaoPor', 160) &&
+        (!('aprovacaoEm' in data) ||
+          data.aprovacaoEm == null ||
+          data.aprovacaoEm is timestamp) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
+    }
+
+    function canCreatePropostaApproval(data) {
+      return isAdmin() || (
+        (!('aprovacaoStatus' in data) || data.aprovacaoStatus == 'pendente') &&
+        (!('aprovacaoObs' in data) || data.aprovacaoObs == '') &&
+        (!('aprovacaoPor' in data) || data.aprovacaoPor == '') &&
+        (!('aprovacaoEm' in data) || data.aprovacaoEm == null)
+      );
+    }
+
+    function canUpdatePropostaApproval() {
+      return isAdmin() ||
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'aprovacaoStatus',
+          'aprovacaoObs',
+          'aprovacaoPor',
+          'aprovacaoEm'
+        ]);
     }
 
     // ===============================================================
@@ -549,16 +584,20 @@ service cloud.firestore {
         hasAnyRole(['admin', 'editor', 'corretor', 'viewer']);
 
       // Authenticated users can create a proposta owned by themselves with valid schema.
+      // Only admins can set non-pendente approval status or non-empty approval metadata on create.
       allow create: if isAuthenticated() &&
         request.resource.data.uid == request.auth.uid &&
-        isValidProposta(request.resource.data);
+        isValidProposta(request.resource.data) &&
+        canCreatePropostaApproval(request.resource.data);
 
       // Owners or admin/editor can update, preserving immutable uid and createdAt.
+      // Only admins can modify approval fields.
       allow update: if ((isAuthenticated() && resource.data.uid == request.auth.uid) ||
         hasAnyRole(['admin', 'editor'])) &&
         request.resource.data.uid == resource.data.uid &&
         request.resource.data.createdAt == resource.data.createdAt &&
-        isValidProposta(request.resource.data);
+        isValidProposta(request.resource.data) &&
+        canUpdatePropostaApproval();
 
       // Only 'admin' can delete propostas.
       allow delete: if isAdmin();

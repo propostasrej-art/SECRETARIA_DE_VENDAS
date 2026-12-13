@@ -606,7 +606,7 @@
           <form id="apiConfigForm">
             <div class="field" style="margin-bottom:8px;">
               <label for="apiWebhookUrl">URL do Endpoint / Webhook (POST)</label>
-              <input id="apiWebhookUrl" type="url" placeholder="http://localhost:3080/api/proposta-documentos" />
+              <input id="apiWebhookUrl" type="url" value="https://secretariadevendas-production.up.railway.app/api/proposta-documentos" placeholder="https://secretariadevendas-production.up.railway.app/api/proposta-documentos" />
             </div>
             <div class="field" style="margin-bottom:8px;">
               <label for="apiKeyInput">Chave API / Token (opcional)</label>
@@ -1148,7 +1148,7 @@
           const snap = await getDoc(doc(db, "sky_formosa_config", "integracao"));
           if (snap.exists()) {
             const c = snap.data();
-            document.getElementById("apiWebhookUrl").value = c.webhookUrl || "";
+            document.getElementById("apiWebhookUrl").value = c.webhookUrl || "https://secretariadevendas-production.up.railway.app/api/proposta-documentos";
             document.getElementById("apiKeyInput").value = c.apiKey || "";
             document.getElementById("apiAtivo").checked = c.ativo !== false;
           }

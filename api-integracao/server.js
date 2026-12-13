@@ -4,6 +4,8 @@ const path = require("path");
 
 const PORT = parseInt(process.env.PORT || "3080", 10);
 const API_KEY = process.env.API_KEY || "";
+const FORWARD_WEBHOOK_URL = (process.env.FORWARD_WEBHOOK_URL || "").trim();
+const FORWARD_API_KEY = (process.env.FORWARD_API_KEY || "").trim();
 const DATA_DIR = path.join(__dirname, "recebidos");
 
 if (!fs.existsSync(DATA_DIR)) {
@@ -114,7 +116,33 @@ const server = http.createServer(async (req, res) => {
       };
 
       fs.writeFileSync(path.join(itemDir, "proposta.json"), JSON.stringify(record, null, 2), "utf8");
-      return sendJson(res, 201, { ok: true, id, savedFilesCount: savedFiles.length, savedFiles });
+
+      let forwardResult = null;
+      if (FORWARD_WEBHOOK_URL) {
+        try {
+          const fwdHeaders = { "Content-Type": "application/json" };
+          if (FORWARD_API_KEY) {
+            fwdHeaders["X-API-Key"] = FORWARD_API_KEY;
+            fwdHeaders["Authorization"] = `Bearer ${FORWARD_API_KEY}`;
+          }
+          const fwdRes = await fetch(FORWARD_WEBHOOK_URL, {
+            method: "POST",
+            headers: fwdHeaders,
+            body: raw
+          });
+          forwardResult = { ok: fwdRes.ok, status: fwdRes.status };
+        } catch (fwdErr) {
+          forwardResult = { ok: false, error: fwdErr.message };
+        }
+      }
+
+      return sendJson(res, 201, {
+        ok: true,
+        id,
+        savedFilesCount: savedFiles.length,
+        savedFiles,
+        forwarded: forwardResult
+      });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }

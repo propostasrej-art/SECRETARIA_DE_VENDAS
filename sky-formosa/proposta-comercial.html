@@ -899,7 +899,7 @@
         } catch (e) {}
 
         if (!webhookUrl) {
-          webhookUrl = (prompt("Informe a URL da API/Webhook de destino (ou configure em Configurações no Portal):", "http://localhost:3080/api/proposta-documentos") || "").trim();
+          webhookUrl = (prompt("Informe a URL da API/Webhook de destino (ou configure em Configurações no Portal):", "https://secretariadevendas-production.up.railway.app/api/proposta-documentos") || "").trim();
         }
         if (!webhookUrl) return;
 

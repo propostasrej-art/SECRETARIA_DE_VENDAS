@@ -359,8 +359,10 @@
     .modal {
       background: var(--white);
       border-radius: 18px;
-      max-width: 540px;
+      max-width: 580px;
       width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 26px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.25);
     }
@@ -455,7 +457,9 @@
       margin-bottom: 4px;
     }
 
-    .broker-field input {
+    .broker-field input,
+    .broker-field select,
+    .broker-field textarea {
       width: 100%;
       padding: 9px 11px;
       border-radius: 8px;
@@ -463,12 +467,68 @@
       font-family: inherit;
       font-size: 0.88rem;
       color: var(--text);
+      background: var(--white);
     }
 
-    .broker-field input:focus {
+    .broker-field input:focus,
+    .broker-field select:focus,
+    .broker-field textarea:focus {
       outline: 2px solid var(--teal);
       border-color: transparent;
     }
+
+    .proposal-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proposal-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .proposal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .approval-box {
+      grid-column: 1 / -1;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .approval-head {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .approval-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .approval-pendente { background: #fef3c7; color: #92400e; }
+    .approval-aprovada { background: #dcfce7; color: #166534; }
+    .approval-recusada { background: #fee2e2; color: #991b1b; }
 
     .broker-actions {
       grid-column: 1 / -1;
@@ -738,8 +798,57 @@
         </div>
         <div class="broker-actions">
           <span class="saved-hint" id="savedHint">Salvo!</span>
-          <a href="proposta-comercial.html" id="unitProposalLink" class="btn btn-outline" style="background:var(--teal);color:#fff;border-color:var(--teal);">Proposta Comercial</a>
+          <a href="proposta-comercial.html" id="unitProposalLink" class="btn btn-outline" style="background:var(--teal);color:#fff;border-color:var(--teal);">Abrir Proposta Completa</a>
           <button type="button" class="btn btn-orange" id="saveBrokerBtn">Salvar Corretor / Equipe</button>
+        </div>
+      </div>
+
+      <div class="proposal-section">
+        <div class="proposal-section-head">
+          <small style="font-weight:700; color:var(--muted); text-transform:uppercase; font-size:0.74rem;">Proposta Comercial da Unidade</small>
+          <span class="approval-badge approval-pendente" id="propApprovalBadge">Pendente</span>
+        </div>
+        <div class="proposal-grid">
+          <div class="broker-field" style="grid-column: 1 / -1;">
+            <label for="inputPropCliente">Cliente / Proponente 01</label>
+            <input type="text" id="inputPropCliente" placeholder="Nome completo do comprador" />
+          </div>
+          <div class="broker-field">
+            <label for="inputPropValor">Valor da Proposta</label>
+            <input type="text" id="inputPropValor" placeholder="R$ 0,00" />
+          </div>
+          <div class="broker-field">
+            <label for="inputPropData">Data da Proposta</label>
+            <input type="date" id="inputPropData" />
+          </div>
+          <div class="broker-field" style="grid-column: 1 / -1;">
+            <label for="inputPropObs">Condições / Observações da Proposta</label>
+            <textarea id="inputPropObs" rows="2" placeholder="Entrada, parcelamento, FGTS, financiamento..."></textarea>
+          </div>
+
+          <div class="approval-box">
+            <div class="approval-head">
+              <small style="font-weight:700; color:var(--teal); text-transform:uppercase; font-size:0.72rem;">Aprovação do Administrador</small>
+              <small id="propApprovalMeta" style="font-size:0.72rem; color:var(--muted);"></small>
+            </div>
+            <div class="broker-field">
+              <label for="selectAprovacaoAdmin">Decisão do Admin</label>
+              <select id="selectAprovacaoAdmin">
+                <option value="pendente">Pendente</option>
+                <option value="aprovada">Aprovada</option>
+                <option value="recusada">Recusada</option>
+              </select>
+            </div>
+            <div class="broker-field">
+              <label for="inputAprovacaoObs">Parecer do Administrador</label>
+              <input type="text" id="inputAprovacaoObs" placeholder="Observação da aprovação (opcional)" />
+            </div>
+          </div>
+
+          <div class="broker-actions">
+            <span class="saved-hint" id="propSavedHint">Proposta salva!</span>
+            <button type="button" class="btn btn-teal" id="saveProposalBtn" style="background:var(--teal);color:#fff;border:none;">Salvar Proposta</button>
+          </div>
         </div>
       </div>
     </div>
@@ -769,6 +878,7 @@
 
     const STORAGE_KEY = 'sky_formosa_espelho_v1';
     const BROKER_KEY = 'sky_formosa_corretor_v1';
+    const PROPOSAL_KEY = 'sky_formosa_propostas_espelho_v1';
 
     const fbConfig = window.SKY_FIREBASE_CONFIG || {};
     const useFirebase = Boolean(fbConfig.apiKey && fbConfig.projectId);
@@ -778,6 +888,7 @@
     let currentRole = useFirebase ? null : 'admin'; // local mode allows editing
     let unsubUnits = null;
     let unsubPerms = null;
+    let unsubPropostas = null;
 
     // Dados exatos da NBR 12.721 (Quadros II, IV-A, IV-B e Auxiliar)
     const HMP_UNITS = new Set(['42', '101', '111', '112', '121', '122', '131', '132']);
@@ -913,6 +1024,7 @@
 
     let statusMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     let brokerMap = JSON.parse(localStorage.getItem(BROKER_KEY) || '{}');
+    let proposalMap = JSON.parse(localStorage.getItem(PROPOSAL_KEY) || '{}');
     let activeFilter = 'all';
     let selectedUnitId = null;
 
@@ -928,8 +1040,24 @@
       localStorage.setItem(BROKER_KEY, JSON.stringify(brokerMap));
     }
 
+    function saveProposalsLocal() {
+      localStorage.setItem(PROPOSAL_KEY, JSON.stringify(proposalMap));
+    }
+
     function canEdit() {
       return currentRole === 'admin' || currentRole === 'editor';
+    }
+
+    function canSubmitProposal() {
+      return currentRole === 'admin' || currentRole === 'editor' || currentRole === 'corretor';
+    }
+
+    function isAdminRole() {
+      return currentRole === 'admin';
+    }
+
+    function normalizeUnitKey(val) {
+      return String(val || '').replace(/^apto\s*/i, '').trim().toLowerCase();
     }
 
     async function persistUnitToCloud(unitId) {
@@ -1032,6 +1160,13 @@
             ? `<div class="unit-broker" title="${brokerParts.join(' · ')}">${brokerParts.join(' · ')}</div>`
             : '';
 
+          const pInfo = proposalMap[u.id] || null;
+          const aprSt = pInfo ? (pInfo.aprovacaoStatus || 'pendente') : '';
+          const aprLabels = { pendente: 'Prop. Pendente', aprovada: 'Prop. Aprovada', recusada: 'Prop. Recusada' };
+          const propHtml = pInfo
+            ? `<div style="margin-top:4px;"><span class="approval-badge approval-${aprSt}" style="font-size:0.65rem;padding:2px 6px;">${aprLabels[aprSt] || 'Proposta'}</span></div>`
+            : '';
+
           card.innerHTML = `
             <div class="unit-head">
               <span class="unit-num">${u.id}</span>
@@ -1041,6 +1176,7 @@
               <div class="unit-area">${areaText}</div>
               <div class="unit-sub">${subText}</div>
               ${brokerHtml}
+              ${propHtml}
             </div>
           `;
           unitsWrap.appendChild(card);
@@ -1121,6 +1257,103 @@
         const hint = document.getElementById('savedHint');
         hint.style.display = 'inline';
         setTimeout(() => { hint.style.display = 'none'; }, 2000);
+      };
+
+      const pInfo = proposalMap[unitId] || null;
+      const inCliente = document.getElementById('inputPropCliente');
+      const inValor = document.getElementById('inputPropValor');
+      const inData = document.getElementById('inputPropData');
+      const inObs = document.getElementById('inputPropObs');
+      const selApr = document.getElementById('selectAprovacaoAdmin');
+      const inAprObs = document.getElementById('inputAprovacaoObs');
+      const aprBadge = document.getElementById('propApprovalBadge');
+      const aprMeta = document.getElementById('propApprovalMeta');
+      const savePropBtn = document.getElementById('saveProposalBtn');
+      const propHint = document.getElementById('propSavedHint');
+
+      const aprStatus = (pInfo && pInfo.aprovacaoStatus) || 'pendente';
+      const aprBadgeText = { pendente: 'Pendente', aprovada: 'Aprovada', recusada: 'Recusada' };
+      aprBadge.className = `approval-badge approval-${aprStatus}`;
+      aprBadge.textContent = aprBadgeText[aprStatus] || 'Pendente';
+      aprMeta.textContent = pInfo && pInfo.aprovacaoPor ? `Por: ${pInfo.aprovacaoPor}` : '';
+
+      inCliente.value = (pInfo && pInfo.titular1 && pInfo.titular1.nome) || '';
+      inValor.value = (pInfo && pInfo.valorTotal) || '';
+      inData.value = (pInfo && pInfo.dataProposta) || new Date().toISOString().slice(0, 10);
+      inObs.value = (pInfo && pInfo.observacoes) || '';
+      selApr.value = aprStatus;
+      inAprObs.value = (pInfo && pInfo.aprovacaoObs) || '';
+
+      const allowProp = canSubmitProposal();
+      const allowAdmin = isAdminRole();
+      inCliente.disabled = !allowProp;
+      inValor.disabled = !allowProp;
+      inData.disabled = !allowProp;
+      inObs.disabled = !allowProp;
+      selApr.disabled = !allowAdmin;
+      inAprObs.disabled = !allowAdmin;
+      savePropBtn.style.display = allowProp ? 'inline-flex' : 'none';
+      propHint.style.display = 'none';
+
+      savePropBtn.onclick = async () => {
+        if (!canSubmitProposal()) return;
+        const cliente = inCliente.value.trim();
+        const valor = inValor.value.trim();
+        if (!cliente && !valor) {
+          return alert('Informe ao menos o nome do cliente ou o valor da proposta.');
+        }
+
+        const existing = proposalMap[unitId] || null;
+        const propId = (existing && existing.id) || `espelho_${unitId}_${Date.now()}`;
+        const corretor1 = inputCorr.value.trim();
+        const equipe = inputEq.value.trim();
+
+        const payload = {
+          uid: (existing && existing.uid) || (currentUser && currentUser.uid) || 'local',
+          status: 'enviada',
+          dataProposta: inData.value || new Date().toISOString().slice(0, 10),
+          empreendimento: 'Condomínio Residencial Sky Formosa',
+          unidade: u.label,
+          torre: 'Torre Única',
+          corretor1,
+          equipe,
+          titular1: { ...((existing && existing.titular1) || {}), nome: cliente },
+          parcelas: Array.isArray(existing && existing.parcelas) ? existing.parcelas : [],
+          valorTotal: valor,
+          observacoes: inObs.value.trim(),
+          updatedAt: useFirebase ? serverTimestamp() : new Date().toISOString(),
+          createdAt: (existing && existing.createdAt) || (useFirebase ? serverTimestamp() : new Date().toISOString())
+        };
+
+        if (isAdminRole()) {
+          const dec = selApr.value || 'pendente';
+          payload.aprovacaoStatus = dec;
+          payload.aprovacaoObs = inAprObs.value.trim();
+          payload.aprovacaoPor = dec === 'pendente' ? '' : ((currentUser && currentUser.email) || 'admin');
+          payload.aprovacaoEm = dec === 'pendente' ? null : (useFirebase ? serverTimestamp() : new Date().toISOString());
+        } else if (existing) {
+          if (existing.aprovacaoStatus !== undefined) payload.aprovacaoStatus = existing.aprovacaoStatus;
+          if (existing.aprovacaoObs !== undefined) payload.aprovacaoObs = existing.aprovacaoObs;
+          if (existing.aprovacaoPor !== undefined) payload.aprovacaoPor = existing.aprovacaoPor;
+          if (existing.aprovacaoEm !== undefined) payload.aprovacaoEm = existing.aprovacaoEm;
+        } else {
+          payload.aprovacaoStatus = 'pendente';
+        }
+
+        try {
+          if (useFirebase && fbDb) {
+            await setDoc(doc(fbDb, 'sky_formosa_propostas', propId), payload);
+          }
+          proposalMap[unitId] = { id: propId, ...payload };
+          saveProposalsLocal();
+          render();
+          openModal(unitId);
+          const hint = document.getElementById('propSavedHint');
+          hint.style.display = 'inline';
+          setTimeout(() => { hint.style.display = 'none'; }, 2500);
+        } catch (err) {
+          alert('Erro ao salvar proposta: ' + (err.message || err.code || err));
+        }
       };
 
       document.getElementById('unitModal').classList.add('open');
@@ -1212,6 +1445,24 @@
             brokerMap[d.id] = { corretor: data.corretor || '', equipe: data.equipe || '' };
           }
         });
+        render();
+      });
+
+      if (unsubPropostas) unsubPropostas();
+      unsubPropostas = onSnapshot(collection(fbDb, 'sky_formosa_propostas'), (snap) => {
+        const nextMap = {};
+        snap.forEach((d) => {
+          const p = d.data();
+          const key = normalizeUnitKey(p.unidade);
+          if (!key || !allUnitsMap[key]) return;
+          const prev = nextMap[key];
+          const pTime = p.updatedAt && typeof p.updatedAt.toMillis === 'function' ? p.updatedAt.toMillis() : 0;
+          const prevTime = prev && prev.updatedAt && typeof prev.updatedAt.toMillis === 'function' ? prev.updatedAt.toMillis() : 0;
+          if (!prev || pTime >= prevTime) {
+            nextMap[key] = { id: d.id, ...p };
+          }
+        });
+        proposalMap = nextMap;
         render();
       });
     }
