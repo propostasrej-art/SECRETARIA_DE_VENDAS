@@ -118,6 +118,9 @@ const server = http.createServer(async (req, res) => {
       fs.writeFileSync(path.join(itemDir, "proposta.json"), JSON.stringify(record, null, 2), "utf8");
 
       let forwardResult = null;
+      if (!FORWARD_WEBHOOK_URL) {
+        console.warn(`[forward] ${id} nao encaminhado: FORWARD_WEBHOOK_URL nao definida`);
+      }
       if (FORWARD_WEBHOOK_URL) {
         try {
           const fwdHeaders = { "Content-Type": "application/json" };
@@ -131,8 +134,15 @@ const server = http.createServer(async (req, res) => {
             body: raw
           });
           forwardResult = { ok: fwdRes.ok, status: fwdRes.status };
+          if (fwdRes.ok) {
+            console.log(`[forward] ${id} -> ${FORWARD_WEBHOOK_URL} status=${fwdRes.status}`);
+          } else {
+            const bodyText = (await fwdRes.text().catch(() => "")).slice(0, 300);
+            console.error(`[forward] ${id} -> ${FORWARD_WEBHOOK_URL} FALHOU status=${fwdRes.status} body=${bodyText}`);
+          }
         } catch (fwdErr) {
           forwardResult = { ok: false, error: fwdErr.message };
+          console.error(`[forward] ${id} -> ${FORWARD_WEBHOOK_URL} ERRO ${fwdErr.message}`);
         }
       }
 
